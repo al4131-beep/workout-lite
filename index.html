@@ -2312,6 +2312,9 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 .lx-list { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 8px; overflow-y: auto; padding: 3px 4px 16px 3px; overscroll-behavior: contain; scrollbar-width: none; }
 .lx-rail::-webkit-scrollbar, .lx-list::-webkit-scrollbar { display: none; }
 .lx-tab { flex: none; height: 34px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 2px rgba(0,0,0,.06); cursor: pointer; }
+/* Fork 3: body-part chips in the Add an exercise sheet */
+.addgrp { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 10px; }
+.addgrp .lx-tab { height: 36px; padding: 0 12px; font-size: 14px; }
 .lx-tab.on { background: var(--brand); border-color: var(--brand); color: var(--gold); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
 :root[data-style="studio"] .lx-tab.on { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
 .lx-tab.mv { font-weight: 700; letter-spacing: .01em; background: rgba(20, 40, 75, .07); border-color: rgba(20, 40, 75, .3); color: #14284b; }
@@ -5885,10 +5888,19 @@ function viewToday() {
   }
   h += tdGrid(d);
   if (S.addOpen) {
-    const names = pickable().map(e => e.name).filter((n, i, a) => a.indexOf(n) === i);
+    const pk = pickable(), names = pk.map(e => e.name).filter((n, i, a) => a.indexOf(n) === i);
     const item = n => '<button class="sheet-it" role="option" data-act="add-ex" data-name="' + esc(n) + '" data-q="' + esc(bothNames(n)) + '">' + esc(bareName(n)) + (isFav(n) ? ' <i class="az-fav" aria-label="favourite">★</i>' : '') + '</button>';
+    /* Fork 3 (al4131-beep, 2026-12-18): the sheet opens on body-part chips; tap a part, then tap an exercise. Full list keeps
+       the A to Z list with search. The last chip used is remembered on this phone. */
+    const byGrp = new Map(); pk.forEach(e => groupsOf(e).forEach(g => { if (!byGrp.has(g)) byGrp.set(g, []); if (!byGrp.get(g).includes(e.name)) byGrp.get(g).push(e.name); }));
+    const parts = BODY_GROUPS.map(([n]) => n).concat('Other').filter(g => g !== 'Push' && g !== 'Pull' && byGrp.has(g));
+    let ag = S.addGrp == null ? store.get('wlite.addgrp.v1') : S.addGrp; if (ag !== 'all' && !parts.includes(ag)) ag = parts[0] || 'all'; S.addGrp = ag;
+    const chip = (k, lab) => '<button class="lx-tab' + (k === ag ? ' on' : '') + '" aria-pressed="' + (k === ag) + '" data-act="add-grp" data-k="' + esc(k) + '">' + esc(lab) + '</button>';
+    const chips = parts.length ? '<div class="addgrp" role="group" aria-label="Exercise groups">' + parts.map(g => chip(g, lxLab(g))).join('') + chip('all', 'Full list') + '</div>' : '';
+    const picked = ag === 'all' ? azBlock(names.slice(), item, null, { q: 'azQ', ph: 'Search exercises' }) :
+      '<div class="sheet-list" id="sheetList">' + byGrp.get(ag).slice().sort((a, b) => (isFav(b) - isFav(a)) || nmCmpT(nmZ(bareName(a)), nmZ(bareName(b)))).map(item).join('') + '</div>';
     h += '<div class="sheet-bg" data-act="add-close"><div class="sheet" role="listbox" aria-label="Add an exercise" data-act="noop"><div class="sheet-h"><b>Add an exercise</b><button class="btn sm" data-act="add-close">Close</button></div>' +
-      azBlock(names.slice(), item, null, { q: 'azQ', ph: 'Search exercises' }) + '</div></div>';
+      chips + picked + '</div></div>';
   }
   if (S.confirm) h += '<div class="sheet-bg" data-act="save-no"><div class="sheet" role="dialog" aria-label="Save session" data-act="noop"><div class="sheet-h"><b>Save session</b><button class="btn sm" data-act="save-no">Cancel</button></div>' +
     '<p>Save this workout to your Sheet?</p><div class="row-acts"><button class="btn primary" data-act="save-yes">Save to sheet</button></div></div></div>';
@@ -9543,6 +9555,7 @@ const ACTIONS = {
   'lx-all'(b, it, e, act) { S.lxAllOpen = true; S.azQ = ''; render(); },
   'lx-all-close'(b, it, e, act) { S.lxAllOpen = false; S.azQ = ''; render(); },
   'lx-all-go'(b, it, e, act) { S.lxAllOpen = false; S.azQ = ''; lxGo(b.dataset.name); },
+  'add-grp'(b, it, e, act) { if (S.addGrp === b.dataset.k) return; S.addGrp = b.dataset.k; store.set('wlite.addgrp.v1', S.addGrp); S.azQ = ''; render(); },
   'add-open'(b, it, e, act) { S.addOpen = true; S.azQ = ''; render(); },
   'add-close'(b, it, e, act) { S.addOpen = false; render(); },
   'add-ex'(b, it, e, act) { S.addOpen = false; { const ni = newItem(b.dataset.name), L = S.draft.items, k = dayRank(ni.name) === 2 ? -1 : L.findIndex(x => dayRank(x.name) === 2 && !x.done); if (k >= 0) L.splice(k, 0, ni); else L.push(ni); }     saveDraft(); render(); toast(bareName(b.dataset.name) + ' added.'); },
