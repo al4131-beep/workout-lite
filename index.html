@@ -2312,6 +2312,28 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 .lx-list { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 8px; overflow-y: auto; padding: 3px 4px 16px 3px; overscroll-behavior: contain; scrollbar-width: none; }
 .lx-rail::-webkit-scrollbar, .lx-list::-webkit-scrollbar { display: none; }
 .lx-tab { flex: none; height: 34px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 2px rgba(0,0,0,.06); cursor: pointer; }
+/* Fork 4: saved-day buttons and the Edit workout sheet */
+.wd-acts { display: flex; gap: 8px; padding-top: 12px; }
+.wd-acts .btn { flex: 1; }
+.de-list { max-height: calc(72vh - 170px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: grid; gap: 10px; padding: 2px; }
+.de-ex { background: var(--bg); border-radius: 12px; padding: 10px; display: grid; gap: 8px; }
+.de-exh { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 16px; }
+.de-row { display: flex; align-items: center; gap: 6px; }
+.de-row .tin { background: var(--surface); padding: 9px 8px; min-width: 0; }
+.de-row .de-w { flex: 0 0 76px; width: 76px; text-align: center; }
+.de-row .de-r { flex: 1 1 auto; }
+.de-u { flex: none; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.de-x { flex: none; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; padding: 6px 4px; cursor: pointer; }
+.de-x.rm { font-size: 17px; width: 32px; }
+.de-err { color: var(--danger, #b3261e); font-size: 14px; margin: 0; }
+/* Fork 5: hold an exercise in the Edit workout sheet and drag it to reorder */
+.de-exh { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: grab; }
+.de-exh b { flex: 1 1 auto; min-width: 0; }
+.de-grip { flex: none; color: var(--muted); font-size: 18px; line-height: 1; padding: 2px 2px 2px 0; }
+.de-ex { position: relative; }
+.de-ex.drag { z-index: 3; box-shadow: 0 10px 26px rgba(0,0,0,.28); opacity: .96; transition: none !important; }
+.de-dragging .de-ex { transition: transform .16s ease; }
+.de-dragging, .de-dragging * { -webkit-user-select: none !important; user-select: none !important; }
 /* Fork 3: body-part chips in the Add an exercise sheet */
 .addgrp { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 10px; }
 .addgrp .lx-tab { height: 36px; padding: 0 12px; font-size: 14px; }
@@ -2649,12 +2671,12 @@ function kinds_(exRows) {
   });
   return map;
 }
-function merge_(rows, entries, iso, kinds, units) {
+function merge_(rows, entries, iso, kinds, units, replace) {
   const kindOf = n => kinds[n] || 'N';
   const key = keyOfIso_(iso), dateText = usOf_(iso);
   const isHeader = r => r[0] === UPPER || r[0] === LOWER;
   const keyOf = r => { const i = parseUS_(r[2]); return i ? keyOfIso_(i) : ''; };
-  const upper = [], lower = [];
+  const upper = [], lower = [], keep = [];
   let start = -1, end = -1;
   for (let i = 0; i < rows.length; i++) if (isHeader(rows[i]) && keyOf(rows[i]) === key) { start = i; break; }
   if (start >= 0) {
@@ -2662,23 +2684,27 @@ function merge_(rows, entries, iso, kinds, units) {
     for (let i = start; i < rows.length; i++) {
       const r = rows[i];
       if (r[0] === END) { end = i; break; }
-      if (isHeader(r)) { if (keyOf(r) !== key) { end = i - 1; break; } kind = r[0] === UPPER ? 'U' : 'L'; continue; }
+      if (isHeader(r)) { if (keyOf(r) !== key) { end = i - 1; break; } kind = r[0] === UPPER ? 'U' : 'L'; keep.push(r); continue; }
       if (r.join('') === '') continue;
-      (kind === 'U' ? upper : lower).push(r);
+      (kind === 'U' ? upper : lower).push(r); keep.push(r);
     }
+    if (replace) { upper.length = 0; lower.length = 0; }
+    else {
     const have = {};
     upper.concat(lower).forEach(r => { const k = dupKey_(r[0], r[1], r[3]); have[k] = (have[k] || 0) + 1; });
     entries = entries.filter(e => { const k = dupKey_(e.name, e.w, e.r); if (have[k]) { have[k]--; return false; } return true; });
+    }
   }
   const added = entries.length;
-  const hasU = upper.length > 0 || entries.some(e => kindOf(e.name) === 'U');
-  const hasL = lower.length > 0 || entries.some(e => kindOf(e.name) === 'L');
-  const neutralTo = (hasU || !hasL) ? 'U' : 'L';
-  entries.forEach(e => { let k = kindOf(e.name); if (k === 'N') k = neutralTo; (k === 'U' ? upper : lower).push([e.name, e.w, unitOf_(e.name, units), e.r]); });
-  const block = [];
-  if (upper.length) { block.push([UPPER, '', dateText, '']); upper.forEach(r => block.push(r)); }
-  if (lower.length) { block.push([LOWER, '', dateText, '']); lower.forEach(r => block.push(r)); }
-  block.push([END, '', LINE, '']);
+  /* Fork 6 (al4131-beep, 2026-12-19): a day is no longer split into an upper and a lower part. A new day is written as ONE
+     block in the order the sets were done (its title is the kind with more exercises); sets added to a day that is already
+     in the Sheet go after what is there, which is kept line for line; an edit writes the day in the order it was given. */
+  const fresh = entries.map(e => [e.name, e.w, unitOf_(e.name, units), e.r]), block = [];
+  if (replace || !keep.length) {
+    if (fresh.length) { const nU = entries.filter(e => kindOf(e.name) === 'U').length, nL = entries.filter(e => kindOf(e.name) === 'L').length;
+      block.push([nL > nU ? LOWER : UPPER, '', dateText, '']); fresh.forEach(r => block.push(r)); }
+  } else { keep.forEach(r => block.push(r)); fresh.forEach(r => block.push(r)); }
+  if (block.length) block.push([END, '', LINE, '']);
   let out;
   if (start >= 0) out = rows.slice(0, start).concat(block, rows.slice(end + 1));
   else {
@@ -3146,6 +3172,33 @@ async function api_save(entries, iso) {
     return { added: P.added, skipped, ok };
   } finally { saving = false; }
 }
+/* Fork 4 (al4131-beep, 2026-12-19): rewrite ONE saved day. entries is the whole day as it should read afterwards (an empty list
+   removes the day). Only the rows of that day's block are touched: the rows above and below it that did not change are left alone. */
+async function api_dayReplace(entries, iso) {
+  if (!Array.isArray(entries)) throw new Error('Nothing to save.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) throw new Error('Bad session date.');
+  entries = entries.map(e => ({ name: String(e.name).trim(), w: String(e.w == null ? '' : e.w).trim(), r: String(e.r == null ? '' : e.r).trim() })).filter(e => e.name && !NOT_EX.test(e.name));
+  if (saving) throw new Error('Another save is still running. Try again in a moment.');
+  saving = true;
+  try {
+    const L = await openLogW(), id = L.id, tab = L.c.tab, sid = L.tabs[tab];
+    const exRows = await readExW(id), kinds = kinds_(exRows), units = units_(exRows);
+    const rows = await readArchW(id, tab, 0);
+    let lead = 0; while (lead < rows.length && rows[lead].join('') === '') lead++;
+    const core = rows.slice(lead), out = merge_(core, entries, iso, kinds, units, true).out, same = (a, b) => a.join('\u0001') === b.join('\u0001');
+    let p = 0; while (p < core.length && p < out.length && same(core[p], out[p])) p++;
+    let m = 0; while (m < core.length - p && m < out.length - p && same(core[core.length - 1 - m], out[out.length - 1 - m])) m++;
+    const oldN = core.length - p - m, newN = out.length - p - m;
+    if (!oldN && !newN) return { ok: true, same: true, n: entries.length };
+    const at = 1 + lead + p, delta = newN - oldN, grid = { sheetId: sid, startColumnIndex: 9, endColumnIndex: 13 };
+    if (delta > 0) await batch(id, [{ insertRange: { range: Object.assign({ startRowIndex: at, endRowIndex: at + delta }, grid), shiftDimension: 'ROWS' } }]);
+    if (delta < 0) await batch(id, [{ deleteRange: { range: Object.assign({ startRowIndex: at, endRowIndex: at - delta }, grid), shiftDimension: 'ROWS' } }]);
+    if (newN) await putVals(id, q1(tab) + '!J' + (at + 1) + ':M' + (at + newN), out.slice(p, p + newN).map(cell_));
+    const back = await readArchW(id, tab, lead + p + newN + 1);
+    let ok = true; for (let i = 0; i <= newN; i++) { const w = out[p + i]; if (w && (back[lead + p + i] || [])[0] !== w[0]) ok = false; }
+    return { ok, n: entries.length };
+  } finally { saving = false; }
+}
 async function api_tidyNames(pairs) {
   const map = new Map((pairs || []).map(p => [String(p[0]), String(p[1])]));
   const swap = c => { const s0 = String(c == null ? '' : c), pre = (s0.match(/^\d+ /) || [''])[0], b = s0.slice(pre.length).trim(); return map.has(b) ? pre + map.get(b) : s0; };
@@ -3342,7 +3395,7 @@ async function sheetsCall(tool, input) {
   if (tool === 'batch_clear_values') return gfetch(SHEETS + id + '/values:batchClear', { method: 'POST', body: JSON.stringify({ ranges: input.ranges || [] }) });
   throw new Error('Not available in the web version: ' + tool);
 }
-const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll, api_profiles };
+const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll, api_profiles, api_dayReplace };
 function runner() {
   let ok = () => {}, no = () => {};
   const p = new Proxy({}, { get(_, k) {
@@ -3602,6 +3655,8 @@ I18N.load({"Notes on recent app errors on this phone are added, to help find the
 I18N.load({"Record set #": "记录第 # 组", "Set # recorded · tap to undo": "第 # 组已记录 · 点按撤销", "All # sets done · + add a set": "# 组全部完成 · + 加一组", "Set # of #": "第 # 组 / 共 # 组", "Set # · band help": "第 # 组 · 弹力带助力", "Set # · reps": "第 # 组 · 次数", "Set # · *": "第 # 组 · *", "BW # lbs ✎": "体重 # lbs ✎", "Edit body weight": "修改体重", "Add a set": "加一组", "Set #, recorded": "第 # 组，已记录"});
 I18N.load({"Record set #": "سجّل المجموعة #", "Set # recorded · tap to undo": "سُجّلت المجموعة # · اضغط للتراجع", "All # sets done · + add a set": "اكتملت المجموعات الـ# · + أضف مجموعة", "Set # of #": "المجموعة # من #", "Set # · band help": "المجموعة # · مساعدة الشريط", "Set # · reps": "المجموعة # · التكرارات", "Set # · *": "المجموعة # · *", "BW # lbs ✎": "الوزن # lbs ✎", "Edit body weight": "عدّل وزن الجسم", "Add a set": "أضف مجموعة", "Set #, recorded": "المجموعة #، مسجّلة"}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
+I18N.load({"Hold an exercise, then drag it up or down to change the order.": "按住一个动作，上下拖动可以调整顺序。", "Edit": "编辑", "Copy as text": "复制为文字", "Copied. Paste it anywhere.": "已复制，可以粘贴到任何地方。", "Could not copy on this phone.": "这部手机无法复制。", "Edit workout": "编辑训练", "Remove": "移除", "+ Add a line": "+ 加一行", "+ Add an exercise": "+ 添加动作", "Reps of each set, separated by /. For example 12/12/10.": "每组的次数用 / 隔开，例如 12/12/10。", "Save changes": "保存修改", "Saving…": "正在保存…", "Saved your changes.": "修改已保存。", "Nothing changed.": "没有改动。", "Tap again to delete this whole day": "再点一次删除这一整天", "Saved, but the read-back did not match. Please look at columns J to M of your log tab.": "已保存，但回读不一致。请查看记录表的 J 到 M 列。", "reps": "次", "Remove this line": "删除这一行"});
+I18N.load({"Hold an exercise, then drag it up or down to change the order.": "اضغط مطولًا على تمرين ثم اسحبه لأعلى أو لأسفل لتغيير الترتيب.", "Edit": "تعديل", "Copy as text": "نسخ كنص", "Copied. Paste it anywhere.": "تم النسخ. الصقه في أي مكان.", "Could not copy on this phone.": "تعذّر النسخ على هذا الهاتف.", "Edit workout": "تعديل التمرين", "Remove": "إزالة", "+ Add a line": "+ إضافة سطر", "+ Add an exercise": "+ إضافة تمرين", "Reps of each set, separated by /. For example 12/12/10.": "تكرارات كل مجموعة مفصولة بـ /. مثال: 12/12/10.", "Save changes": "حفظ التعديلات", "Saved your changes.": "تم حفظ تعديلاتك.", "Nothing changed.": "لا يوجد تغيير.", "Tap again to delete this whole day": "اضغط مرة أخرى لحذف هذا اليوم كله", "Remove this line": "حذف هذا السطر"}, 'ar');
 I18N.load({"Profiles": "档案", "Main profile": "主档案", "Each profile has its own Workout Lite folder and Sheets in your Google Drive, so you can keep a separate log for another person.": "每个档案在你的 Google 云端硬盘里有自己的 Workout Lite 文件夹和表格，可以为另一个人单独记录。", "Looking for your profiles…": "正在查找你的档案…", "The highlighted one is open now. Tap another to switch.": "高亮的是当前打开的档案。点另一个即可切换。", "Tap again to switch": "再点一次以切换", "Name of a new profile": "新档案的名字", "Add profile": "添加档案", "Switching keeps you signed in. Save your session first: unsaved sets on this phone are cleared.": "切换不会退出登录。请先保存本次训练：这部手机上未保存的组会被清除。", "Type a name for the new profile first.": "请先输入新档案的名字。", "Profile:": "档案：", "Back to the main profile": "回到主档案"});
 I18N.load({"Profiles": "الملفات", "Main profile": "الملف الرئيسي", "Each profile has its own Workout Lite folder and Sheets in your Google Drive, so you can keep a separate log for another person.": "لكل ملف مجلد Workout Lite وجداول خاصة به في Google Drive، لتحتفظ بسجل مستقل لشخص آخر.", "Looking for your profiles…": "جارٍ البحث عن ملفاتك…", "The highlighted one is open now. Tap another to switch.": "الملف المميّز هو المفتوح الآن. اضغط على آخر للتبديل.", "Tap again to switch": "اضغط مرة أخرى للتبديل", "Name of a new profile": "اسم الملف الجديد", "Add profile": "إضافة ملف", "Switching keeps you signed in. Save your session first: unsaved sets on this phone are cleared.": "التبديل يبقيك مسجّل الدخول. احفظ جلستك أولًا: تُمسح المجموعات غير المحفوظة على هذا الهاتف.", "Type a name for the new profile first.": "اكتب اسمًا للملف الجديد أولًا.", "Profile:": "الملف:", "Back to the main profile": "العودة إلى الملف الرئيسي"}, 'ar');
 I18N.load({"Signed in as": "مسجّل الدخول باسم", "Use a different account": "استخدم حسابًا آخر", "Connecting to Google…": "جارٍ الاتصال بـ Google…"}, 'ar');
@@ -4144,7 +4199,9 @@ function starBtn(name) {
   return '<button class="star' + (on ? ' on' : '') + '" data-act="fav" data-name="' + esc(name) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from favourites' : 'Add to favourites') + '">' + (on ? '★' : '☆') + '</button>';
 }
 function dayRank(n) { n = String(n || ''); return /warm.?up/i.test(n) ? 0 : /dead.?hang/i.test(n) ? 2 : 1; }
-function dayOrder(list, get) { const g = get || (x => x); return list.map((x, i) => [x, i]).sort((a, b) => dayRank(g(a[0])) - dayRank(g(b[0])) || a[1] - b[1]).map(x => x[0]); }
+/* Fork 6: no more Warm-up first, Dead Hang last re-sorting: lists keep the order of the plan or of the Sheet. The plan's own
+   warm-up and cool-down switches (planNames) still put their pick first and last. */
+function dayOrder(list, get) { return list.slice(); }
 /* Ver 0.3w.13: warm-up and cool-down are set per day of the plan (d.wu, d.cd); days without their own setting follow the plan's old switch (p.warm) */
 function dayWu(p, d) { return d && d.wu != null ? !!d.wu : !!(p && p.warm); }
 function dayCd(p, d) { return d && d.cd != null ? !!d.cd : !!(p && p.warm); }
@@ -4308,6 +4365,122 @@ function dayRec(name, iso) {
   if (Math.max(...D.map(x => x.w)) > Math.max(...B.map(x => x.w))) return 'w';
   return D.some(x => { const h = B.filter(y => y.w >= x.w).map(y => y.r); return h.length && x.r > Math.max(...h); }) ? 'r' : '';
 }
+/* Fork 4 (al4131-beep, 2026-12-19): a saved day can be edited and copied as text. dayRaw is every saved row of the day in Sheet
+   order (warm-up included, so an edit never drops it); the edit sheet works on a copy and Save sends the whole day to
+   api_dayReplace. A reps field the user did not touch is sent back exactly as it was stored. */
+function dayRaw(iso) {
+  const key = keyOfIso(iso), out = []; let on = false;
+  for (const r of (S.archive || [])) {
+    if (r[0] === UPPER || r[0] === LOWER) { const i = parseUS(r[2]); on = !!i && keyOfIso(i) === key; continue; }
+    if (r[0] === END) { on = false; continue; }
+    if (!on || !r[0] || NOT_EX.test(r[0])) continue;
+    out.push({ name: r[0], w: String(r[1]), u: String(r[2] || ''), r: String(r[3]) });
+  }
+  if (!out.length) (S.history || new Map()).forEach((rows, name) => rows.forEach(x => { if (x.iso === iso) out.push({ name, w: x.weight == null || isNaN(x.weight) ? '' : String(x.weight), u: unitOf(name), r: String(x.reps == null ? '' : x.reps) }); }));
+  return out;
+}
+function dayText(iso) {
+  const wd = WEEKDAYS[new Date(iso + 'T12:00:00').getDay()], gs_ = archiveDayOn(iso); let nS = 0;
+  const lines = gs_.map(g => { const far = isFarmer(g.name), n = g.rows.reduce((a, x) => a + Math.max(1, splitReps(x[3], far).length), 0); nS += n;
+    return nmZ(bareName(g.name)) + ' (' + n + (n === 1 ? ' set' : ' sets') + '): ' + wdLine(g); });
+  return wd + ' ' + usOf(iso) + ' · ' + gs_.length + (gs_.length === 1 ? ' exercise' : ' exercises') + ' · ' + nS + ' sets\n' + lines.join('\n');
+}
+function dayCopy(iso) {
+  const t = dayText(iso), ok = () => toast('Copied. Paste it anywhere.'), old = () => { try { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); const y = document.execCommand('copy'); a.remove(); toast(y ? 'Copied. Paste it anywhere.' : 'Could not copy on this phone.'); } catch (e) { toast('Could not copy on this phone.'); } };
+  try { navigator.clipboard.writeText(t).then(ok, old); } catch (e) { old(); }
+}
+function deShow(name, raw) { return splitReps(raw, isFarmer(name)).join('/'); }
+function dayEdOpen(iso) {
+  const items = [], by = new Map();
+  dayRaw(iso).forEach(x => { if (!by.has(x.name)) { const it = { name: x.name, rows: [] }; by.set(x.name, it); items.push(it); } const rs = deShow(x.name, x.r); by.get(x.name).rows.push({ w: x.w, u: x.u || unitOf(x.name), r: rs, rs, r0: x.r }); });
+  S.dayEd = { iso, items, busy: false, err: '', arm: false }; deRender();
+}
+function deRender() { const l = $('#deList'), y = l ? l.scrollTop : 0; deForce = true; dePend = false; try { render(); } finally { deForce = false; } const l2 = $('#deList'); if (l2) l2.scrollTop = y; }
+/* Fork 5 (al4131-beep, 2026-12-19): reorder the exercises of the edit sheet. Hold an exercise's title for a third of a second,
+   then drag: the block follows the finger, the others slide out of the way, and the list scrolls near its edges. A finger
+   that moves before the hold ends is a normal scroll. */
+function deDragStart() {
+  const D = deDrag; if (!D || D.on || !S.dayEd || S.dayEd.busy) { deDrag = null; return; }
+  D.els = [...D.list.querySelectorAll('.de-ex')]; D.i = D.els.indexOf(D.el); if (D.i < 0 || D.els.length < 2) { deDrag = null; return; }
+  const rc = D.els.map(x => x.getBoundingClientRect()); D.mid = rc.map(r => r.top + r.height / 2); D.top0 = rc[D.i].top; D.h = rc[D.i].height; D.H = rc[D.i].height + 10; D.s0 = D.list.scrollTop; D.to = D.i; D.on = true;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  document.documentElement.classList.add('de-dragging'); D.el.classList.add('drag');
+  try { D.el.setPointerCapture(D.id); } catch (e) {} try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
+  D.sc = setInterval(() => { const D2 = deDrag; if (!D2 || !D2.on) return; const r = D2.list.getBoundingClientRect(), y = D2.y, st = D2.list.scrollTop;
+    if (y < r.top + 44) D2.list.scrollTop = st - 9; else if (y > r.bottom - 44) D2.list.scrollTop = st + 9; if (D2.list.scrollTop !== st) deDragMove(y); }, 16);
+  deDragMove(D.y);
+}
+function deDragMove(y) {
+  const D = deDrag; if (!D || !D.on) return; D.y = y;
+  const dy = (y - D.y0) + (D.list.scrollTop - D.s0), top = D.top0 + dy, bot = top + D.h; let to = 0;
+  D.mid.forEach((m, k) => { if (k !== D.i && m < (k < D.i ? top : bot)) to++; }); D.to = to;
+  D.el.style.transform = 'translateY(' + dy + 'px) scale(1.02)';
+  D.els.forEach((x, k) => { if (k === D.i) return; x.style.transform = k < D.i && k >= to ? 'translateY(' + D.H + 'px)' : k > D.i && k <= to ? 'translateY(' + (-D.H) + 'px)' : ''; });
+}
+function deDragEnd(commit) {
+  const D = deDrag; if (!D) return; deDrag = null; clearTimeout(D.t); clearInterval(D.sc); if (!D.on) return;
+  D.els.forEach(x => { x.style.transform = ''; }); D.el.classList.remove('drag'); document.documentElement.classList.remove('de-dragging');
+  if (commit && S.dayEd && D.to !== D.i) { const a = S.dayEd.items, it = a.splice(D.i, 1)[0]; a.splice(D.to, 0, it); S.dayEd.arm = false; }
+  deRender();
+}
+document.addEventListener('pointerdown', e => { if (deDrag) deDragEnd(false);
+  const hd = e.target.closest && e.target.closest('.de-exh'); if (!hd || e.target.closest('button') || !S.dayEd || S.dayEd.busy || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const el = hd.closest('.de-ex'), list = $('#deList'); if (!el || !list) return;
+  deDrag = { id: e.pointerId, el, list, x0: e.clientX, y0: e.clientY, y: e.clientY, on: false, t: setTimeout(deDragStart, 320) }; });
+document.addEventListener('pointermove', e => { const D = deDrag; if (!D || e.pointerId !== D.id) return;
+  if (!D.on) { D.y = e.clientY; if (Math.hypot(e.clientX - D.x0, e.clientY - D.y0) > 8) { clearTimeout(D.t); deDrag = null; } return; }
+  e.preventDefault(); deDragMove(e.clientY); });
+document.addEventListener('pointerup', e => { if (deDrag && e.pointerId === deDrag.id) deDragEnd(true); });
+document.addEventListener('pointercancel', e => { if (deDrag && e.pointerId === deDrag.id) deDragEnd(false); });
+document.addEventListener('touchmove', e => { if (deDrag && deDrag.on && e.cancelable) e.preventDefault(); }, { passive: false, capture: true });
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.de-exh')) e.preventDefault(); });
+function deUnit(u) { u = String(u || '').toLowerCase(); return /sec/.test(u) ? 's' : /min/.test(u) ? 'min' : u === 'reps' ? '' : 'lbs'; }
+function dayEdSheet() {
+  const E = S.dayEd; if (!E) return '';
+  const wd = WEEKDAYS[new Date(E.iso + 'T12:00:00').getDay()], dis = E.busy ? ' disabled' : '';
+  let h = '<div class="sheet-bg" data-act="de-close"><div class="sheet" role="dialog" aria-label="Edit workout" data-act="noop"><div class="sheet-h"><b><span>Edit workout</span> · <span>' + esc(wd) + '</span> <span translate="no">' + esc(usOf(E.iso).replace(/\/\d{4}$/, '')) + '</span></b><button class="btn sm" data-act="de-close">Close</button></div><div class="de-list" id="deList">';
+  E.items.forEach((it, i) => {
+    h += '<div class="de-ex" data-dei="' + i + '"><div class="de-exh"><span class="de-grip" aria-hidden="true">≡</span><b>' + esc(bareName(it.name)) + '</b><button class="de-x" data-act="de-ex-del" data-i="' + i + '"' + dis + '>Remove</button></div>';
+    it.rows.forEach((row, j) => { const u = deUnit(row.u), timed = u === 's' || u === 'min', at = ' data-i="' + i + '" data-j="' + j + '"' + dis;
+      h += '<div class="de-row">' + (u === '' && String(row.w).trim() === '' ? '' : '<input class="tin de-w" type="text" inputmode="decimal" autocomplete="off" data-de="w"' + at + ' value="' + esc(row.w) + '" aria-label="' + esc(u || 'weight') + '"><span class="de-u" translate="no">' + esc(u) + (timed ? '' : ' ×') + '</span>') +
+        (timed ? '<span class="de-r"></span>' : '<input class="tin de-r" type="text" autocomplete="off" autocorrect="off" spellcheck="false" data-de="r"' + at + ' value="' + esc(row.r) + '" placeholder="12/12/12" aria-label="reps">') +
+        '<button class="de-x rm" data-act="de-row-del"' + at + ' aria-label="Remove this line">✕</button></div>'; });
+    h += '<div><button class="linkbtn" data-act="de-row-add" data-i="' + i + '"' + dis + '>+ Add a line</button></div></div>';
+  });
+  const names = pickable().map(e => e.name).filter((n, i, a) => a.indexOf(n) === i && !E.items.some(it => it.name === n)).sort((a, b) => nmCmpT(nmZ(bareName(a)), nmZ(bareName(b))));
+  h += '<select class="tin" id="deAdd"' + dis + '><option value="">+ Add an exercise</option>' + names.map(n => '<option value="' + esc(n) + '">' + esc(nmZ(bareName(n))) + '</option>').join('') + '</select></div>' +
+    '<p class="hint"><span>Reps of each set, separated by /. For example 12/12/10.</span> <span>Hold an exercise, then drag it up or down to change the order.</span></p>' + (E.err ? '<p class="de-err">' + esc(E.err) + '</p>' : '') +
+    '<div class="row-acts"><button class="btn ' + (E.arm ? 'danger' : 'primary') + '" data-act="de-save"' + dis + '>' + (E.busy ? 'Saving…' : E.arm ? 'Tap again to delete this whole day' : 'Save changes') + '</button></div></div></div>';
+  return h;
+}
+function dayEdEntries() {
+  const out = [];
+  S.dayEd.items.forEach(it => it.rows.forEach(row => { const w = String(row.w == null ? '' : row.w).trim().replace(',', '.'); let r = String(row.r == null ? '' : row.r).trim();
+    r = r === row.rs ? String(row.r0 == null ? '' : row.r0) : r.split(/[^0-9.]+/).filter(Boolean).join('/');
+    if (w === '' && r === '') return; out.push({ name: it.name, w, r }); }));
+  return out;
+}
+async function dayEdSave() {
+  const E = S.dayEd; if (!E || E.busy) return;
+  if (NU) { toast(smpOn() ? 'Sample data: nothing is saved.' : 'Test: nothing is saved in the new-user walkthrough.'); return; }
+  if (!S.mcp) return;
+  const entries = dayEdEntries();
+  if (!entries.length && !E.arm) { E.arm = true; deRender(); setTimeout(() => { if (S.dayEd === E && E.arm && !E.busy) { E.arm = false; deRender(); } }, 4000); return; }
+  E.busy = true; E.err = ''; deRender(); setSync('busy', 'Saving…');
+  try {
+    const res = await withTimeout(gs('api_dayReplace', entries, E.iso), 60000);
+    await readSheet();
+    if (!res || !res.ok) throw { code: 'check' };
+    if (S.dayEd === E) S.dayEd = null;
+    if (!entries.length && S.hmCalSel === E.iso) S.hmCalSel = calLatest(S.hmCal);
+    toast(res.same ? 'Nothing changed.' : 'Saved your changes.');
+  } catch (err) {
+    E.busy = false; E.arm = false;
+    E.err = err && err.code === 'check' ? 'Saved, but the read-back did not match. Please look at columns J to M of your log tab.' : 'The change may not have reached the sheet. ' + codeText(err).text;
+    setSync('err', 'Save problem');
+  }
+  deRender();
+}
 function viewDayDone(iso) {
   const wd = WEEKDAYS[new Date(iso + 'T12:00:00').getDay()];
   let list = archiveDayOn(iso).map(g => ({ name: g.name, line: wdLine(g) }));
@@ -4322,7 +4495,8 @@ function viewDayDone(iso) {
   if (list.length) h += '<div class="wd-list">' + list.map(g => { const rk = dayRec(g.name, iso);
     return '<div class="wd-it"><b>' + esc(bareName(g.name)) + (rk ? ' <span class="wd-rec" role="img" aria-label="' + recTitle(rk) + '" title="' + recTitle(rk) + '">' + recBadge(rk) + '</span>' : '') + '</b><span>' + esc(g.line) + '</span></div>'; }).join('') + '</div>';
   else h += '<p class="wd-sub">Nothing was saved for this day.</p>';
-  return h + '</section>';
+  if (list.length) h += '<div class="wd-acts"><button class="btn sm" data-act="wd-edit" data-iso="' + iso + '">Edit</button><button class="btn sm" data-act="wd-copy" data-iso="' + iso + '">Copy as text</button></div>';
+  return h + '</section>' + (S.dayEd && S.dayEd.iso === iso ? dayEdSheet() : '');
 }
 function viewDone(d) {
   const day = archiveDayOn(d.date), LS = S.lastSave && S.lastSave.date === d.date ? S.lastSave : null;
@@ -5200,7 +5374,7 @@ function mergeIntoArchive(rows, entries, iso) {
   const key = keyOfIso(iso), dateText = usOf(iso);
   const isHeader = r => r[0] === UPPER || r[0] === LOWER;
   const keyOf = r => { const i = parseUS(r[2]); return i ? keyOfIso(i) : ''; };
-  const upper = [], lower = [];
+  const upper = [], lower = [], keep = [];
   let start = -1, end = -1;
   for (let i = 0; i < rows.length; i++) if (isHeader(rows[i]) && keyOf(rows[i]) === key) { start = i; break; }
   if (start >= 0) {
@@ -5208,9 +5382,9 @@ function mergeIntoArchive(rows, entries, iso) {
     for (let i = start; i < rows.length; i++) {
       const r = rows[i];
       if (r[0] === END) { end = i; break; }
-      if (isHeader(r)) { if (keyOf(r) !== key) { end = i - 1; break; } kind = r[0] === UPPER ? 'U' : 'L'; continue; }
+      if (isHeader(r)) { if (keyOf(r) !== key) { end = i - 1; break; } kind = r[0] === UPPER ? 'U' : 'L'; keep.push(r); continue; }
       if (r.join('') === '') continue;
-      (kind === 'U' ? upper : lower).push(r);
+      (kind === 'U' ? upper : lower).push(r); keep.push(r);
     }
   }
   if (start >= 0) {
@@ -5219,17 +5393,12 @@ function mergeIntoArchive(rows, entries, iso) {
     entries = entries.filter(e => { const k = dupKey(e.name, e.w, e.r); const n = have.get(k) || 0; if (n) { have.set(k, n - 1); return false; } return true; });
   }
   mergeIntoArchive.added = entries.length;
-  const hasU = upper.length > 0 || entries.some(e => kindOf(e.name) === 'U');
-  const hasL = lower.length > 0 || entries.some(e => kindOf(e.name) === 'L');
-  const neutralTo = (hasU || !hasL) ? 'U' : 'L';
-  entries.forEach(e => {
-    let k = kindOf(e.name); if (k === 'N') k = neutralTo;
-    (k === 'U' ? upper : lower).push([e.name, e.w, unitOf(e.name), e.r]);
-  });
-  const block = [];
-  if (upper.length) { block.push([UPPER, '', dateText, '']); upper.forEach(r => block.push(r)); }
-  if (lower.length) { block.push([LOWER, '', dateText, '']); lower.forEach(r => block.push(r)); }
-  block.push([END, '', LINE, '']);
+  /* Fork 6: same rule as merge_ in the Google layer: one block, in the order done; additions go after what is there */
+  const fresh = entries.map(e => [e.name, e.w, unitOf(e.name), e.r]), block = [];
+  if (!keep.length) { if (fresh.length) { const nU = entries.filter(e => kindOf(e.name) === 'U').length, nL = entries.filter(e => kindOf(e.name) === 'L').length;
+      block.push([nL > nU ? LOWER : UPPER, '', dateText, '']); fresh.forEach(r => block.push(r)); } }
+  else { keep.forEach(r => block.push(r)); fresh.forEach(r => block.push(r)); }
+  if (block.length) block.push([END, '', LINE, '']);
   if (start >= 0) return rows.slice(0, start).concat(block, rows.slice(end + 1));
   let at = rows.length;
   for (let i = 0; i < rows.length; i++) { const k = isHeader(rows[i]) ? keyOf(rows[i]) : ''; if (k !== '' && k < key) { at = i; break; } }
@@ -5407,7 +5576,9 @@ function vpApply() {
   if (window.visualViewport) visualViewport.addEventListener('resize', () => dockCheck(300));
 }
 let holdRend = false;
-function render() { if (shTouch) { shPend = true; return; } shArrive(); if (tchDown && !window.event && !holdRend) { bgPend = true; return; } const rf = rtSpot(); EAT_IDX = null; EAT_ON = true; try { render0(); } finally { EAT_ON = false; EAT_IDX = null; renderTimer(); rtFly(rf); try { smpDeco(); } catch (x) {} } }
+let deForce = false, dePend = false, deDrag = null;
+function deTyping() { const a = document.activeElement; return !!(S.dayEd && a && a.dataset && a.dataset.de && a.tagName === 'INPUT'); }
+function render() { if (!deForce && (deTyping() || (deDrag && deDrag.on))) { dePend = true; return; } if (shTouch) { shPend = true; return; } shArrive(); if (tchDown && !window.event && !holdRend) { bgPend = true; return; } const rf = rtSpot(); EAT_IDX = null; EAT_ON = true; try { render0(); } finally { EAT_ON = false; EAT_IDX = null; renderTimer(); rtFly(rf); try { smpDeco(); } catch (x) {} } }
 const DOCK_ADD = '<button class="dock-add" id="dockAdd" data-act="fadd-open" hidden><span class="da-c" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 11h18a9 9 0 0 1-18 0Z M8 7c0-2 2-2 2-4 M12 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="da-t">Add food</span></button>';
 let dayLockSig = '', hmAutoT = [0, 0];
 function render0() {
@@ -9555,10 +9726,17 @@ const ACTIONS = {
   'lx-all'(b, it, e, act) { S.lxAllOpen = true; S.azQ = ''; render(); },
   'lx-all-close'(b, it, e, act) { S.lxAllOpen = false; S.azQ = ''; render(); },
   'lx-all-go'(b, it, e, act) { S.lxAllOpen = false; S.azQ = ''; lxGo(b.dataset.name); },
+  'wd-edit'(b, it, e, act) { dayEdOpen(b.dataset.iso); },
+  'wd-copy'(b, it, e, act) { dayCopy(b.dataset.iso); },
+  'de-close'(b, it, e, act) { if (S.dayEd && S.dayEd.busy) return; S.dayEd = null; deRender(); },
+  'de-row-add'(b, it, e, act) { const x = S.dayEd && S.dayEd.items[+b.dataset.i]; if (!x) return; const last = x.rows[x.rows.length - 1]; x.rows.push({ w: last ? last.w : '', u: last ? last.u : unitOf(x.name), r: '', rs: null, r0: '' }); S.dayEd.arm = false; deRender(); },
+  'de-row-del'(b, it, e, act) { const E = S.dayEd, x = E && E.items[+b.dataset.i]; if (!x) return; x.rows.splice(+b.dataset.j, 1); if (!x.rows.length) E.items.splice(+b.dataset.i, 1); E.arm = false; deRender(); },
+  'de-ex-del'(b, it, e, act) { const E = S.dayEd; if (!E) return; E.items.splice(+b.dataset.i, 1); E.arm = false; deRender(); },
+  'de-save'(b, it, e, act) { dayEdSave(); },
   'add-grp'(b, it, e, act) { if (S.addGrp === b.dataset.k) return; S.addGrp = b.dataset.k; store.set('wlite.addgrp.v1', S.addGrp); S.azQ = ''; render(); },
   'add-open'(b, it, e, act) { S.addOpen = true; S.azQ = ''; render(); },
   'add-close'(b, it, e, act) { S.addOpen = false; render(); },
-  'add-ex'(b, it, e, act) { S.addOpen = false; { const ni = newItem(b.dataset.name), L = S.draft.items, k = dayRank(ni.name) === 2 ? -1 : L.findIndex(x => dayRank(x.name) === 2 && !x.done); if (k >= 0) L.splice(k, 0, ni); else L.push(ni); }     saveDraft(); render(); toast(bareName(b.dataset.name) + ' added.'); },
+  'add-ex'(b, it, e, act) { S.addOpen = false; { const ni = newItem(b.dataset.name), L = S.draft.items, k = L.findIndex(x => x.cool && !x.done); if (k >= 0) L.splice(k, 0, ni); else L.push(ni); }     saveDraft(); render(); toast(bareName(b.dataset.name) + ' added.'); },
   'save'(b, it, e, act) { S.confirm = true; render(); },
   'wd-more'(b, it, e, act) { S.moreDate = todayIso(); if (S.draft && !draftHasWork(S.draft)) { S.draft = { date: todayIso(), items: [], done: true }; saveDraft(); } render(); },
   'save-no'(b, it, e, act) { S.confirm = false; render(); },
@@ -9997,8 +10175,12 @@ document.addEventListener('click', e => {
   if (S.tab === 'food' && FOOD_EDIT_ACTS.has(act) && foodFuture()) { toast('Future days can\'t be edited. Log food for today or an earlier day.'); return; }
   if (ACTIONS[act]) ACTIONS[act](b, it, e, act);
 });
+document.addEventListener('change', e => { const el = e.target; if (!el || el.id !== 'deAdd' || !S.dayEd || !el.value) return;
+  const n = el.value; if (!S.dayEd.items.some(x => x.name === n)) S.dayEd.items.push({ name: n, rows: [{ w: '', u: unitOf(n), r: '', rs: null, r0: '' }] }); S.dayEd.arm = false; deRender(); const l = $('#deList'); if (l) l.scrollTop = l.scrollHeight; });
+document.addEventListener('focusout', e => { const el = e.target; if (!dePend || !el || !el.dataset || !el.dataset.de) return; setTimeout(() => { if (dePend && !deTyping()) { dePend = false; render(); } }, 80); });
 document.addEventListener('input', e => {
-  const el = e.target; if (el.id === 'azQ') { S.azQ = el.value; azFilter(); return; }
+  const el = e.target; if (el.dataset && el.dataset.de && S.dayEd) { const x = S.dayEd.items[+el.dataset.i], row = x && x.rows[+el.dataset.j]; if (row) { row[el.dataset.de] = el.value; S.dayEd.arm = false; } return; }
+  if (el.id === 'azQ') { S.azQ = el.value; azFilter(); return; }
   if (el.id === 'wbName') { if (S.wb) S.wb.pname = el.value; return; }
   if (el.id === 'shIn') { if (S.shIn) { S.shIn.txt = el.value; const pv = $('#shPrev'); if (pv) pv.innerHTML = shPrev(planFromLink(el.value)); } return; }
   if (el.id === 'wbQ') { if (S.wb && S.wb.b) { S.wb.b.q = el.value; const L = $('#wbList'); if (L) L.innerHTML = wbPickList(S.wb.b, wbPool()); document.querySelectorAll('.wb-px .lx-tab').forEach(c => c.classList.toggle('on', !el.value.trim() && c.dataset.v === S.wb.b.filt)); } return; }
