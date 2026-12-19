@@ -2412,7 +2412,7 @@ body.hm-cal #view, body.hm-cal #view * { -webkit-user-select: none; user-select:
 <div class="mt" id="miniTimer" hidden aria-label="Rest timer"></div>
 <div class="tabbar" id="dock"><div class="wrap dockrow">
   <button class="dock-go" id="dockGo" data-act="wheel-open" aria-label="Go to: open the tab wheel" title="Go to"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12.0" cy="4.0" r="1.9" fill="currentColor"/><circle cx="18.9" cy="8.0" r="1.9" fill="currentColor"/><circle cx="18.9" cy="16.0" r="1.9" fill="currentColor"/><circle cx="12.0" cy="20.0" r="1.9" fill="currentColor"/><circle cx="5.1" cy="16.0" r="1.9" fill="currentColor"/><circle cx="5.1" cy="8.0" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-  <button class="dock-fb" id="dockFb" data-act="fb-open" aria-label="Send feedback" title="Feedback"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5h-1A1.5 1.5 0 0 1 3 16V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M12 8.6v3.6"/><circle cx="12" cy="14.8" r=".5" fill="currentColor"/></svg></button>
+  <button class="dock-fb" id="dockFb" style="display:none" data-act="fb-open" aria-label="Send feedback" title="Feedback"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5h-1A1.5 1.5 0 0 1 3 16V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M12 8.6v3.6"/><circle cx="12" cy="14.8" r=".5" fill="currentColor"/></svg></button>
   <button class="dock-btn" id="dockBtn" data-act="dock-home" aria-label="Home"></button>
   <button class="dock-add" id="dockAdd" data-act="fadd-open" hidden><span class="da-c" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 11h18a9 9 0 0 1-18 0Z M8 7c0-2 2-2 2-4 M12 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="da-t">Add food</span></button>
   <button class="dock-back" id="dockBack" data-act="dock-back" aria-label="Back to all of today's exercises (keeps what you typed)" title="Back to all exercises" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -2453,6 +2453,11 @@ const ls = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const APP_NAME = 'Workout Lite';
+/* Fork 1 (al4131-beep, 2026-12-18): profiles. One Google account can keep several folders in My Drive: "Workout Lite" (the main
+   profile) and "Workout Lite - <name>", each with its own two Sheets and settings files. The open profile is kept on this phone. */
+const K_PROF = 'wweb.profile.v1';
+const profClean = s => String(s == null ? '' : s).replace(/['"\\\/]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24).trim();
+const PROFILE = profClean(ls.get(K_PROF)), PROF_SUFFIX = PROFILE ? ' - ' + PROFILE : '';
 const UNITS = ['lbs', 'mins', 'seconds', 'reps'];
 const CATS = ['push', 'pull', 'legs', 'core & cardio'];
 const EX_TAB = 'Exercises';
@@ -2904,9 +2909,9 @@ function trimTail(v) { while (v.length && v[v.length - 1].join('') === '') v.pop
 const fileIds = {}, K_FOLDER = 'wweb.folder.v1';
 async function wlFolder(create) {
   const c = ls.get(K_FOLDER); if (c) return c;
-  const fs = await gfetch(DRIVE + '?fields=files(id)&orderBy=createdTime&pageSize=10&q=' + encodeURIComponent("name = '" + APP_NAME + "' and mimeType = 'application/vnd.google-apps.folder' and 'root' in parents and trashed = false"));
+  const fs = await gfetch(DRIVE + '?fields=files(id)&orderBy=createdTime&pageSize=10&q=' + encodeURIComponent("name = '" + APP_NAME + PROF_SUFFIX + "' and mimeType = 'application/vnd.google-apps.folder' and 'root' in parents and trashed = false"));
   let id = ((fs.files || [])[0] || {}).id || '';
-  if (!id && create) id = (await gfetch(DRIVE + '?fields=id', { method: 'POST', body: JSON.stringify({ name: APP_NAME, mimeType: 'application/vnd.google-apps.folder', parents: ['root'] }) })).id;
+  if (!id && create) id = (await gfetch(DRIVE + '?fields=id', { method: 'POST', body: JSON.stringify({ name: APP_NAME + PROF_SUFFIX, mimeType: 'application/vnd.google-apps.folder', parents: ['root'] }) })).id;
   if (id) ls.set(K_FOLDER, id);
   return id;
 }
@@ -2990,7 +2995,7 @@ async function api_data() {
   const [ex, ar] = await Promise.all([readExW(L.id), readArchW(L.id, L.c.tab, 0)]);
   return { ex, ar, url: L.m.spreadsheetUrl, title: L.m.properties.title, tab: L.c.tab };
 }
-const WL_FOLDER = APP_NAME, WL_LOG = APP_NAME + ' log', WL_FOOD = APP_NAME + ' food', WL_LOG_SID = 101, WL_PLAN_SID = 20261103;
+const WL_FOLDER = APP_NAME + PROF_SUFFIX, WL_LOG = APP_NAME + ' log' + PROF_SUFFIX, WL_FOOD = APP_NAME + ' food' + PROF_SUFFIX, WL_LOG_SID = 101, WL_PLAN_SID = 20261103;
 const MIME_FOLDER = 'application/vnd.google-apps.folder', MIME_SHEET = 'application/vnd.google-apps.spreadsheet';
 const WL_NAVY = { red: 20 / 255, green: 40 / 255, blue: 75 / 255 };
 const WL_BODY_COLS = ['Date','Time','Weight(kg)','BMI','Body Fat Percentage(%)','Body Fat Mass(kg)','Muscle Percentage(%)','Muscle Mass(kg)','Skeletal Muscle Percentage(%)','Skeletal Muscle Mass(kg)','Bone Percentage(%)','Bone Mass(kg)','Protein Percentage(%)','Protein Mass(kg)','Body Water Percentage(%)','Body Water Mass(kg)','Fat-Free Mass(kg)','Subcutaneous Fat(%)','Visceral Fat','BMR(kcal)','Metabolic Age'];
@@ -3094,6 +3099,13 @@ async function api_useExisting(link, tab) {
 async function api_deleteAll() {
   const f = await wlFolder(false); if (f) await gfetch(DRIVE + '/' + f, { method: 'PATCH', body: JSON.stringify({ trashed: true }) });
   [K_CFG, K_FOLDER, K_FOOD].forEach(k => ls.del(k)); return true;
+}
+async function api_profiles() {
+  const fs = await driveList("name contains '" + APP_NAME + "' and mimeType = '" + MIME_FOLDER + "' and 'root' in parents");
+  const names = [''];
+  fs.forEach(f => { const n = String(f.name || ''); if (n.indexOf(APP_NAME + ' - ') !== 0) return; const k = n.slice(APP_NAME.length + 3); if (k && profClean(k) === k && names.indexOf(k) < 0) names.push(k); });
+  if (names.indexOf(PROFILE) < 0) names.push(PROFILE);
+  return { current: PROFILE, names: [''].concat(names.slice(1).sort((a, b) => a.localeCompare(b))) };
 }
 async function api_forget() { ls.del(K_CFG); await appDelete('config.json'); await appDelete('draft.json'); return true; }
 async function api_draftGet() { return (await appRead('draft.json')) || ''; }
@@ -3327,7 +3339,7 @@ async function sheetsCall(tool, input) {
   if (tool === 'batch_clear_values') return gfetch(SHEETS + id + '/values:batchClear', { method: 'POST', body: JSON.stringify({ ranges: input.ranges || [] }) });
   throw new Error('Not available in the web version: ' + tool);
 }
-const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll };
+const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll, api_profiles };
 function runner() {
   let ok = () => {}, no = () => {};
   const p = new Proxy({}, { get(_, k) {
@@ -3343,7 +3355,7 @@ function runner() {
 }
 window.google = window.google || {};
 window.google.script = { get run() { return runner(); } };
-window.__wweb = { signIn, signOut, token, minutesLeft, sheets: sheetsCall, starterFoods: STARTER_FOODS, starterEx: STARTER_EXERCISES };
+window.__wweb = { profile: PROFILE, signIn, signOut, token, minutesLeft, sheets: sheetsCall, starterFoods: STARTER_FOODS, starterEx: STARTER_EXERCISES };
 const got = takeTokenFromUrl();
 if (token() && !hasScope('drive.file')) ls.del(K_TOK);
 const bounced = Date.now() - (ls.get(K_BOUNCE) || 0) < 30000;
@@ -3587,6 +3599,8 @@ I18N.load({"Notes on recent app errors on this phone are added, to help find the
 I18N.load({"Record set #": "记录第 # 组", "Set # recorded · tap to undo": "第 # 组已记录 · 点按撤销", "All # sets done · + add a set": "# 组全部完成 · + 加一组", "Set # of #": "第 # 组 / 共 # 组", "Set # · band help": "第 # 组 · 弹力带助力", "Set # · reps": "第 # 组 · 次数", "Set # · *": "第 # 组 · *", "BW # lbs ✎": "体重 # lbs ✎", "Edit body weight": "修改体重", "Add a set": "加一组", "Set #, recorded": "第 # 组，已记录"});
 I18N.load({"Record set #": "سجّل المجموعة #", "Set # recorded · tap to undo": "سُجّلت المجموعة # · اضغط للتراجع", "All # sets done · + add a set": "اكتملت المجموعات الـ# · + أضف مجموعة", "Set # of #": "المجموعة # من #", "Set # · band help": "المجموعة # · مساعدة الشريط", "Set # · reps": "المجموعة # · التكرارات", "Set # · *": "المجموعة # · *", "BW # lbs ✎": "الوزن # lbs ✎", "Edit body weight": "عدّل وزن الجسم", "Add a set": "أضف مجموعة", "Set #, recorded": "المجموعة #، مسجّلة"}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
+I18N.load({"Profiles": "档案", "Main profile": "主档案", "Each profile has its own Workout Lite folder and Sheets in your Google Drive, so you can keep a separate log for another person.": "每个档案在你的 Google 云端硬盘里有自己的 Workout Lite 文件夹和表格，可以为另一个人单独记录。", "Looking for your profiles…": "正在查找你的档案…", "The highlighted one is open now. Tap another to switch.": "高亮的是当前打开的档案。点另一个即可切换。", "Tap again to switch": "再点一次以切换", "Name of a new profile": "新档案的名字", "Add profile": "添加档案", "Switching keeps you signed in. Save your session first: unsaved sets on this phone are cleared.": "切换不会退出登录。请先保存本次训练：这部手机上未保存的组会被清除。", "Type a name for the new profile first.": "请先输入新档案的名字。", "Profile:": "档案：", "Back to the main profile": "回到主档案"});
+I18N.load({"Profiles": "الملفات", "Main profile": "الملف الرئيسي", "Each profile has its own Workout Lite folder and Sheets in your Google Drive, so you can keep a separate log for another person.": "لكل ملف مجلد Workout Lite وجداول خاصة به في Google Drive، لتحتفظ بسجل مستقل لشخص آخر.", "Looking for your profiles…": "جارٍ البحث عن ملفاتك…", "The highlighted one is open now. Tap another to switch.": "الملف المميّز هو المفتوح الآن. اضغط على آخر للتبديل.", "Tap again to switch": "اضغط مرة أخرى للتبديل", "Name of a new profile": "اسم الملف الجديد", "Add profile": "إضافة ملف", "Switching keeps you signed in. Save your session first: unsaved sets on this phone are cleared.": "التبديل يبقيك مسجّل الدخول. احفظ جلستك أولًا: تُمسح المجموعات غير المحفوظة على هذا الهاتف.", "Type a name for the new profile first.": "اكتب اسمًا للملف الجديد أولًا.", "Profile:": "الملف:", "Back to the main profile": "العودة إلى الملف الرئيسي"}, 'ar');
 I18N.load({"Signed in as": "مسجّل الدخول باسم", "Use a different account": "استخدم حسابًا آخر", "Connecting to Google…": "جارٍ الاتصال بـ Google…"}, 'ar');
 I18N.load({"In the bar at the bottom of Safari (on some iPhones, tap": "在 Safari 底部的栏里（有些 iPhone 要先点", "first).": "）。", "Scroll down and tap \"Add to Home Screen\"": "向下滑动，点\"添加到主屏幕\"", "Test mode: on this device it would show as *.": "测试模式：在这台设备上会显示为*。", "a computer (the iPhone steps are shown)": "电脑（这里显示 iPhone 的步骤）", "an in-app browser": "应用内浏览器", "Android Chrome": "安卓 Chrome", "another iPhone browser": "其他 iPhone 浏览器", "Safari on iPhone": "iPhone 上的 Safari"});
 I18N.load({"In the bar at the bottom of Safari (on some iPhones, tap": "في الشريط أسفل Safari (في بعض أجهزة iPhone، اضغط", "first).": "أولًا).", "Scroll down and tap \"Add to Home Screen\"": "مرّر للأسفل واضغط \"إضافة إلى الشاشة الرئيسية\"", "Test mode: on this device it would show as *.": "وضع الاختبار: على هذا الجهاز سيظهر كـ *.", "a computer (the iPhone steps are shown)": "كمبيوتر (تظهر خطوات iPhone)", "an in-app browser": "متصفح داخل تطبيق", "Android Chrome": "Chrome على Android", "another iPhone browser": "متصفح آخر على iPhone", "Safari on iPhone": "Safari على iPhone"}, 'ar');
@@ -7585,7 +7599,7 @@ const APP_VERSIONS = [
 ];
 const VER_URL = 'versions.json?v=' + APP_VERSIONS[0][0];
 let VER_OLD = null;
-const USAGE_URL = 'https://script.google.com/macros/s/AKfycbwH9SUdnU6dRsg8lBv6eLE70UkMuvODb5ZIoySOGUjAF3ZOqkTyT12mAMDQwOcMxwW1/exec';
+const USAGE_URL = ''; /* Fork 2 (al4131-beep, 2026-12-18): no daily usage note and no feedback sent to the original maker's script */
 const K_PING = 'wlite.ping.v1';
 function usagePing() {
   if (!window.__wweb || !USAGE_URL) return;
@@ -7599,6 +7613,7 @@ function usagePing() {
    JPEG) go to the owner's usage script, which saves them in the "Feedback" tab of the usage Sheet and the picture in a
    "Workout Lite feedback" folder, with the sender's Gmail, name and app version. */
 function fbCard() {
+  if (!USAGE_URL) return '';
   return '<div class="subcard fbc"><p class="sub-h">Feedback</p><p class="hint">Found a bug or a glitch, or have an idea? Tell us here. A screenshot helps.</p>' +
     '<div class="row-acts"><button class="btn primary" data-act="fb-open">Send feedback…</button></div><p class="hint">Or tap the speech bubble at the bottom of any page.</p></div>';
 }
@@ -7660,6 +7675,7 @@ const SHARE_URL = 'https://sqiangqi.github.io/workout-lite/';
 const SHARE_TEXT = 'Try Workout Lite, a free workout and food app. Open the link on your phone and add it to your Home Screen for the full-screen app. ' +
   'You sign in with Google; your data stays in your own Google Drive, private to you. Delete all my data in Settings removes it anytime.';
 function shareCard() {
+  return ''; /* Fork 2: sharing is off in this copy */
   if (!S.isOwner) return '';
   return '<div class="subcard"><p class="sub-h">Share the app</p><button class="tm-it" data-act="share-app"><b>Send the app to a friend</b><span>Opens your share sheet with the link and a short note</span></button>' +
     '<details class="wk"><summary>The message</summary><p class="share-msg">' + esc(SHARE_TEXT).replace(/\n/g, '<br>') + '<br><br>' + esc(SHARE_URL) + '</p></details></div>';
@@ -8684,6 +8700,41 @@ const WK_ACTIONS = {
       clearTimeout(v._tdh); v._tdh = setTimeout(() => { v.classList.remove('td-hl'); v.querySelectorAll('.td-hl .lit, #view .lit').forEach(x => x.classList.remove('lit')); }, 2200); return; }
     if (S.tdEd && !e.target.closest('.tc, [data-act]') && !(window.__wbJust && Date.now() - window.__wbJust < 400)) { S.tdEd = false; render(); } });
 })();
+/* Fork 1: profiles. Settings > Profiles lists the profile folders found in Drive, switches between them and adds a new one.
+   A switch clears this phone's copy of the data (sign-in and language are kept), stores the profile name and reloads; the
+   page then opens that profile's folder, or the first-open screen when the folder is not there yet. */
+const PROF_KEY = 'wweb.profile.v1';
+const profName = s => String(s == null ? '' : s).replace(/['"\\\/]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24).trim();
+const profNow = () => (window.__wweb && window.__wweb.profile) || '';
+function profLoad() {
+  if (S.profs || S.profBusy) return;
+  S.profBusy = true;
+  gs('api_profiles').then(r => { S.profs = (r && r.names) || null; }).catch(() => {}).then(() => { if (!S.profs) S.profs = profNow() ? ['', profNow()] : ['']; S.profBusy = false; render(); });
+}
+function profSwitch(name) {
+  name = profName(name);
+  try { appSync.quiet = true; clearTimeout(draftTimer); clearTimeout(hsnapT); } catch (e) {}
+  const keep = ['wweb.token.v1', 'wweb.email.v1', 'wweb.full.v1', 'qsapp.lang.v1'];
+  const gone = k => /^(wweb|wlite|qsapp)\./.test(k) && keep.indexOf(k) < 0;
+  try { Object.keys(localStorage).filter(gone).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { Object.keys(sessionStorage).filter(gone).forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
+  Object.keys(MEM).forEach(k => delete MEM[k]); Object.keys(SESS).forEach(k => delete SESS[k]);
+  try { if (name) localStorage.setItem(PROF_KEY, JSON.stringify(name)); } catch (e) {}
+  location.reload();
+}
+function profSection() {
+  if (NU || !window.__wweb || S.setupTest) return '';
+  profLoad();
+  const cur = profNow(), list = S.profs || (cur ? ['', cur] : ['']), typed = ($('#profNew') || {}).value || '';
+  return '<p class="section-h">Profiles</p><div class="panel">' +
+    '<p>Each profile has its own Workout Lite folder and Sheets in your Google Drive, so you can keep a separate log for another person.</p>' +
+    '<div class="row-acts">' + list.map(n => { const on = n === cur, arm = !on && S.profArm === n;
+      return '<button class="btn' + (on ? ' primary' : arm ? ' danger' : '') + '" data-act="prof-use" data-n="' + esc(n) + '" aria-pressed="' + on + '">' + (arm ? 'Tap again to switch' : n ? '<span translate="no">' + esc(n) + '</span>' : 'Main profile') + '</button>'; }).join('') + '</div>' +
+    '<p class="hint">' + (S.profBusy ? 'Looking for your profiles…' : 'The highlighted one is open now. Tap another to switch.') + '</p>' +
+    '<input class="tin" id="profNew" type="text" maxlength="24" autocomplete="off" placeholder="Name of a new profile" value="' + esc(typed) + '">' +
+    '<div class="row-acts"><button class="btn" data-act="prof-add">Add profile</button></div>' +
+    '<p class="hint">Switching keeps you signed in. Save your session first: unsaved sets on this phone are cleared.</p></div>';
+}
 function viewSettings() {
   let h = problemBox();
   const [v, d] = APP_VERSIONS[0];
@@ -8701,6 +8752,7 @@ function viewSettings() {
     (S.foodSheet.url ? '<a class="btn" href="' + esc(S.foodSheet.url) + '" target="_blank" rel="noopener">Open the food Sheet</a>' : '') +
     '<button class="btn' + (S.foodArmed ? ' danger' : '') + '" data-act="food-forget">' + (S.foodArmed ? 'Tap again to switch' : 'Use a different food Sheet') + '</button></div><p class="hint">Switching only changes where the Food tab saves; nothing in the Sheet is deleted.</p>'
     : '<p>Not set up yet: open the Food tab to create one or use one you have.</p>') + '</div>';
+  h += profSection();
   h += '<p class="section-h">Google account</p><div class="panel">' +
     '<p>' + (S.email ? 'Signed in as <b>' + esc(S.email) + '</b>' : 'Signed in with Google') + '</p>' +
     '<div class="row-acts"><button class="btn' + (S.outArmed ? ' danger' : '') + '" data-act="sign-out">' + (S.outArmed ? 'Tap again to sign out' : 'Sign out / switch account') + '</button></div>' +
@@ -8724,9 +8776,11 @@ function viewSetup() {
   let h = (S.setupTest ? '<div class="tm-bar"><b>Test: first open</b><button class="btn sm" data-act="tm-setup-end">Leave test</button></div>' : '') + langRow() + '<div class="setup-hero"><h1>Workout Lite</h1><p>Log your sets, see your progress, and keep everything in a Google Sheet in your own Drive.</p></div>';
   if (S.setupMsg) h += '<div class="notice err" role="alert"><div>' + esc(S.setupMsg) + '</div></div>';
   if (S.initState === 'wait') return h + '<div class="empty">Connecting to Google…</div>';
+  const pfN = profNow(), pfS = pfN ? esc(' - ' + pfN) : '', pfB = pfN ? '<b translate="no">' : '<b>';
   h += '<div class="panel">' + (S.email ? '<p>Signed in as <b>' + esc(S.email) + '</b> · <button class="linkbtn" data-act="sign-out-now">Use a different account</button></p>' : '') +
-    '<p>Tap the button to make a folder named <b>Workout Lite</b> in your My Drive, with two Google Sheets:</p>' +
-    '<ul class="setup-list"><li><b>Workout Lite log</b>: exercises, your sessions and week plans</li><li><b>Workout Lite food</b>: food log, quick foods and body weight</li></ul>' +
+    (pfN ? '<p>Profile: <b translate="no">' + esc(pfN) + '</b> · <button class="linkbtn" data-act="prof-home">Back to the main profile</button></p>' : '') +
+    '<p>Tap the button to make a folder named ' + pfB + 'Workout Lite' + pfS + '</b> in your My Drive, with two Google Sheets:</p>' +
+    '<ul class="setup-list"><li>' + pfB + 'Workout Lite log' + pfS + '</b>: exercises, your sessions and week plans</li><li>' + pfB + 'Workout Lite food' + pfS + '</b>: food log, quick foods and body weight</li></ul>' +
     '<p class="hint">Only you can see them unless you share them. If the folder is already there (from another phone or an earlier try), it is used and finished.</p>' +
     '<div class="row-acts"><button class="btn primary" data-act="cfg-new"' + (busy ? ' disabled' : '') + '>' + (S.setupBusy === 'new' ? 'Setting up your folder…' : 'Create my Workout Lite folder') + '</button></div></div>';
   h += '<details class="panel"' + (S.setupTabs || S.setupOpen ? ' open' : '') + '><summary><b>Use a Sheet I already have</b></summary>' +
@@ -8846,10 +8900,10 @@ function weekPlansPanel() {
         '<div class="pc-ks"><div><b>' + hrs + ' h</b><small>' + (st.len === 7 ? 'a week' : 'a ' + st.len + '-day cycle') + '</small></div><div><b>' + avg + ' min</b><small>a workout</small></div><div><b>' + st.nw + '</b><small>' + (st.nw === 1 ? 'workout' : 'workouts') + '</small></div></div>' +
         '<div class="pc-mid">' + pcRadar(st) + '<div class="pc-rt">' + (st.pull + st.push ? '<p class="pc-t">Pull vs push</p><div class="pc-pp"><small>Pull <b>' + st.pull + '</b></small><div><i class="pcl" style="flex:' + (st.pull || .001) + '"></i><i class="pcr" style="flex:' + (st.push || .001) + '"></i></div><small><b>' + st.push + '</b> Push</small></div>' : '') +
         '<p class="pc-t">Minutes per day</p><div class="pc-tm" style="grid-template-columns:repeat(' + st.len + ',1fr)">' + st.keys.map((k, i) => '<span title="' + esc(k) + ': ' + (st.per[i] ? st.per[i] + ' min' : 'rest') + '"><i class="' + (st.per[i] ? 'w' : '') + '" style="height:' + (st.per[i] ? Math.max(8, Math.round(st.per[i] / Math.max(60, ...st.per) * 36)) : 3) + 'px"></i><small>' + esc(st.len === 7 ? (I18N.lang === 'zh' ? ({ Mon: '一', Tue: '二', Wed: '三', Thu: '四', Fri: '五', Sat: '六', Sun: '日' }[k] || k[0]) : I18N.lang === 'ar' ? ({ Mon: 'ن', Tue: 'ث', Wed: 'ر', Thu: 'خ', Fri: 'ج', Sat: 'س', Sun: 'ح' }[k] || k[0]) : k[0]) : k.replace(/^D/, '')) + '</small></span>').join('') + '</div></div></div>' +
-        '<div class="pc-acts"><button class="pt-a" data-act="wp-edit" data-id="' + esc(p.id) + '" aria-label="Edit ' + esc(p.name) + '" title="Edit">' + WP_IC.edit + '</button><button class="pt-a" data-act="sh-out" data-id="' + esc(p.id) + '" aria-label="Share ' + esc(p.name) + '" title="Share">' + WP_IC.share + '</button>' +
+        '<div class="pc-acts"><button class="pt-a" data-act="wp-edit" data-id="' + esc(p.id) + '" aria-label="Edit ' + esc(p.name) + '" title="Edit">' + WP_IC.edit + '</button>' +
         '<button class="pt-a" data-act="wp-del-ask" data-id="' + esc(p.id) + '" aria-label="Delete ' + esc(p.name) + '" title="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button></div></div>'; }).join('') +
       '<div class="pc new"><button class="pt-newb" data-act="wp-new"' + (noNew ? ' disabled' : '') + '><span class="pt-plus" aria-hidden="true">+</span><b>Create plan</b>' + (full ? '<small>You can keep 3 plans; delete one first</small>' : '') + '</button>' +
-      '<button class="pt-sh" data-act="sh-in"' + (S.wp.state === 'wait' ? ' disabled' : '') + '>or add a shared one</button></div></div>';
+      '</div></div>';
     if (n) h += '<div class="pc-dots" aria-hidden="true">' + S.wp.plans.map((p, i) => '<i data-i="' + i + '"></i>').join('') + '<i class="add" data-i="' + n + '">+</i></div><p class="pc-hint">Swipe to see your other plans</p>';
   }
   if (!n) h += '<p class="hint pt-hint">Make a plan for your week: pick a workout for each day.</p>';
@@ -9534,6 +9588,11 @@ const ACTIONS = {
         ['wlite.food.v1', 'wlite.qf.v1', 'wlite.body.v1'].forEach(k => store.del(k)); toast('The Food tab will ask for a Sheet.'); render(); }).catch(e => toast(codeText(e).text));
       return; },
   'sign-out'(b, it, e, act) { if (!S.outArmed) { S.outArmed = true; render(); setTimeout(() => { if (S.outArmed) { S.outArmed = false; render(); } }, 4000); return; } S.outArmed = false; gs('api_signOut').catch(e => toast(codeText(e).text)); },
+  'prof-use'(b, it, e, act) { const n = profName(b.dataset.n || ''); if (n === profNow()) return;
+    if (S.profArm !== n) { S.profArm = n; render(); setTimeout(() => { if (S.profArm === n) { S.profArm = null; render(); } }, 4000); return; }
+    S.profArm = null; profSwitch(n); },
+  'prof-add'(b, it, e, act) { const n = profName(($('#profNew') || {}).value || ''); if (!n) { toast('Type a name for the new profile first.'); return; } if (n === profNow()) return; profSwitch(n); },
+  'prof-home'(b, it, e, act) { if (S.setupTest) { toast('Test: nothing is created.'); return; } profSwitch(''); },
   'sign-out-now'(b, it, e, act) { if (S.setupTest) { toast('Test: nothing is created.'); return; } gs('api_signOut').catch(e => toast(codeText(e).text)); },
   'fb-open'(b, it, e, act) { S.fb = S.fb || {}; if (S.fb.ok) S.fb = {}; S.fb.msg = ''; S.fbOpen = true; renderFb(); },
   'fb-close'(b, it, e, act) { S.fbOpen = false; renderFb(); },
