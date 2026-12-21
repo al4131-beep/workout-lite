@@ -1955,6 +1955,10 @@ html:root #view .card[data-id].focus.rc .rt-opt:active { background: var(--bg); 
 .rcp-wv::-webkit-scrollbar { display: none; }
 /* Fork 7: weight wheel in two parts (whole number . one decimal) */
 .rcp.rcp2 { width: 216px; }
+.rcp-u { display: flex; gap: 6px; justify-content: center; align-items: center; box-sizing: border-box; height: 36px; padding: 0 0 8px; }
+.rcp.rcp2.u::before { top: 148px; }
+.rcp-u button { border: 1px solid var(--line); background: none; color: var(--muted); font: 600 13px var(--font-body, inherit); padding: 5px 16px; border-radius: 999px; cursor: pointer; }
+.rcp-u button.on { background: var(--brand); color: #fff; border-color: var(--brand); }
 .rcp-2 { display: flex; align-items: center; }
 .rcp-2 .rcp-wv { flex: 1 1 0; min-width: 0; }
 .rcp-2 .rcp-wv.dec { flex: 0 0 64px; }
@@ -2318,6 +2322,64 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 .lx-list { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 8px; overflow-y: auto; padding: 3px 4px 16px 3px; overscroll-behavior: contain; scrollbar-width: none; }
 .lx-rail::-webkit-scrollbar, .lx-list::-webkit-scrollbar { display: none; }
 .lx-tab { flex: none; height: 34px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 2px rgba(0,0,0,.06); cursor: pointer; }
+/* Fork 10: Analyzer (testing) */
+.an-head { display: flex; align-items: center; gap: 10px; margin: 2px 2px 12px; }
+.an-badge { flex: none; background: var(--gold); color: #1b2740; font: 700 11px var(--font-display, inherit); letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+.an-head p { margin: 0; font-size: 13px; color: var(--muted); }
+.an-card { background: var(--surface); border-radius: 16px; padding: 14px; margin-bottom: 14px; display: grid; gap: 12px; }
+.an-card h2 { margin: 0; font-size: 18px; }
+.an-card h3 { margin: 4px 0 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.an-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.an-st { background: var(--bg); border-radius: 12px; padding: 9px 11px; min-width: 0; }
+.an-st span { display: block; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.an-st b { display: block; font: 700 21px var(--font-display, inherit); color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 1px; }
+.an-st small { display: block; font-size: 12px; color: var(--muted); }
+.an-st.wide { grid-column: 1 / -1; }
+.an-rows { display: grid; gap: 6px; }
+.an-row { display: grid; grid-template-columns: 82px 1fr 34px; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); }
+.an-row i { display: block; height: 10px; border-radius: 0 4px 4px 0; background: var(--accent); min-width: 2px; }
+.an-row em { font-style: normal; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.an-list { display: grid; gap: 4px; font-size: 14px; }
+.an-list div { display: flex; justify-content: space-between; gap: 10px; }
+.an-list div span:last-child { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.an-ai { display: flex; flex-wrap: wrap; gap: 8px; }
+.an-ai .btn { flex: 1 1 30%; }
+.an-pre { margin: 0; max-height: 150px; overflow: auto; background: var(--bg); border-radius: 10px; padding: 10px; font: 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; color: var(--ink); }
+.an-chart svg { display: block; width: 100%; height: auto; }
+.an-chart .ax { fill: var(--muted); font: 10px var(--font-body, sans-serif); }
+.an-chart .gr { stroke: var(--line); stroke-width: 1; }
+.an-chart .ln { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.an-chart .pt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.an-chart .pr { fill: var(--gold); stroke: var(--surface); stroke-width: 2; }
+.an-chart .br { fill: var(--accent); }
+.an-chart .hit { fill: transparent; cursor: pointer; }
+.an-chart .vl { fill: var(--ink); font: 600 10px var(--font-body, sans-serif); }
+.an-leg { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+.an-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.an-tip { min-height: 18px; font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .an-chart .ln, :root[data-theme="dark"] .an-chart .pt, :root[data-theme="dark"] .an-chart .br, :root[data-theme="dark"] .an-row i { stroke: #9fb4d6; fill: #9fb4d6; }
+:root[data-theme="dark"] .an-chart .ln { fill: none; }
+:root[data-theme="dark"] .an-chart .pt { stroke: var(--surface); }
+/* Fork 8: RPE, rest, next-time goal, duration */
+.nt-row { display: flex; gap: 6px; align-items: stretch; }
+.nt-row .nt-btn { flex: 1 1 auto; min-width: 0; width: auto; }
+.mt-chip { flex: none; border: 1px dashed var(--line); background: none; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.mt-chip.has { border-style: solid; color: var(--ink); background: var(--bg); }
+.mt-chip b { font-weight: 700; margin-left: 3px; }
+.rpe-g { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.rpe-g .btn { padding: 12px 0; font-size: 18px; }
+.rs-now { text-align: center; padding: 6px 0 12px; font: 700 44px var(--font-display, inherit); font-variant-numeric: tabular-nums; color: var(--ink); }
+.rs-now span { font: 400 16px var(--font-body, inherit); color: var(--muted); }
+.rs-fill { display: flex; align-items: center; justify-content: center; gap: 8px; padding-bottom: 12px; }
+.rs-fill select { width: 84px; padding: 10px 8px; font-size: 18px; }
+.sv-l { display: grid; gap: 4px; margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.sv-l .tin { font-size: 16px; }
+.wd-goal { margin: 10px 2px 0; font-size: 14px; color: var(--ink); }
+.wd-goal b { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.de-meta { display: flex; align-items: center; gap: 6px; }
+.de-meta .tin { background: var(--surface); padding: 9px 8px; min-width: 0; }
+.de-meta select.tin { flex: 0 0 74px; }
+.de-meta input.tin { flex: 1 1 0; }
 /* Fork 7: comments and the Last time panel */
 .nt-btn { display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box; border: 1px dashed var(--line); background: none; border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13px; color: var(--muted); text-align: left; cursor: pointer; }
 .nt-btn.has { border-style: solid; color: var(--ink); background: var(--bg); }
@@ -2351,7 +2413,7 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 /* Fork 4: saved-day buttons and the Edit workout sheet */
 .wd-acts { display: flex; gap: 8px; padding-top: 12px; }
 .wd-acts .btn { flex: 1; }
-.de-list { max-height: calc(72vh - 170px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: grid; gap: 10px; padding: 2px; }
+.de-list { max-height: calc(88vh - 210px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: grid; gap: 10px; padding: 2px; }
 .de-ex { background: var(--bg); border-radius: 12px; padding: 10px; display: grid; gap: 8px; }
 .de-exh { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 16px; }
 .de-row { display: flex; align-items: center; gap: 6px; }
@@ -3238,31 +3300,66 @@ async function api_dayReplace(entries, iso) {
 }
 /* Fork 7 (al4131-beep, 2026-12-20): one comment per exercise per day, kept in a "Comments" tab of the log Sheet (Date as
    yyyy-mm-dd, Exercise, Comment; all plain text). The tab is made the first time a comment is saved. */
-const NOTE_TAB = 'Comments';
-async function readNotesW(id) { return pad(await getVals(id, q1(NOTE_TAB) + '!A2:C6000'), 3); }
+/* Fork 9 (al4131-beep, 2026-12-21): the profiles of one Google account share their exercises. Each profile keeps its own
+   Exercises tab, so on opening a profile the app looks at the other profiles' tabs and adds here what is missing (at most 8 per
+   run). exshare.json in this profile's folder lists every name this profile has had or been offered: an exercise deleted here
+   later is on that list and is not brought back. */
+async function api_exShare() {
+  const fs = await driveList("name contains '" + APP_NAME + "' and mimeType = '" + MIME_FOLDER + "' and 'root' in parents");
+  const mine = APP_NAME + PROF_SUFFIX, others = fs.filter(f => f.name !== mine && (f.name === APP_NAME || String(f.name).indexOf(APP_NAME + ' - ') === 0));
+  if (!others.length) return { added: [], profiles: 0, more: 0 };
+  const L = await openLogW(), cur = await readExW(L.id), bare = n => String(n || '').trim().replace(/^\d+ /, '').toLowerCase();
+  const have = new Set(cur.map(r => bare(r[2])).filter(Boolean));
+  let seen = []; try { seen = JSON.parse((await appRead('exshare.json')) || '[]'); } catch (e) {} if (!Array.isArray(seen)) seen = [];
+  const seenS = new Set(seen), n0 = seenS.size, want = [];
+  for (const f of others) {
+    try {
+      const j = await gfetch(DRIVE + '?fields=files(id,name)&pageSize=10&q=' + encodeURIComponent("name='config.json' and '" + f.id + "' in parents and trashed=false")), cf = (j.files || [])[0]; if (!cf) continue;
+      const c = JSON.parse(await gfetch(DRIVE + '/' + cf.id + '?alt=media', {}, true)); if (!c || !c.sheetId || c.sheetId === L.id) continue;
+      (await readExW(c.sheetId)).forEach(r => { const b = bare(r[2]), cat = String(r[1] || '').trim().toLowerCase(), unit = String(r[5] || '').trim();
+        if (!b || have.has(b) || seenS.has(b) || NOT_EX.test(String(r[2])) || CATS.indexOf(cat) < 0 || UNITS.indexOf(unit) < 0) return;
+        have.add(b); want.push(['', cat, String(r[2]).trim(), String(r[3] || ''), String(r[4] || ''), unit]); });
+    } catch (e) {}
+  }
+  const added = [], now = want.slice(0, 8);
+  for (const r of now) { try { await api_addExercise(r, r[2]); added.push(r[2]); seenS.add(bare(r[2])); } catch (e) {} }
+  cur.forEach(r => { const b = bare(r[2]); if (b) seenS.add(b); });
+  if (seenS.size !== n0) { try { await appWrite('exshare.json', JSON.stringify([...seenS])); } catch (e) {} }
+  return { added, profiles: others.length, more: want.length - now.length };
+}
+const NOTE_TAB = 'Comments', NOTE_HEAD = ['Date', 'Exercise', 'Comment', 'RPE', 'Rest'];
+/* Fork 8 (al4131-beep, 2026-12-21): the tab also holds RPE and Rest per exercise (columns D and E), and one "(session)" row per
+   day: its Comment is the next-time goal and its Rest is the session's length ("42 min"). A tab made by Fork 7 has three
+   columns; it is widened the first time something is written. */
+async function noteGrid(id) { const m = await gfetch(SHEETS + id + '?fields=sheets.properties'), q = (m.sheets || []).map(x => x.properties).find(x => x && x.title === NOTE_TAB); return q ? { sid: q.sheetId, cols: (q.gridProperties && q.gridProperties.columnCount) || 0 } : null; }
+async function readNotesW(id, cols) { return pad(await getVals(id, q1(NOTE_TAB) + '!A2:' + (cols >= 5 ? 'E' : 'C') + '6000'), 5); }
 async function api_notesGet() {
-  const L = await openLogW(); if (!(NOTE_TAB in L.tabs)) return { rows: [] };
-  return { rows: (await readNotesW(L.id)).filter(r => r[0] && r[1] && r[2]) };
+  const L = await openLogW(), g = await noteGrid(L.id); if (!g) return { rows: [] };
+  return { rows: (await readNotesW(L.id, g.cols)).filter(r => r[0] && r[1] && (r[2] || r[3] || r[4])) };
 }
 async function api_notesSet(iso, map) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || !map || typeof map !== 'object') throw new Error('Bad comment data.');
   const names = Object.keys(map).filter(n => n && !NOT_EX.test(n)); if (!names.length) return { ok: true, n: 0 };
-  const L = await openLogW(), id = L.id, txt = n => String(map[n] == null ? '' : map[n]).replace(/\s+/g, ' ').trim().slice(0, 500), lit = v => "'" + v;
-  if (!(NOTE_TAB in L.tabs)) {
-    if (!names.some(n => txt(n))) return { ok: true, n: 0 };
-    const r = await batch(id, [{ addSheet: { properties: { title: NOTE_TAB, gridProperties: { rowCount: 6000, columnCount: 3, frozenRowCount: 1 } } } }]);
-    const sid = r.replies[0].addSheet.properties.sheetId;
-    await batch(id, [{ repeatCell: { range: { sheetId: sid, startRowIndex: 0, endRowIndex: 6000, startColumnIndex: 0, endColumnIndex: 3 }, cell: { userEnteredFormat: { numberFormat: { type: 'TEXT' } } }, fields: 'userEnteredFormat.numberFormat' } }]);
-    await putVals(id, q1(NOTE_TAB) + '!A1:C1', [['Date', 'Exercise', 'Comment']]);
+  const t = x => String(x == null ? '' : x).replace(/\s+/g, ' ').trim(), lit = v => v === '' ? '' : "'" + v;
+  const norm = n => { const v = map[n], o = v && typeof v === 'object' ? v : { c: v }; return [t(o.c).slice(0, 500), t(o.rpe).slice(0, 8), t(o.rest).slice(0, 20)]; };
+  const L = await openLogW(), id = L.id, g = await noteGrid(id), fmtTxt = (sid, c0) => ({ repeatCell: { range: { sheetId: sid, startRowIndex: 0, endRowIndex: 6000, startColumnIndex: c0, endColumnIndex: 5 }, cell: { userEnteredFormat: { numberFormat: { type: 'TEXT' } } }, fields: 'userEnteredFormat.numberFormat' } });
+  if (!g) {
+    if (!names.some(n => norm(n).some(Boolean))) return { ok: true, n: 0 };
+    const r = await batch(id, [{ addSheet: { properties: { title: NOTE_TAB, gridProperties: { rowCount: 6000, columnCount: 5, frozenRowCount: 1 } } } }]);
+    await batch(id, [fmtTxt(r.replies[0].addSheet.properties.sheetId, 0)]);
+    await putVals(id, q1(NOTE_TAB) + '!A1:E1', [NOTE_HEAD]);
+  } else if (g.cols < 5) {
+    await batch(id, [{ appendDimension: { sheetId: g.sid, dimension: 'COLUMNS', length: 5 - g.cols } }, fmtTxt(g.sid, g.cols)]);
+    await putVals(id, q1(NOTE_TAB) + '!A1:E1', [NOTE_HEAD]);
   }
-  const rows = await readNotesW(id); let n = 0;
+  const rows = await readNotesW(id, 5); let n = 0;
   for (const name of names) {
-    const t = txt(name), at = rows.findIndex(r => r[0] === iso && r[1] === name);
-    if (at >= 0 && rows[at][2] === t) continue;
-    if (at < 0 && !t) continue;
+    const v = norm(name), any = v.some(Boolean), at = rows.findIndex(r => r[0] === iso && r[1] === name);
+    if (at >= 0 && rows[at].slice(2, 5).join('\u0001') === v.join('\u0001')) continue;
+    if (at < 0 && !any) continue;
     let i = at; if (i < 0) { i = rows.findIndex(r => r.join('') === ''); if (i < 0) i = rows.length; }
-    const row = t ? [iso, name, t] : ['', '', ''];
-    await putVals(id, q1(NOTE_TAB) + '!A' + (i + 2) + ':C' + (i + 2), [t ? row.map(lit) : row]);
+    const row = any ? [iso, name].concat(v) : ['', '', '', '', ''];
+    await putVals(id, q1(NOTE_TAB) + '!A' + (i + 2) + ':E' + (i + 2), [row.map(lit)]);
     rows[i] = row; n++;
   }
   return { ok: true, n };
@@ -3463,7 +3560,7 @@ async function sheetsCall(tool, input) {
   if (tool === 'batch_clear_values') return gfetch(SHEETS + id + '/values:batchClear', { method: 'POST', body: JSON.stringify({ ranges: input.ranges || [] }) });
   throw new Error('Not available in the web version: ' + tool);
 }
-const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll, api_profiles, api_dayReplace, api_notesGet, api_notesSet };
+const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll, api_profiles, api_dayReplace, api_notesGet, api_notesSet, api_exShare };
 function runner() {
   let ok = () => {}, no = () => {};
   const p = new Proxy({}, { get(_, k) {
@@ -3723,7 +3820,16 @@ I18N.load({"Notes on recent app errors on this phone are added, to help find the
 I18N.load({"Record set #": "记录第 # 组", "Set # recorded · tap to undo": "第 # 组已记录 · 点按撤销", "All # sets done · + add a set": "# 组全部完成 · + 加一组", "Set # of #": "第 # 组 / 共 # 组", "Set # · band help": "第 # 组 · 弹力带助力", "Set # · reps": "第 # 组 · 次数", "Set # · *": "第 # 组 · *", "BW # lbs ✎": "体重 # lbs ✎", "Edit body weight": "修改体重", "Add a set": "加一组", "Set #, recorded": "第 # 组，已记录"});
 I18N.load({"Record set #": "سجّل المجموعة #", "Set # recorded · tap to undo": "سُجّلت المجموعة # · اضغط للتراجع", "All # sets done · + add a set": "اكتملت المجموعات الـ# · + أضف مجموعة", "Set # of #": "المجموعة # من #", "Set # · band help": "المجموعة # · مساعدة الشريط", "Set # · reps": "المجموعة # · التكرارات", "Set # · *": "المجموعة # · *", "BW # lbs ✎": "الوزن # lbs ✎", "Edit body weight": "عدّل وزن الجسم", "Add a set": "أضف مجموعة", "Set #, recorded": "المجموعة #، مسجّلة"}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
-I18N.load({"Download": "下载", "PDF file": "PDF 文件", "Web page": "网页", "Both are made on this phone, free, in the Training Session Log form and in the language of the app. The web page has a Print button that can also save a PDF.": "两种都在本机生成，免费，按训练记录表的版式排版，语言跟随 app 当前语言。网页里有打印按钮，也可以存成 PDF。", "The file could not be made on this phone.": "这部手机上无法生成文件。",
+I18N.load({"Analyzer": "分析", "Testing": "测试版", "A first sample of the Analyzer. The numbers come from the workouts saved in your Sheet.": "分析功能的第一个样例。数字来自你表格里保存的训练记录。", "Overview": "总览", "Workouts": "训练次数", "Training since": "开始训练", "Per week, last 4 weeks": "近 4 周每周次数", "Exercises": "动作数", "Got stronger": "有进步的动作", "No new best in 4+ weeks": "4 周以上没破纪录",
+  "Sets by body part, last 30 days": "近 30 天各部位组数", "Least trained": "练得最少", "Most improved": "进步最大", "Longest without a new best": "最久没破纪录", "Ask an AI coach": "让 AI 教练分析", "Copy prompt": "复制提示词", "Open ChatGPT": "打开 ChatGPT", "Open Claude": "打开 Claude",
+  "Copies a summary of your training as a prompt. Open a new chat in ChatGPT or Claude and paste it.": "把你的训练汇总成一段提示词并复制。在 ChatGPT 或 Claude 里新开一个对话，粘贴进去即可。", "Prompt copied. Paste it into a new chat.": "提示词已复制，粘贴到新对话里。",
+  "One exercise": "单个动作", "Start": "起点", "Now": "现在", "Change": "变化", "Best": "最好成绩", "Last increase": "上次进步", "Increases": "进步次数", "Average time between increases": "平均多久进步一次", "Since the last increase": "距上次进步", "Sessions": "训练次数",
+  "Top set per workout": "每次训练的最高一组", "Days between new bests": "每次破纪录间隔的天数", "Workout": "训练", "New best": "破纪录", "Not enough workouts yet for a trend.": "训练次数还不够，看不出趋势。", "No saved workouts to analyze yet.": "还没有可以分析的训练记录。", "none yet": "还没有", "Add a workout": "补记训练",
+  "From last time": "上次练的", "# exercises added from your other profiles.": "已从其他档案添加 # 个动作。", "Rest": "休息", "Not set": "未设置", "Time it": "计时", "Fill in": "手动填写", "Stop and fill in": "停止并填入", "Clear": "清除", "Next time goal": "下次目标", "Duration (min)": "训练时长（分钟）", "Duration": "训练时长",
+  "How hard it felt. 10: nothing left. 9: one more rep in you. 8: two more. 7: three more.": "这组有多吃力。10：力竭；9：还能再做 1 个；8：还能再做 2 个；7：还能再做 3 个。",
+  "Starting the 2:00 or 3:00 countdown fills this in too. You can change it here at any time.": "开始 2:00 或 3:00 的倒计时也会自动填入这里，之后随时可以在这里改。",
+  "e.g. bench 105 for 4 x 10": "例如：卧推 105 做 4 x 10", "min": "分", "RPE saved.": "RPE 已保存。", "Rest saved.": "休息时间已保存。",
+  "Download": "下载", "PDF file": "PDF 文件", "Web page": "网页", "Both are made on this phone, free, in the Training Session Log form and in the language of the app. The web page has a Print button that can also save a PDF.": "两种都在本机生成，免费，按训练记录表的版式排版，语言跟随 app 当前语言。网页里有打印按钮，也可以存成 PDF。", "The file could not be made on this phone.": "这部手机上无法生成文件。",
   "Rest timer": "休息计时", "Ring when the app is in the background": "app 在后台时也响铃", "While you rest, the timer plays a silent sound that ends with the beeps, so the phone lets it ring with the app in the background or the screen locked. Music from other apps is paused while the timer runs. Keep the phone off silent.": "休息期间计时器会播放一段无声音频，结尾是提示音，所以 app 在后台或锁屏时手机也会响。计时期间其他 app 的音乐会被暂停。请关闭手机静音。",
   "Add a comment": "添加备注", "Comment": "备注", "Save": "保存", "How it felt, form cues, what to change next time…": "感受、动作要点、下次要调整什么…", "Comment saved.": "备注已保存。", "The comment could not be saved to your Sheet.": "备注没能保存到表格。",
   "Last": "上次", "Last time": "上次记录", "No earlier entries for this exercise.": "这个动作还没有之前的记录。", "Earlier": "更早", "today": "今天", "yesterday": "昨天", "Close": "关闭",
@@ -4318,6 +4424,7 @@ function ensureDraft() {
 let draftTimer = null, draftRemoteReady = false;
 function saveDraft(now) {
   if (!S.draft || S.tmDemo) return;
+  try { const nd = S.draft.items.reduce((a, x) => a + filledSets(x).length, 0); if (nd && !S.draft.t0) S.draft.t0 = Date.now(); if (nd > (S.draft.nd || 0)) S.draft.t1 = Date.now(); S.draft.nd = nd; } catch (e) {}
   if (now !== true && S.savedSync && buildEntries(S.draft).length) { S.savedSync = null; S.lastSave = null; setSync('ok', 'Synced ' + timeShort(S.loadedAt || Date.now())); }
   S.draft.at = Date.now();
   store.set(K_DRAFT, S.draft);
@@ -4443,20 +4550,62 @@ function dayRec(name, iso) {
 /* Fork 7 (al4131-beep, 2026-12-20): comments. S.notes maps "yyyy-mm-dd|Exercise" to the text; it is read from the Comments tab
    after each Sheet read (at most once a minute) and a copy stays on this phone. A comment typed on Today lives on the draft
    item (it.note) until the session is saved. */
-function notesMap() { if (!S.notes) { S.notes = new Map(); try { (store.get('wlite.notes.v1') || []).forEach(x => S.notes.set(x[0], x[1])); } catch (e) {} } return S.notes; }
-function noteOf(iso, name) { return notesMap().get(iso + '|' + name) || ''; }
+/* Fork 9: bring in exercises that the account's other profiles have (see api_exShare). Runs a few seconds after the data is in,
+   at most every 6 hours on this phone, and again right after a switch of profile (a switch clears this phone's copy). */
+let exShareBusy = false;
+function exShareRun() {
+  if (NU || !S.mcp || !window.__wweb || exShareBusy || S.saving) return;
+  const at = +store.get('wlite.exshare.at') || 0; if (Date.now() - at < 6 * 3600e3) return;
+  exShareBusy = true; store.set('wlite.exshare.at', Date.now());
+  gs('api_exShare').then(r => { exShareBusy = false; const n = r && r.added ? r.added.length : 0; if (r && r.more) store.set('wlite.exshare.at', 0);
+    if (n) { toast(T_('# exercises added from your other profiles.', n)); readSheet(); } }).catch(() => { exShareBusy = false; store.set('wlite.exshare.at', 0); });
+}
+const SESSION = '(session)';
+function notesMap() { if (!S.notes) { S.notes = new Map(); try { (store.get('wlite.notes.v1') || []).forEach(x => S.notes.set(x[0], { c: x[1] || '', rpe: x[2] || '', rest: x[3] || '' })); } catch (e) {} } return S.notes; }
+function metaOf(iso, name) { return notesMap().get(iso + '|' + name) || { c: '', rpe: '', rest: '' }; }
+function noteOf(iso, name) { return metaOf(iso, name).c || ''; }
+function notesKeep() { store.set('wlite.notes.v1', [...notesMap()].map(([k, v]) => [k, v.c, v.rpe, v.rest])); }
 let notesAt = 0;
 function notesLoad(force) {
   if (NU || !S.mcp || !window.__wweb || (!force && Date.now() - notesAt < 60000)) return; notesAt = Date.now();
-  gs('api_notesGet').then(r => { const m = new Map(); ((r && r.rows) || []).forEach(x => m.set(x[0] + '|' + x[1], x[2])); S.notes = m; store.set('wlite.notes.v1', [...m]); render(); }).catch(() => { notesAt = 0; });
+  gs('api_notesGet').then(r => { const m = new Map(); ((r && r.rows) || []).forEach(x => m.set(x[0] + '|' + x[1], { c: x[2] || '', rpe: x[3] || '', rest: x[4] || '' })); S.notes = m; notesKeep(); render(); }).catch(() => { notesAt = 0; });
 }
 function notesPut(iso, map) {
   const m = notesMap(), names = Object.keys(map); if (!names.length) return Promise.resolve();
-  names.forEach(n => { const t = String(map[n] || '').replace(/\s+/g, ' ').trim(); if (t) m.set(iso + '|' + n, t); else m.delete(iso + '|' + n); }); store.set('wlite.notes.v1', [...m]);
+  const t = x => String(x == null ? '' : x).replace(/\s+/g, ' ').trim(), send = {};
+  names.forEach(n => { const v = map[n], o = v && typeof v === 'object' ? v : { c: v }, e = { c: t(o.c), rpe: t(o.rpe), rest: t(o.rest) }; if (e.c || e.rpe || e.rest) m.set(iso + '|' + n, e); else m.delete(iso + '|' + n); send[n] = e; });
+  notesKeep();
   if (NU || !S.mcp) return Promise.resolve();
-  return withTimeout(gs('api_notesSet', iso, map), 60000).catch(() => { toast('The comment could not be saved to your Sheet.'); });
+  return withTimeout(gs('api_notesSet', iso, send), 60000).catch(() => { toast('The comment could not be saved to your Sheet.'); });
 }
-function noteLine(it) { const t = String(it.note || '').trim(); return '<button class="nt-btn' + (t ? ' has' : '') + '" data-act="note-open" aria-label="Comment"><i aria-hidden="true">✎</i><span' + (t ? ' translate="no"' : '') + '>' + (t ? esc(t) : 'Add a comment') + '</span></button>'; }
+/* Fork 8 (al4131-beep, 2026-12-21): rest is kept in seconds on the draft item and as "m:ss" in the Sheet. A bare number typed by
+   hand means minutes up to 10 and seconds above that. */
+function restFmt(sec) { sec = Math.max(0, Math.round(+sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+function restSec(t) { t = String(t == null ? '' : t).trim(); const m = /^(\d+)\s*[:'’′]\s*(\d{0,2})/.exec(t); if (m) return +m[1] * 60 + (+m[2] || 0); const n = parseFloat(t); return isNaN(n) || n <= 0 ? 0 : n <= 10 ? Math.round(n * 60) : Math.round(n); }
+function restNorm(t) { const x = restSec(t); return x ? restFmt(x) : ''; }
+function restTick(t) { const x = restSec(t); if (!x) return ''; const m = Math.floor(x / 60), r = x % 60; return (m ? m + '\u2019' : '') + (r ? r + '\u201d' : ''); }
+function durOf(d) { if (d.dur != null && String(d.dur).trim() !== '') return String(d.dur).trim(); return d.t0 && d.t1 && d.t1 - d.t0 >= 60000 ? String(Math.round((d.t1 - d.t0) / 60000)) : ''; }
+function noteLine(it) {
+  const t = String(it.note || '').trim(), r = String(it.rpe || '').trim(), rs = it.rest ? restFmt(it.rest) : '';
+  return '<div class="nt-row"><button class="nt-btn' + (t ? ' has' : '') + '" data-act="note-open" aria-label="Comment"><i aria-hidden="true">✎</i><span' + (t ? ' translate="no"' : '') + '>' + (t ? esc(t) : 'Add a comment') + '</span></button>' +
+    '<button class="mt-chip' + (r ? ' has' : '') + '" data-act="rpe-open"><span translate="no">RPE</span>' + (r ? '<b translate="no">' + esc(r) + '</b>' : '') + '</button>' +
+    '<button class="mt-chip' + (rs ? ' has' : '') + '" data-act="rest-open"><span>Rest</span>' + (rs ? '<b translate="no">' + rs + '</b>' : '') + '</button></div>';
+}
+function metaSheets() {
+  const find = id => id && S.draft ? S.draft.items.find(x => x.id === id) : null, a = find(S.rpeEd), b = find(S.restEd); let h = '';
+  if (a) h += '<div class="sheet-bg" data-act="meta-close"><div class="sheet" role="dialog" aria-label="RPE" data-act="noop"><div class="sheet-h"><b><span translate="no">RPE</span> · <span>' + esc(bareName(a.name)) + '</span></b><button class="btn sm" data-act="meta-close">Close</button></div>' +
+    '<div class="rpe-g">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => '<button class="btn' + (String(a.rpe) === String(n) ? ' primary' : '') + '" data-act="rpe-set" data-v="' + n + '" translate="no">' + n + '</button>').join('') + '</div>' +
+    '<p class="hint">How hard it felt. 10: nothing left. 9: one more rep in you. 8: two more. 7: three more.</p>' + (a.rpe ? '<div class="row-acts"><button class="btn" data-act="rpe-set" data-v="">Clear</button></div>' : '') + '</div></div>';
+  if (b) { const sw = S.sw && S.sw.id === b.id, cur = b.rest ? restFmt(b.rest) : '', cs = +b.rest || 0, opt = (n, on) => '<option value="' + n + '"' + (n === on ? ' selected' : '') + '>' + n + '</option>';
+    h += '<div class="sheet-bg" data-act="meta-close"><div class="sheet" role="dialog" aria-label="Rest" data-act="noop"><div class="sheet-h"><b><span>Rest</span> · <span>' + esc(bareName(b.name)) + '</span></b><button class="btn sm" data-act="meta-close">Close</button></div>' +
+      '<div class="rs-now">' + (sw ? '<b id="swClock" translate="no">' + restFmt((Date.now() - S.sw.t0) / 1000) + '</b>' : cur ? '<b translate="no">' + cur + '</b>' : '<span>Not set</span>') + '</div>' +
+      (sw ? '<div class="row-acts"><button class="btn primary" data-act="rest-stop">Stop and fill in</button></div>'
+        : S.restFill ? '<div class="rs-fill"><select class="tin" id="rsMin" aria-label="min">' + Array.from({ length: 11 }, (_, n) => opt(n, Math.floor(cs / 60))).join('') + '</select><span>min</span><select class="tin" id="rsSec" aria-label="s">' + Array.from({ length: 12 }, (_, n) => opt(n * 5, Math.round((cs % 60) / 5) * 5 % 60)).join('') + '</select><span translate="no">s</span></div><div class="row-acts"><button class="btn primary" data-act="rest-fill-ok">Save</button></div>'
+        : '<div class="wd-acts"><button class="btn primary" data-act="rest-time">Time it</button><button class="btn" data-act="rest-fill">Fill in</button>' + (cur ? '<button class="btn" data-act="rest-clear">Clear</button>' : '') + '</div>') +
+      '<p class="hint">Starting the 2:00 or 3:00 countdown fills this in too. You can change it here at any time.</p></div></div>'; }
+  return h;
+}
+setInterval(() => { try { const c = S.sw && $('#swClock'); if (c) c.textContent = restFmt((Date.now() - S.sw.t0) / 1000); } catch (e) {} }, 500);
 function noteSheet() {
   const it = S.noteEd && S.draft ? S.draft.items.find(x => x.id === S.noteEd) : null; if (!it) return '';
   const ta = $('#noteTa'), v = ta && ta.dataset.id === it.id ? ta.value : String(it.note || '');
@@ -4491,6 +4640,7 @@ function lastPanel(it) {
     h += '<div class="lp-d"><span>' + esc(WEEKDAYS[new Date(l.iso + 'T12:00:00').getDay()]) + '</span> <span translate="no">' + esc(usOf(l.iso).replace(/\/\d{4}$/, '')) + '</span><small>' + (days <= 0 ? 'today' : days === 1 ? 'yesterday' : '<span translate="no">' + days + ' d</span>') + '</small></div>' +
       '<div class="lp-sets" translate="no">' + sets.map((x, i) => '<div><i>' + (i + 1) + '</i><span>' + esc(x) + '</span></div>').join('') + '</div>' +
       '<div class="lp-sum" translate="no">' + sets.length + (sets.length === 1 ? ' set' : ' sets') + '</div>' +
+      (() => { const mt = metaOf(l.iso, it.name), bits = [mt.rpe ? 'RPE ' + mt.rpe : '', mt.rest ? '⏱ ' + mt.rest : ''].filter(Boolean); return bits.length ? '<div class="lp-sum" translate="no">' + esc(bits.join(' · ')) + '</div>' : ''; })() +
       (nt ? '<div class="lp-nt" translate="no">✎ ' + esc(nt) + '</div>' : '');
     if (ss.length > 1) h += '<div class="lp-old"><h3>Earlier</h3>' + ss.slice(1).map(o => { const n2 = noteOf(o.iso, it.name); return '<div translate="no"><b>' + esc(usOf(o.iso).replace(/\/\d{4}$/, '')) + '</b> · ' + esc(lpSets(it.name, o.rows).join(', ')) + (n2 ? '<br>✎ ' + esc(n2) : '') + '</div>'; }).join('') + '</div>';
   }
@@ -4517,10 +4667,10 @@ function dlData(iso) {
       const same = reps.length && reps.every(r => r === reps[0]);
       wl.push(u === 'reps' ? '' : (w === '' ? '' : (isNaN(+w) ? w : fmt(+w)) + ' ' + (u === 'lbs' ? L.lbs : u))); sl.push(!reps.length ? '' : same ? reps.length + ' x ' + reps[0] : reps.join(' / ')); });
     if (!warm) { const e = exByName(name); (e ? groupsOf(e) : []).forEach(g => parts.add(g === 'Legs' ? L.lo : g === 'Core' ? L.core : g === 'Cardio' ? L.cardio : g === 'Other' || g === 'Push' || g === 'Pull' ? '' : L.up)); }
-    return { name: warm ? (/^warm.?up$/i.test(bareName(name)) ? L.wu : L.wu + ': ' + nmZ(bareName(name))) : nmZ(bareName(name)), w: wl.every(x => !x) ? [] : wl, sr: sl, rest: '', rpe: '', note: noteOf(iso, name) };
+    return { name: warm ? (/^warm.?up$/i.test(bareName(name)) ? L.wu : L.wu + ': ' + nmZ(bareName(name))) : nmZ(bareName(name)), w: wl.every(x => !x) ? [] : wl, sr: sl, rest: restTick(metaOf(iso, name).rest), rpe: metaOf(iso, name).rpe, note: noteOf(iso, name) };
   });
-  const d = new Date(iso + 'T12:00:00');
-  return { L, iso, rows, date: usOf(iso).replace(/\/\d\d(\d\d)$/, '/$1') + ' ' + L.days[d.getDay()], part: [L.up, L.lo, L.core, L.cardio].filter(x => parts.has(x)).join('+') };
+  const d = new Date(iso + 'T12:00:00'), sm = metaOf(iso, SESSION), dn = parseInt(sm.rest, 10);
+  return { L, iso, rows, dur: dn ? dn + ' ' + L.min : '', goal: sm.c, date: usOf(iso).replace(/\/\d\d(\d\d)$/, '/$1') + ' ' + L.days[d.getDay()], part: [L.up, L.lo, L.core, L.cardio].filter(x => parts.has(x)).join('+') };
 }
 function dlHtml(iso) {
   const D = dlData(iso), L = D.L, td = a => (a || []).map(x => esc(x) || '&nbsp;').join('<br>');
@@ -4532,10 +4682,10 @@ function dlHtml(iso) {
     '.bar{max-width:820px;margin:0 auto 16px;display:flex;gap:8px}.bar button{font:600 15px system-ui,sans-serif;padding:10px 16px;border:0;border-radius:10px;background:#14284b;color:#fff}' +
     '@media print{.bar{display:none}body{padding:0}@page{margin:14mm}}</style></head><body>' +
     '<div class="bar"><button onclick="window.print()">' + (I18N.lang === 'zh' ? '打印 / 存为 PDF' : 'Print / Save as PDF') + '</button></div><main><h1>' + L.title + '</h1>' +
-    '<h2>' + L.info + '</h2><table class="inf"><tr><th>' + L.date + '</th><th>' + L.part + '</th><th>' + L.dur + '</th><th>' + L.goal + '</th></tr><tr><td>' + esc(D.date) + '</td><td>' + esc(D.part) + '</td><td></td><td></td></tr></table>' +
+    '<h2>' + L.info + '</h2><table class="inf"><tr><th>' + L.date + '</th><th>' + L.part + '</th><th>' + L.dur + '</th><th>' + L.goal + '</th></tr><tr><td>' + esc(D.date) + '</td><td>' + esc(D.part) + '</td><td>' + esc(D.dur) + '</td><td>' + esc(D.goal) + '</td></tr></table>' +
     '<h2>' + L.log + '</h2><table class="log"><colgroup><col style="width:20%"><col style="width:17%"><col style="width:14%"><col style="width:13%"><col style="width:9%"><col style="width:27%"></colgroup>' +
     '<tr><th>' + L.ex + '</th><th>' + L.w + '</th><th>' + L.sr + '</th><th>' + L.rest + '</th><th>' + L.rpe + '</th><th>' + L.note + '</th></tr>' +
-    D.rows.map(r => '<tr><td>' + esc(r.name) + '</td><td>' + td(r.w) + '</td><td>' + td(r.sr) + '</td><td></td><td></td><td>' + esc(r.note) + '</td></tr>').join('') + '</table></main></body></html>';
+    D.rows.map(r => '<tr><td>' + esc(r.name) + '</td><td>' + td(r.w) + '</td><td>' + td(r.sr) + '</td><td>' + esc(r.rest) + '</td><td>' + esc(r.rpe) + '</td><td>' + esc(r.note) + '</td></tr>').join('') + '</table></main></body></html>';
 }
 function dlPages(iso) {
   const D = dlData(iso), L = D.L, W = 1240, H = 1754, M = 96, X0 = M, TW = W - 2 * M, BLUE = '#2e74b5';
@@ -4554,11 +4704,11 @@ function dlPages(iso) {
   c.font = F(34, true, true); c.fillStyle = BLUE; c.textAlign = 'center'; c.fillText(L.title, W / 2, y + 10); y += 56;
   c.font = F(27, true, true); c.fillStyle = BLUE; c.textAlign = 'left'; c.fillText(L.info, X0 + 14, y + 14); y += 34;
   c.font = F(25); { const w4 = TW / 4; [L.date, L.part, L.dur, L.goal].forEach((t, i) => cell(X0 + i * w4, y, w4, 40, [t], 'left')); y += 40;
-    [D.date, D.part, '', ''].forEach((t, i) => cell(X0 + i * w4, y, w4, 60, wrap(t, w4 - 20).slice(0, 1), 'left', i === 0 ? BLUE : '#111')); y += 60; }
+    const iv = [D.date, D.part, D.dur, D.goal].map(t => wrap(t, w4 - 20).slice(0, 4)), ih = Math.max(60, Math.max.apply(null, iv.map(x => x.length)) * 34 + 22); iv.forEach((ln, i) => cell(X0 + i * w4, y, w4, ih, ln, 'left', i === 0 ? BLUE : '#111')); y += ih; }
   y += 30; c.font = F(27, true, true); c.fillStyle = BLUE; c.textAlign = 'left'; c.fillText(L.log, X0 + 14, y + 14); y += 34;
   head();
   D.rows.forEach(r => { c.font = F(25);
-    const cells = [wrap(r.name, cols[0] - 20), r.w.length ? r.w : [''], r.sr.length ? r.sr : [''], [''], [''], wrap(r.note, cols[5] - 20)], h = Math.max(150, Math.max.apply(null, cells.map(x => x.length)) * 34 + 24);
+    const cells = [wrap(r.name, cols[0] - 20), r.w.length ? r.w : [''], r.sr.length ? r.sr : [''], [r.rest || ''], [r.rpe || ''], wrap(r.note, cols[5] - 20)], h = Math.max(150, Math.max.apply(null, cells.map(x => x.length)) * 34 + 24);
     if (y + h > H - M) { page(); head(); }
     let x = X0; cells.forEach((ln, i) => { c.font = F(25); cell(x, y, cols[i], h, ln, i === 0 || i === 5 ? 'left' : 'center'); x += cols[i]; }); y += h; });
   return pages;
@@ -4606,8 +4756,10 @@ function dayRaw(iso) {
 function dayText(iso) {
   const wd = WEEKDAYS[new Date(iso + 'T12:00:00').getDay()], gs_ = archiveDayOn(iso); let nS = 0;
   const lines = gs_.map(g => { const far = isFarmer(g.name), n = g.rows.reduce((a, x) => a + Math.max(1, splitReps(x[3], far).length), 0); nS += n;
-    const nt = noteOf(iso, g.name); return nmZ(bareName(g.name)) + ' (' + n + (n === 1 ? ' set' : ' sets') + '): ' + wdLine(g) + (nt ? ' — ' + nt : ''); });
-  return wd + ' ' + usOf(iso) + ' · ' + gs_.length + (gs_.length === 1 ? ' exercise' : ' exercises') + ' · ' + nS + ' sets\n' + lines.join('\n');
+    const mt = metaOf(iso, g.name), ex = [mt.rpe ? 'RPE ' + mt.rpe : '', mt.rest ? 'rest ' + mt.rest : ''].filter(Boolean).join(', ');
+    return nmZ(bareName(g.name)) + ' (' + n + (n === 1 ? ' set' : ' sets') + '): ' + wdLine(g) + (ex ? ' [' + ex + ']' : '') + (mt.c ? ' — ' + mt.c : ''); });
+  const sm = metaOf(iso, SESSION), dn = parseInt(sm.rest, 10);
+  return wd + ' ' + usOf(iso) + ' · ' + gs_.length + (gs_.length === 1 ? ' exercise' : ' exercises') + ' · ' + nS + ' sets' + (dn ? ' · ' + dn + ' min' : '') + '\n' + lines.join('\n') + (sm.c ? '\nNext time goal: ' + sm.c : '');
 }
 function dayCopy(iso) {
   const t = dayText(iso), ok = () => toast('Copied. Paste it anywhere.'), old = () => { try { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); const y = document.execCommand('copy'); a.remove(); toast(y ? 'Copied. Paste it anywhere.' : 'Could not copy on this phone.'); } catch (e) { toast('Could not copy on this phone.'); } };
@@ -4616,8 +4768,8 @@ function dayCopy(iso) {
 function deShow(name, raw) { return splitReps(raw, isFarmer(name)).join('/'); }
 function dayEdOpen(iso) {
   const items = [], by = new Map();
-  dayRaw(iso).forEach(x => { if (!by.has(x.name)) { const it = { name: x.name, rows: [], note: noteOf(iso, x.name) }; by.set(x.name, it); items.push(it); } const rs = deShow(x.name, x.r); by.get(x.name).rows.push({ w: x.w, u: x.u || unitOf(x.name), r: rs, rs, r0: x.r }); });
-  S.dayEd = { iso, items, busy: false, err: '', arm: false, names: items.map(x => x.name) }; deRender();
+  dayRaw(iso).forEach(x => { if (!by.has(x.name)) { const mt = metaOf(iso, x.name), it = { name: x.name, rows: [], note: mt.c, rpe: mt.rpe, rest: mt.rest }; by.set(x.name, it); items.push(it); } const rs = deShow(x.name, x.r); by.get(x.name).rows.push({ w: x.w, u: x.u || unitOf(x.name), r: rs, rs, r0: x.r }); });
+  { const sm = metaOf(iso, SESSION), dn = parseInt(sm.rest, 10); S.dayEd = { iso, items, busy: false, err: '', arm: false, names: items.map(x => x.name), goal: sm.c, dur: dn ? String(dn) : '' }; } deRender();
 }
 function deRender() { const l = $('#deList'), y = l ? l.scrollTop : 0; deForce = true; dePend = false; try { render(); } finally { deForce = false; } const l2 = $('#deList'); if (l2) l2.scrollTop = y; }
 /* Fork 5 (al4131-beep, 2026-12-19): reorder the exercises of the edit sheet. Hold an exercise's title for a third of a second,
@@ -4625,7 +4777,7 @@ function deRender() { const l = $('#deList'), y = l ? l.scrollTop : 0; deForce =
    that moves before the hold ends is a normal scroll. */
 function deDragStart() {
   const D = deDrag; if (!D || D.on || !S.dayEd || S.dayEd.busy) { deDrag = null; return; }
-  D.els = [...D.list.querySelectorAll('.de-ex')]; D.i = D.els.indexOf(D.el); if (D.i < 0 || D.els.length < 2) { deDrag = null; return; }
+  D.els = [...D.list.querySelectorAll('.de-ex[data-dei]')]; D.i = D.els.indexOf(D.el); if (D.i < 0 || D.els.length < 2) { deDrag = null; return; }
   const rc = D.els.map(x => x.getBoundingClientRect()); D.mid = rc.map(r => r.top + r.height / 2); D.top0 = rc[D.i].top; D.h = rc[D.i].height; D.H = rc[D.i].height + 10; D.s0 = D.list.scrollTop; D.to = D.i; D.on = true;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   document.documentElement.classList.add('de-dragging'); D.el.classList.add('drag');
@@ -4663,6 +4815,8 @@ function dayEdSheet() {
   const E = S.dayEd; if (!E) return '';
   const wd = WEEKDAYS[new Date(E.iso + 'T12:00:00').getDay()], dis = E.busy ? ' disabled' : '';
   let h = '<div class="sheet-bg" data-act="de-close"><div class="sheet" role="dialog" aria-label="Edit workout" data-act="noop"><div class="sheet-h"><b><span>Edit workout</span> · <span>' + esc(wd) + '</span> <span translate="no">' + esc(usOf(E.iso).replace(/\/\d{4}$/, '')) + '</span></b><button class="btn sm" data-act="de-close">Close</button></div><div class="de-list" id="deList">';
+  h += '<div class="de-ex"><input class="tin de-note" type="text" autocomplete="off" maxlength="300" data-de="goal"' + dis + ' value="' + esc(E.goal || '') + '" placeholder="Next time goal" aria-label="Next time goal">' +
+    '<div class="de-meta"><span class="de-u">Duration (min)</span><input class="tin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" data-de="dur"' + dis + ' value="' + esc(E.dur || '') + '" aria-label="Duration (min)"></div></div>';
   E.items.forEach((it, i) => {
     h += '<div class="de-ex" data-dei="' + i + '"><div class="de-exh"><span class="de-grip" aria-hidden="true">≡</span><b>' + esc(bareName(it.name)) + '</b><button class="de-x" data-act="de-ex-del" data-i="' + i + '"' + dis + '>Remove</button></div>';
     it.rows.forEach((row, j) => { const u = deUnit(row.u), timed = u === 's' || u === 'min', at = ' data-i="' + i + '" data-j="' + j + '"' + dis;
@@ -4670,6 +4824,8 @@ function dayEdSheet() {
         (timed ? '<span class="de-r"></span>' : '<input class="tin de-r" type="text" autocomplete="off" autocorrect="off" spellcheck="false" data-de="r"' + at + ' value="' + esc(row.r) + '" placeholder="12/12/12" aria-label="reps">') +
         '<button class="de-x rm" data-act="de-row-del"' + at + ' aria-label="Remove this line">✕</button></div>'; });
     h += '<input class="tin de-note" type="text" autocomplete="off" maxlength="500" data-de="note" data-i="' + i + '"' + dis + ' value="' + esc(it.note || '') + '" placeholder="Comment" aria-label="Comment">' +
+      '<div class="de-meta"><span class="de-u" translate="no">RPE</span><select class="tin" data-de="rpe" data-i="' + i + '"' + dis + ' aria-label="RPE"><option value="">–</option>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => '<option value="' + n + '"' + (String(it.rpe) === String(n) ? ' selected' : '') + '>' + n + '</option>').join('') + (it.rpe && !/^([1-9]|10)$/.test(String(it.rpe)) ? '<option selected>' + esc(it.rpe) + '</option>' : '') + '</select>' +
+        '<span class="de-u">Rest</span><input class="tin" type="text" autocomplete="off" maxlength="8" data-de="rest" data-i="' + i + '"' + dis + ' value="' + esc(it.rest || '') + '" placeholder="2:00" aria-label="Rest"></div>' +
       '<div><button class="linkbtn" data-act="de-row-add" data-i="' + i + '"' + dis + '>+ Add a line</button></div></div>';
   });
   const names = pickable().map(e => e.name).filter((n, i, a) => a.indexOf(n) === i && !E.items.some(it => it.name === n)).sort((a, b) => nmCmpT(nmZ(bareName(a)), nmZ(bareName(b))));
@@ -4694,7 +4850,9 @@ async function dayEdSave() {
   E.busy = true; E.err = ''; deRender(); setSync('busy', 'Saving…');
   try {
     const res = await withTimeout(gs('api_dayReplace', entries, E.iso), 60000);
-    const nm = {}; (E.names || []).concat(E.items.map(x => x.name)).forEach(n => { const it = E.items.find(x => x.name === n), t = it && entries.some(en => en.name === n) ? String(it.note || '').replace(/\s+/g, ' ').trim() : ''; if (t !== noteOf(E.iso, n)) nm[n] = t; });
+    const nm = {}, tx = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+    (E.names || []).concat(E.items.map(x => x.name)).forEach(n => { const it = E.items.find(x => x.name === n), keep = it && entries.some(en => en.name === n), e = keep ? { c: tx(it.note), rpe: tx(it.rpe), rest: restNorm(it.rest) } : { c: '', rpe: '', rest: '' }, o = metaOf(E.iso, n); if (e.c !== o.c || e.rpe !== o.rpe || e.rest !== o.rest) nm[n] = e; });
+    { const dn = parseInt(E.dur, 10), e = entries.length ? { c: tx(E.goal), rpe: '', rest: dn > 0 ? dn + ' min' : '' } : { c: '', rpe: '', rest: '' }, o = metaOf(E.iso, SESSION); if (e.c !== o.c || e.rest !== o.rest) nm[SESSION] = e; }
     const nN = Object.keys(nm).length; if (nN) { await notesPut(E.iso, nm); if (res) res.same = false; }
     await readSheet();
     if (!res || !res.ok) throw { code: 'check' };
@@ -4720,9 +4878,10 @@ function viewDayDone(iso) {
   let h = '<section class="wdone wday"><div class="wdy-h"><span class="wdy-ck" aria-hidden="true">✓</span><b>' + esc(wd) + ' ' + esc(usOf(iso).replace(/\/\d{4}$/, '')) + '</b>' +
     '<span>' + nEx + ' exercise' + (nEx === 1 ? '' : 's') + (nSets ? ' · ' + nSets + ' sets' : '') + '</span></div>';
   if (list.length) h += '<div class="wd-list">' + list.map(g => { const rk = dayRec(g.name, iso);
-    const nt = noteOf(iso, g.name);
-    return '<div class="wd-it' + (nt ? ' wn' : '') + '"><b>' + esc(bareName(g.name)) + (rk ? ' <span class="wd-rec" role="img" aria-label="' + recTitle(rk) + '" title="' + recTitle(rk) + '">' + recBadge(rk) + '</span>' : '') + '</b><span>' + esc(g.line) + '</span></div>' + (nt ? '<p class="wd-nt" translate="no">✎ ' + esc(nt) + '</p>' : ''); }).join('') + '</div>';
-  else h += '<p class="wd-sub">Nothing was saved for this day.</p>';
+    const mt = metaOf(iso, g.name), nt = [mt.c ? '✎ ' + mt.c : '', mt.rpe ? 'RPE ' + mt.rpe : '', mt.rest ? '⏱ ' + mt.rest : ''].filter(Boolean).join(' · ');
+    return '<div class="wd-it' + (nt ? ' wn' : '') + '"><b>' + esc(bareName(g.name)) + (rk ? ' <span class="wd-rec" role="img" aria-label="' + recTitle(rk) + '" title="' + recTitle(rk) + '">' + recBadge(rk) + '</span>' : '') + '</b><span>' + esc(g.line) + '</span></div>' + (nt ? '<p class="wd-nt" translate="no">' + esc(nt) + '</p>' : ''); }).join('') + '</div>';
+  else h += '<p class="wd-sub">Nothing was saved for this day.</p>' + (iso <= todayIso() && !NU ? '<div class="wd-acts"><button class="btn sm" data-act="wd-edit" data-iso="' + iso + '">Add a workout</button></div>' : '');
+  { const sm = metaOf(iso, SESSION), dn = parseInt(sm.rest, 10); if (list.length && dn) h += '<p class="wd-goal"><b>Duration</b><span translate="no">' + dn + ' min</span></p>'; if (list.length && sm.c) h += '<p class="wd-goal"><b>Next time goal</b><span translate="no">' + esc(sm.c) + '</span></p>'; }
   if (list.length) h += '<div class="wd-acts"><button class="btn sm" data-act="wd-edit" data-iso="' + iso + '">Edit</button><button class="btn sm" data-act="wd-copy" data-iso="' + iso + '">Copy as text</button><button class="btn sm" data-act="wd-dl" data-iso="' + iso + '">Download</button></div>';
   return h + '</section>' + (S.dayEd && S.dayEd.iso === iso ? dayEdSheet() : '') + (S.dlIso === iso ? dlSheet() : '');
 }
@@ -4765,7 +4924,7 @@ function refreshStoredCopy() { try { if (navigator.onLine === false) return; fet
 setTimeout(refreshStoredCopy, 5000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(refreshStoredCopy, 3000); });
 function applyData(d) {
-  setData(d.ex, d.ar); try { notesLoad(); } catch (e) {}
+  setData(d.ex, d.ar); try { notesLoad(); setTimeout(exShareRun, 4000); } catch (e) {}
   setTimeout(() => pullFix(d.url || d.title || ''), 0); // Ver 0.3x.10: also on app start (api_init), not only on a Sheet re-read
   S.sheetUrl = d.url; S.sheetTitle = d.title; S.sheetTab = d.tab;
   S.loadedAt = Date.now();
@@ -5638,7 +5797,8 @@ async function saveSession() { if (NU) { toast(smpOn() ? 'Sample data: nothing i
   const entries = buildEntries(d);
   if (!entries.length) { toast('Nothing to save yet: enter reps for at least one set.'); return; }
   S.saving = true; S.confirm = false; render(); setSync('busy', 'Saving…');
-  const dayNotes = {}; d.items.forEach(x => { const t = String(x.note || '').trim(); if (t && entries.some(en => en.name === x.name)) dayNotes[x.name] = t; });
+  const dayNotes = {}; d.items.forEach(x => { if (!entries.some(en => en.name === x.name)) return; const o = metaOf(d.date, x.name), e = { c: String(x.note || '').trim() || o.c, rpe: String(x.rpe || '').trim() || o.rpe, rest: x.rest ? restFmt(x.rest) : o.rest }; if (e.c || e.rpe || e.rest) dayNotes[x.name] = e; });
+  { const o = metaOf(d.date, SESSION), du = durOf(d), e = { c: String(d.goal || '').trim() || o.c, rpe: '', rest: du ? du + ' min' : o.rest }; if (e.c || e.rest) dayNotes[SESSION] = e; }
   try {
     const res = await withTimeout(gs('api_save', entries, d.date), 60000);
     notesPut(d.date, dayNotes);
@@ -5860,6 +6020,7 @@ function render0() {
   else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { hmFitMus(); mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 0), setTimeout(a2hsAuto, 1600)]; }
   else if (S.tab === 'today') { drew = viewPut(v, 'today', viewToday() + wcSheet() + addExSheet()); renderTimer(); renderSetPick(); rcPopRender(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
   else if (S.tab === 'progress') drew = viewPut(v, 'progress', viewProgress() + msSheet());
+  else if (S.tab === 'analyzer') drew = viewPut(v, 'analyzer', viewAnalyzer());
   else if (S.tab === 'food') { v._vk = 'food'; drew = false; const keep = ['.fadd-pick', '.fadd-body'].map(q => { const b = document.querySelector(q); return b ? b.scrollTop : 0; }); const fh = viewFood() + dietSheets() + addFoodSheet() + qfSheet() + qfTableSheet();
     // Ver 0.3v.13: nothing changed (e.g. a background Sheet read that matches the saved copy) -> leave the page as it is
     if (!(fh === v._fh && v._fhNode && v.firstElementChild === v._fhNode)) { drew = true; faddPut(v, fh); v._fh = fh; v._fhNode = v.firstElementChild; qfFilter(); ['.fadd-pick', '.fadd-body'].forEach((q, k) => { const b = document.querySelector(q); if (b && keep[k]) b.scrollTop = keep[k]; }); } const fi = S.faFocus && document.getElementById(S.faFocus); if (fi) { fi.focus(); S.faFocus = null; } }
@@ -6192,7 +6353,7 @@ try {
   [400, 1200, 3000].forEach(t => setTimeout(hmFitName, t));
   if (window.ResizeObserver) { let lw = 0; const ro = new ResizeObserver(en => { const cw = Math.round(en[0].contentRect.width); if (cw !== lw) { lw = cw; hmFitName(); } }); const hw = document.querySelector('header.top .wrap'); if (hw) ro.observe(hw); }
 } catch (x) {}
-const LT_NAME = { today: 'Start workout', plans: 'Plans', progress: 'Progress', body: 'Body', food: 'Food', photos: 'Photos', library: 'Library', me: 'Profile', settings: 'Settings' };
+const LT_NAME = { analyzer: 'Analyzer', today: 'Start workout', plans: 'Plans', progress: 'Progress', body: 'Body', food: 'Food', photos: 'Photos', library: 'Library', me: 'Profile', settings: 'Settings' };
 function ltTitle(v) {
   let bar = document.getElementById('ltBar');
   if (!bar) { bar = document.createElement('div'); bar.id = 'ltBar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar); window.addEventListener('scroll', ltScroll, { passive: true }); }
@@ -6278,7 +6439,7 @@ function viewToday() {
   } else if (d.date !== todayIso()) {
     S.draft = freshDraft(todayIso()); saveDraft(); return viewToday();
   }
-  { const fo = d.items.find(x => x.open); if (fo) return problemBox() + cardToday(fo, d.items.indexOf(fo)) + lastPanel(fo) + noteSheet(); }
+  { const fo = d.items.find(x => x.open); if (fo) return problemBox() + cardToday(fo, d.items.indexOf(fo)) + lastPanel(fo) + noteSheet() + metaSheets(); }
   if (todayDone()) return h + viewDone(d);
   if (d.done && !d.items.length) {
     h += '<div class="empty grow">Session saved. Tap + Add exercise to log more today.</div>';
@@ -6295,16 +6456,24 @@ function viewToday() {
        the A to Z list with search. The last chip used is remembered on this phone. */
     const byGrp = new Map(); pk.forEach(e => groupsOf(e).forEach(g => { if (!byGrp.has(g)) byGrp.set(g, []); if (!byGrp.get(g).includes(e.name)) byGrp.get(g).push(e.name); }));
     const parts = BODY_GROUPS.map(([n]) => n).concat('Other').filter(g => g !== 'Push' && g !== 'Pull' && byGrp.has(g));
-    let ag = S.addGrp == null ? store.get('wlite.addgrp.v1') : S.addGrp; if (ag !== 'all' && !parts.includes(ag)) ag = parts[0] || 'all'; S.addGrp = ag;
+    /* Fork 9: first chip = the exercises of the last saved workout before today, in the order they were done; the sheet opens on it */
+    let lastIso = ''; (S.history || new Map()).forEach(rows => rows.forEach(x => { if (x.iso < todayIso() && x.iso > lastIso) lastIso = x.iso; }));
+    let lastNames = lastIso ? archiveDayOn(lastIso).map(g => g.name) : [];
+    if (lastIso && !lastNames.length) (S.history || new Map()).forEach((rows, n) => { if (rows.some(x => x.iso === lastIso) && !/warm.?up/i.test(n)) lastNames.push(n); });
+    lastNames = lastNames.filter(n => names.includes(n)); if (lastNames.length) byGrp.set('last', lastNames);
+    let ag = S.addGrp == null ? store.get('wlite.addgrp.v1') : S.addGrp; if (ag === '__open') ag = lastNames.length ? 'last' : store.get('wlite.addgrp.v1');
+    if (ag !== 'all' && !(ag === 'last' && lastNames.length) && !parts.includes(ag)) ag = lastNames.length ? 'last' : parts[0] || 'all'; S.addGrp = ag;
     const chip = (k, lab) => '<button class="lx-tab' + (k === ag ? ' on' : '') + '" aria-pressed="' + (k === ag) + '" data-act="add-grp" data-k="' + esc(k) + '">' + esc(lab) + '</button>';
-    const chips = parts.length ? '<div class="addgrp" role="group" aria-label="Exercise groups">' + parts.map(g => chip(g, lxLab(g))).join('') + chip('all', 'Full list') + '</div>' : '';
+    const lastChip = lastNames.length ? '<button class="lx-tab' + (ag === 'last' ? ' on' : '') + '" aria-pressed="' + (ag === 'last') + '" data-act="add-grp" data-k="last"><span>From last time</span> <span translate="no">' + esc(usOf(lastIso).replace(/\/\d{4}$/, '')) + '</span></button>' : '';
+    const chips = parts.length || lastChip ? '<div class="addgrp" role="group" aria-label="Exercise groups">' + lastChip + parts.map(g => chip(g, lxLab(g))).join('') + chip('all', 'Full list') + '</div>' : '';
     const picked = ag === 'all' ? azBlock(names.slice(), item, null, { q: 'azQ', ph: 'Search exercises' }) :
-      '<div class="sheet-list" id="sheetList">' + byGrp.get(ag).slice().sort((a, b) => (isFav(b) - isFav(a)) || nmCmpT(nmZ(bareName(a)), nmZ(bareName(b)))).map(item).join('') + '</div>';
+      '<div class="sheet-list" id="sheetList">' + (ag === 'last' ? byGrp.get(ag) : byGrp.get(ag).slice().sort((a, b) => (isFav(b) - isFav(a)) || nmCmpT(nmZ(bareName(a)), nmZ(bareName(b))))).map(item).join('') + '</div>';
     h += '<div class="sheet-bg" data-act="add-close"><div class="sheet" role="listbox" aria-label="Add an exercise" data-act="noop"><div class="sheet-h"><b>Add an exercise</b><span class="sheet-hb"><button class="btn sm" data-act="add-new">New exercise</button><button class="btn sm" data-act="add-close">Close</button></span></div>' +
       chips + picked + '</div></div>';
   }
   if (S.confirm) h += '<div class="sheet-bg" data-act="save-no"><div class="sheet" role="dialog" aria-label="Save session" data-act="noop"><div class="sheet-h"><b>Save session</b><button class="btn sm" data-act="save-no">Cancel</button></div>' +
-    '<p>Save this workout to your Sheet?</p><div class="row-acts"><button class="btn primary" data-act="save-yes">Save to sheet</button></div></div></div>';
+    '<p>Save this workout to your Sheet?</p>' + (S.draft ? '<label class="sv-l"><span>Next time goal</span><input class="tin" id="goalIn" data-keep="1" type="text" maxlength="300" autocomplete="off" value="' + esc(($('#goalIn') || {}).value != null ? $('#goalIn').value : (S.draft.goal || '')) + '" placeholder="e.g. bench 105 for 4 x 10"></label>' +
+      '<label class="sv-l"><span>Duration (min)</span><input class="tin" id="durIn" data-keep="1" type="text" inputmode="numeric" maxlength="4" autocomplete="off" value="' + esc(durOf(S.draft)) + '"></label>' : '') + '<div class="row-acts"><button class="btn primary" data-act="save-yes">Save to sheet</button></div></div></div>';
   return h;
 }
 /* Ver 0.4: the Today page as picture cards (see the CSS block of the same version) */
@@ -6565,7 +6734,15 @@ function rcCur(it) { const n = it.sets.length; if (it.cur != null && it.cur < n)
 function rcFields(it) { return isCount(it.name) ? [['w', 'reps']].concat(noBand(it.name) ? [] : [['b', 'band help']]) : [['w', unitOf(it.name)], ['r', 'reps']]; }
 function rcVal(it, i, k) { const s = it.sets[i]; if (k === 'b') return s.bo != null || s.dn != null ? (sBandOn(it, s) ? +sBandLbs(it, s) || 0 : 0) : (sBandOn(it, s) ? +sBandLbs(it, s) || 0 : 0);
   const v = s[k]; return v !== '' && v != null ? v : spGuess(it, i, k); }
-function rcShow(it, k, v) { return k === 'b' ? (+v ? fmt(+v) + ' lbs' : 'no band') : fmt(+v); }
+/* Fork 11 (al4131-beep, 2026-12-21): weights can be entered in kg. The Sheet still holds lbs (so history, charts and other
+   profiles stay comparable); with the kg switch of the weight wheel on, the wheel and the big number of the recording page
+   show kg and what is saved is kg x 2.20462, rounded to 0.1 lb. */
+const LB_KG = 2.20462;
+function kgOn() { return store.get('wlite.wunit.v1') === 'kg'; }
+function lb2kg(v) { return Math.round(+v / LB_KG * 10) / 10; }
+function kg2lb(v) { return Math.round(+v * LB_KG * 10) / 10; }
+function kgFor(it) { return kgOn() && !isCount(it.name) && String(unitOf(it.name)).toLowerCase() === 'lbs'; }
+function rcShow(it, k, v) { return k === 'b' ? (+v ? fmt(+v) + ' lbs' : 'no band') : k === 'w' && kgFor(it) ? fmt(lb2kg(v)) : fmt(+v); }
 function cardRec(it) {
   const cnt = isCount(it.name), bw = cnt ? bwFor(todayIso()) : null, noBw = cnt && !bw, n = it.sets.length, c = rcCur(it), x = it.sets[c];
   let h = '<section class="card open focus rc" data-id="' + it.id + '">' + pics(it.name, false) + '<div class="titles fx-title">' + nameBlock(it.name, true) + '</div>';
@@ -6577,7 +6754,7 @@ function cardRec(it) {
   const dots = it.sets.map((y, i) => { const d = rcDone(it, y); return '<button class="rc-dt' + (d ? ' ok' : '') + (i === c ? ' cur' : '') + '" data-act="rc-pick" data-i="' + i + '" aria-label="Set ' + (i + 1) + (d ? ', recorded' : '') + '">' +
     (d ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>' : (i + 1)) + '</button>'; }).join('') +
     (add ? '<button class="rc-dt rc-add" data-act="rc-add" aria-label="Add a set">+</button>' : '');
-  const big = (k, u) => '<div class="rc-bv"><button class="rc-num' + (k === 'b' ? ' txt' : '') + (dn ? '' : ' soft') + '" data-act="rc-wheel" data-i="' + c + '" data-k="' + k + '">' + esc(rcShow(it, k, rcVal(it, c, k))) + '</button><span>' + esc(u) + '</span></div>';
+  const big = (k, u) => '<div class="rc-bv"><button class="rc-num' + (k === 'b' ? ' txt' : '') + (dn ? '' : ' soft') + '" data-act="rc-wheel" data-i="' + c + '" data-k="' + k + '">' + esc(rcShow(it, k, rcVal(it, c, k))) + '</button><span>' + esc(k === 'w' && kgFor(it) ? 'kg' : u) + '</span></div>';
   const F = rcFields(it), rec = cnt ? '' : recBadge(recordOf(it.name, rcVal(it, c, 'w'), rcVal(it, c, 'r')));
   const nums = big(F[0][0], F[0][1]) + (F[1] ? '<i class="rc-x">' + (cnt ? '·' : '×') + '</i>' + big(F[1][0], F[1][1]) : '') + (rec ? '<span class="rc-pr" title="' + recTitle(recordOf(it.name, rcVal(it, c, 'w'), rcVal(it, c, 'r'))) + '">' + rec + '</span>' : '');
   const btn = all ? '<button class="rc-rec alld" data-act="rc-add"' + (add ? '' : ' disabled') + '>' + esc(T_('All # sets done · + add a set', n)) + '</button>'
@@ -6603,7 +6780,7 @@ function rcPopRender() {
   let vals = p.k === 'b' ? Array.from({ length: 31 }, (_, n) => n * 5) : p.k === 'r' || cnt ? Array.from({ length: 50 }, (_, n) => n + 1) : Array.from({ length: 161 }, (_, n) => n * 2.5);
   if (!isNaN(cur) && !vals.includes(cur)) vals = vals.concat([cur]).sort((a, b) => a - b);
   const lab = p.k === 'b' ? T_('Set # · band help', p.i + 1) : p.k === 'r' || cnt ? T_('Set # · reps', p.i + 1) : T_('Set # · *', p.i + 1).replace('*', unitOf(it.name));
-  if (p.k === 'w' && !cnt) { rcPop2(box, p, lab, cur); return; }
+  if (p.k === 'w' && !cnt) { rcPop2(box, p, lab, cur, it); return; }
   const pw = 150, ph = 242, x = Math.max(10, Math.min(innerWidth - pw - 10, p.x - pw / 2)), y = Math.max(10, Math.min(innerHeight - ph - 10, p.y - ph / 2));
   box.innerHTML = '<div class="rcp-bg" data-act="rc-close"></div><div class="rcp" role="dialog" aria-label="' + esc(lab) + '" style="left:' + x + 'px;top:' + y + 'px;transform-origin:' + (p.x - x) + 'px ' + (p.y - y) + 'px"><div class="rcp-h">' + esc(lab) + '</div><div class="rcp-wv">' +
     vals.map(n => '<span data-v="' + n + '"' + (n === cur ? ' class="on"' : '') + '>' + esc(rcShow(it, p.k, n)) + '</span>').join('') + '</div></div>';
@@ -6625,17 +6802,18 @@ function rcPopRender() {
 }
 /* Fork 7 (al4131-beep, 2026-12-20): the weight is chosen on two wheels, the whole number (0 to 500) and one decimal (.0 to .9),
    in place of one wheel in 2.5 steps. Where the wheels stop is saved, as before. */
-function rcPop2(box, p, lab, cur) {
-  const c10 = Math.round(Math.max(0, isNaN(cur) ? 0 : cur) * 10), ci = Math.floor(c10 / 10), cd = c10 % 10, top = Math.max(500, ci);
-  const pw = 216, ph = 242, x = Math.max(10, Math.min(innerWidth - pw - 10, p.x - pw / 2)), y = Math.max(10, Math.min(innerHeight - ph - 10, p.y - ph / 2));
+function rcPop2(box, p, lab, cur, it0) {
+  const canKg = String(unitOf(it0.name)).toLowerCase() === 'lbs', kg = canKg && kgOn(); if (kg) { cur = lb2kg(cur); lab = lab.replace(/lbs|磅/, 'kg'); }
+  const c10 = Math.round(Math.max(0, isNaN(cur) ? 0 : cur) * 10), ci = Math.floor(c10 / 10), cd = c10 % 10, top = Math.max(kg ? 250 : 500, ci);
+  const pw = 216, ph = canKg ? 284 : 242, x = Math.max(10, Math.min(innerWidth - pw - 10, p.x - pw / 2)), y = Math.max(10, Math.min(innerHeight - ph - 10, p.y - ph / 2));
   const col = (cls, n, on, f) => '<div class="rcp-wv' + cls + '">' + Array.from({ length: n }, (_, v) => '<span data-v="' + v + '"' + (v === on ? ' class="on"' : '') + '>' + f(v) + '</span>').join('') + '</div>';
-  box.innerHTML = '<div class="rcp-bg" data-act="rc-close"></div><div class="rcp rcp2" role="dialog" aria-label="' + esc(lab) + '" style="left:' + x + 'px;top:' + y + 'px;transform-origin:' + (p.x - x) + 'px ' + (p.y - y) + 'px"><div class="rcp-h">' + esc(lab) + '</div><div class="rcp-2">' +
+  box.innerHTML = '<div class="rcp-bg" data-act="rc-close"></div><div class="rcp rcp2' + (canKg ? ' u' : '') + '" role="dialog" aria-label="' + esc(lab) + '" style="left:' + x + 'px;top:' + y + 'px;transform-origin:' + (p.x - x) + 'px ' + (p.y - y) + 'px"><div class="rcp-h">' + esc(lab) + '</div>' + (canKg ? '<div class="rcp-u" role="group" aria-label="Unit"><button class="' + (kg ? '' : 'on') + '" data-act="rc-unit" data-u="lbs" translate="no">lbs</button><button class="' + (kg ? 'on' : '') + '" data-act="rc-unit" data-u="kg" translate="no">kg</button></div>' : '') + '<div class="rcp-2">' +
     col('', top + 1, ci, v => v) + '<b class="rcp-pt" aria-hidden="true">.</b>' + col(' dec', 10, cd, v => v) + '</div></div>';
   const wvs = [...box.querySelectorAll('.rcp-wv')];
   const near = wv => { const its = [...wv.children], mid = wv.scrollTop + wv.clientHeight / 2; let best = its[0], bd = 1e9;
     its.forEach(sp => { const d = Math.abs(sp.offsetTop + sp.offsetHeight / 2 - mid); if (d < bd) { bd = d; best = sp; } }); its.forEach(sp => sp.classList.toggle('on', sp === best)); return best; };
   const commit = () => {
-    const v = Math.round(+near(wvs[0]).dataset.v * 10 + +near(wvs[1]).dataset.v) / 10;
+    let v = Math.round(+near(wvs[0]).dataset.v * 10 + +near(wvs[1]).dataset.v) / 10; if (kg) v = kg2lb(v);
     const it2 = S.draft && S.draft.items.find(q => q.id === p.id); if (!it2) return;
     rcSet(it2, p.i, 'w', v);
     const cell = document.querySelector('#view .card[data-id="' + p.id + '"] .rc-num[data-i="' + p.i + '"][data-k="w"]');
@@ -9157,7 +9335,7 @@ function profLoad() {
 function profSwitch(name) {
   name = profName(name);
   try { appSync.quiet = true; clearTimeout(draftTimer); clearTimeout(hsnapT); } catch (e) {}
-  const keep = ['wweb.token.v1', 'wweb.email.v1', 'wweb.full.v1', 'qsapp.lang.v1', 'wlite.bgring.v1'];
+  const keep = ['wweb.token.v1', 'wweb.email.v1', 'wweb.full.v1', 'qsapp.lang.v1', 'wlite.bgring.v1', 'wlite.wunit.v1'];
   const gone = k => /^(wweb|wlite|qsapp)\./.test(k) && keep.indexOf(k) < 0;
   try { Object.keys(localStorage).filter(gone).forEach(k => localStorage.removeItem(k)); } catch (e) {}
   try { Object.keys(sessionStorage).filter(gone).forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
@@ -9177,6 +9355,104 @@ function profSection() {
     '<input class="tin" id="profNew" type="text" maxlength="24" autocomplete="off" placeholder="Name of a new profile" value="' + esc(typed) + '">' +
     '<div class="row-acts"><button class="btn" data-act="prof-add">Add profile</button></div>' +
     '<p class="hint">Switching keeps you signed in. Save your session first: unsaved sets on this phone are cleared.</p></div>';
+}
+/* Fork 10 (al4131-beep, 2026-12-21): Analyzer, a first sample marked Testing. One page reached from the wheel: an overview of
+   all training with a ready-made prompt for an AI chat, and a per-exercise analysis (start, now, change, new bests, the time
+   between them) with two small charts. Everything is worked out on the phone from S.history; nothing is sent anywhere. */
+function anUnit(name) { const u = String(unitOf(name) || '').toLowerCase(); return isRepsOnly(name) || u === 'reps' ? 'reps' : /sec/.test(u) ? 's' : /min/.test(u) ? 'min' : 'lbs'; }
+function anSeries(name) {
+  const rows = (S.history && S.history.get(name)) || [], reps = anUnit(name) === 'reps', far = isFarmer(name), by = new Map();
+  rows.forEach(r => { let v; if (reps) { const a = splitReps(r.reps, far).map(Number).filter(x => x > 0); v = a.length ? Math.max.apply(null, a) : NaN; } else v = +r.weight;
+    if (!(v > 0) || !r.iso) return; by.set(r.iso, Math.max(by.get(r.iso) || 0, v)); });
+  return [...by.keys()].sort().map(iso => ({ iso, v: by.get(iso) }));
+}
+function anDays(a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5); }
+function anStats(name) {
+  const sr = anSeries(name); if (!sr.length) return null;
+  const first = sr[0], last = sr[sr.length - 1], ups = []; let best = first;
+  for (let i = 1; i < sr.length; i++) if (sr[i].v > best.v) { ups.push({ iso: sr[i].iso, from: best.v, to: sr[i].v, gap: anDays(best.iso, sr[i].iso) }); best = sr[i]; }
+  const lastUp = ups[ups.length - 1] || null;
+  return { name, unit: anUnit(name), sr, first, last, best, ups, lastUp, n: sr.length, gain: last.v - first.v, pct: first.v ? (last.v - first.v) / first.v * 100 : 0,
+    avgGap: ups.length ? ups.reduce((a, u) => a + u.gap, 0) / ups.length : null, since: anDays((lastUp || first).iso, todayIso()) };
+}
+function anNames() { const out = []; (S.history || new Map()).forEach((rows, n) => { if (!rows.length || NOT_EX.test(n) || /warm.?up/i.test(n)) return; out.push(n); }); return out; }
+function anOverview() {
+  const names = anNames(), days = new Set(), cut28 = new Date(Date.now() - 28 * 864e5).toISOString().slice(0, 10), cut30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), parts = {}; MX_AXES.forEach(a => parts[a] = 0);
+  let recent = new Set(), first = '';
+  names.forEach(n => { const e = exByName(n), gs_ = e ? groupsOf(e) : [], far = isFarmer(n);
+    S.history.get(n).forEach(r => { if (!r.iso) return; days.add(r.iso); if (!first || r.iso < first) first = r.iso; if (r.iso >= cut28) recent.add(r.iso);
+      if (r.iso >= cut30) { const k = Math.max(1, splitReps(r.reps, far).length); gs_.forEach(g => { if (g in parts) parts[g] += k; }); } }); });
+  const st = names.map(anStats).filter(Boolean), up = st.filter(x => x.gain > 0), stale = st.filter(x => x.n >= 2 && x.since >= 28);
+  return { names, n: days.size, first, perWeek: recent.size / 4, parts, st, up, stale,
+    top: st.filter(x => x.n >= 2 && x.pct > 0).sort((a, b) => b.pct - a.pct).slice(0, 3), slow: st.filter(x => x.n >= 2).sort((a, b) => b.since - a.since).slice(0, 3) };
+}
+function anNum(v) { return fmt(Math.round(v * 10) / 10); }
+function anDate(iso) { return usOf(iso).replace(/\/\d\d(\d\d)$/, '/$1'); }
+function anPrompt() {
+  const O = anOverview(), zh = I18N.lang === 'zh', L = [];
+  L.push(zh ? '你是一位有经验的力量训练教练。下面是我的训练记录汇总，请帮我分析：1) 哪些部位或动作练得不够、应该加强；2) 哪些动作停滞了，可能的原因和调整方法；3) 接下来 4 周具体怎么安排（动作、组数、次数、加重节奏）。如果需要更多信息请先问我。请用中文回答。'
+    : 'You are an experienced strength coach. Below is a summary of my training log. Please tell me: 1) which body parts or exercises are undertrained and should get more work; 2) which lifts have stalled, the likely reasons and what to change; 3) a concrete plan for the next 4 weeks (exercises, sets, reps, how to add weight). Ask me questions first if you need more information.');
+  L.push(''); L.push(zh ? '【总览】' : 'OVERVIEW');
+  L.push((zh ? '训练次数：' : 'Workouts logged: ') + O.n + (O.first ? (zh ? '，开始于 ' : ', since ') + O.first : ''));
+  L.push((zh ? '近 4 周每周训练：' : 'Workouts per week, last 4 weeks: ') + anNum(O.perWeek));
+  L.push((zh ? '近 30 天各部位组数：' : 'Sets by body part, last 30 days: ') + MX_AXES.map(a => (zh ? nmZ(a) : a) + ' ' + O.parts[a]).join(', '));
+  L.push(''); L.push(zh ? '【各动作】格式：动作 | 次数 | 起点 → 现在 | 最好成绩 | 上次进步 | 距上次进步天数' : 'EXERCISES  (exercise | sessions | first -> latest top set | best | last new best | days since)');
+  O.st.slice().sort((a, b) => b.n - a.n).slice(0, 40).forEach(x => L.push((zh ? nmZ(bareName(x.name)) : bareName(x.name)) + ' | ' + x.n + ' | ' + anNum(x.first.v) + ' -> ' + anNum(x.last.v) + ' ' + x.unit + ' (' + (x.gain >= 0 ? '+' : '') + anNum(x.pct) + '%) | ' + anNum(x.best.v) + ' ' + x.unit + ' | ' + (x.lastUp ? x.lastUp.iso : '-') + ' | ' + x.since));
+  const goals = []; notesMap().forEach((v, k) => { if (k.slice(11) === SESSION && v.c) goals.push(k.slice(0, 10) + ': ' + v.c); });
+  if (goals.length) { L.push(''); L.push(zh ? '【我给自己定的下次目标】' : 'MY OWN NEXT-TIME GOALS'); goals.sort().slice(-5).forEach(g => L.push(g)); }
+  return L.join('\n');
+}
+function anCopy(t, okMsg) {
+  const old = () => { try { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); const y = document.execCommand('copy'); a.remove(); toast(y ? okMsg : 'Could not copy on this phone.'); } catch (e) { toast('Could not copy on this phone.'); } };
+  try { navigator.clipboard.writeText(t).then(() => toast(okMsg), old); } catch (e) { old(); }
+}
+function anLine(X) {
+  const W = 340, H = 170, L = 38, R = 12, T = 12, B = 24, sr = X.sr, t0 = +new Date(sr[0].iso + 'T12:00:00'), t1 = +new Date(sr[sr.length - 1].iso + 'T12:00:00'), vs = sr.map(p => p.v);
+  let lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs); if (hi === lo) { hi += 1; lo = Math.max(0, lo - 1); } const pad = (hi - lo) * 0.12; lo = Math.max(0, lo - pad); hi += pad;
+  const x = iso => t1 === t0 ? (L + W - R) / 2 : L + (+new Date(iso + 'T12:00:00') - t0) / (t1 - t0) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B), prs = new Set(X.ups.map(u => u.iso));
+  let g = ''; [0, 0.5, 1].forEach(f => { const v = lo + (hi - lo) * f, yy = y(v); g += '<line class="gr" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '"/><text class="ax" x="' + (L - 6) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end">' + anNum(v) + '</text>'; });
+  const pts = sr.map(p => [x(p.iso), y(p.v), p]);
+  g += '<path class="ln" d="' + pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ') + '"/>';
+  pts.forEach(q => { const pr = prs.has(q[2].iso), tip = anDate(q[2].iso) + ' · ' + anNum(q[2].v) + ' ' + X.unit + (pr ? ' ★' : '');
+    g += '<circle class="' + (pr ? 'pr' : 'pt') + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (pr ? 5 : 3.5) + '"/><circle class="hit" data-act="an-tip" data-t="' + esc(tip) + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="13"><title>' + esc(tip) + '</title></circle>'; });
+  g += '<text class="ax" x="' + L + '" y="' + (H - 6) + '">' + anDate(sr[0].iso) + '</text>' + (sr.length > 1 ? '<text class="ax" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + anDate(sr[sr.length - 1].iso) + '</text>' : '');
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Top set per workout">' + g + '</svg>';
+}
+function anBars(X) {
+  const ups = X.ups.slice(-10), W = 340, H = 140, L = 30, R = 8, T = 16, B = 24, hi = Math.max.apply(null, ups.map(u => u.gap).concat([1])), bw = Math.min(26, (W - L - R) / ups.length - 4), step = (W - L - R) / ups.length;
+  let g = '<line class="gr" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/>';
+  ups.forEach((u, i) => { const h = Math.max(2, u.gap / hi * (H - T - B)), x = L + step * i + (step - bw) / 2, yy = H - B - h, tip = anDate(u.iso) + ' · ' + anNum(u.from) + ' → ' + anNum(u.to) + ' ' + X.unit + ' · ' + u.gap + ' d';
+    g += '<path class="br" d="M' + x.toFixed(1) + ' ' + (H - B) + 'V' + (yy + 4).toFixed(1) + 'a4 4 0 0 1 4 -4h' + (bw - 8).toFixed(1) + 'a4 4 0 0 1 4 4V' + (H - B) + 'z"/><text class="vl" x="' + (x + bw / 2).toFixed(1) + '" y="' + (yy - 4).toFixed(1) + '" text-anchor="middle">' + u.gap + '</text>' +
+      '<text class="ax" x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + anDate(u.iso).replace(/\/\d\d$/, '') + '</text><rect class="hit" data-act="an-tip" data-t="' + esc(tip) + '" x="' + (L + step * i).toFixed(1) + '" y="' + T + '" width="' + step.toFixed(1) + '" height="' + (H - T - B) + '"><title>' + esc(tip) + '</title></rect>'; });
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Days between new bests">' + g + '</svg>';
+}
+function viewAnalyzer() {
+  let h = problemBox() + '<div class="an-head"><span class="an-badge">Testing</span><p>A first sample of the Analyzer. The numbers come from the workouts saved in your Sheet.</p></div>';
+  const O = anOverview(); if (!O.st.length) return h + '<div class="empty">No saved workouts to analyze yet.</div>';
+  const stat = (lab, val, sub, wide) => '<div class="an-st' + (wide ? ' wide' : '') + '"><span>' + lab + '</span><b translate="no">' + val + '</b>' + (sub ? '<small translate="no">' + sub + '</small>' : '') + '</div>';
+  const pm = Math.max.apply(null, MX_AXES.map(a => O.parts[a]).concat([1])), least = MX_AXES.slice().sort((a, b) => O.parts[a] - O.parts[b])[0];
+  h += '<section class="an-card"><h2>Overview</h2><div class="an-grid">' + stat('Workouts', O.n) + stat('Training since', O.first ? anDate(O.first) : '–') + stat('Per week, last 4 weeks', anNum(O.perWeek)) + stat('Exercises', O.st.length) +
+    stat('Got stronger', O.up.length + ' / ' + O.st.length) + stat('No new best in 4+ weeks', O.stale.length) + '</div>' +
+    '<h3>Sets by body part, last 30 days</h3><div class="an-rows">' + MX_AXES.map(a => '<div class="an-row"><span>' + esc(lxLab(a)) + '</span><i style="width:' + (O.parts[a] / pm * 100).toFixed(1) + '%"></i><em>' + O.parts[a] + '</em></div>').join('') + '</div>' +
+    '<p class="hint"><span>Least trained</span>: <span>' + esc(lxLab(least)) + '</span></p>' +
+    (O.top.length ? '<h3>Most improved</h3><div class="an-list">' + O.top.map(x => '<div><span>' + esc(bareName(x.name)) + '</span><span translate="no">+' + anNum(x.pct) + '%</span></div>').join('') + '</div>' : '') +
+    (O.slow.length ? '<h3>Longest without a new best</h3><div class="an-list">' + O.slow.map(x => '<div><span>' + esc(bareName(x.name)) + '</span><span translate="no">' + x.since + ' d</span></div>').join('') + '</div>' : '') +
+    '<h3>Ask an AI coach</h3><div class="an-ai"><button class="btn primary" data-act="an-copy">Copy prompt</button><button class="btn" data-act="an-ai" data-u="https://chatgpt.com/">Open ChatGPT</button><button class="btn" data-act="an-ai" data-u="https://claude.ai/new">Open Claude</button></div>' +
+    '<p class="hint">Copies a summary of your training as a prompt. Open a new chat in ChatGPT or Claude and paste it.</p><pre class="an-pre" translate="no">' + esc(anPrompt()) + '</pre></section>';
+  const list = O.st.slice().sort((a, b) => b.n - a.n); if (!S.anPick || !list.some(x => x.name === S.anPick)) S.anPick = list[0].name;
+  const X = list.find(x => x.name === S.anPick), sg = v => (v > 0 ? '+' : '') + anNum(v);
+  h += '<section class="an-card"><h2>One exercise</h2><select class="tin" id="anPick" aria-label="Exercise">' + list.map(x => '<option value="' + esc(x.name) + '"' + (x.name === S.anPick ? ' selected' : '') + '>' + esc(nmZ(bareName(x.name))) + ' (' + x.n + ')</option>').join('') + '</select><div class="an-grid">' +
+    stat('Start', anNum(X.first.v) + ' ' + X.unit, anDate(X.first.iso)) + stat('Now', anNum(X.last.v) + ' ' + X.unit, anDate(X.last.iso)) +
+    stat('Change', sg(X.gain) + ' ' + X.unit, sg(X.pct) + '%') + stat('Best', anNum(X.best.v) + ' ' + X.unit, anDate(X.best.iso)) +
+    stat('Last increase', X.lastUp ? anDate(X.lastUp.iso) : '–', X.lastUp ? '+' + anNum(X.lastUp.to - X.lastUp.from) + ' ' + X.unit + ' (' + anNum(X.lastUp.from) + ' → ' + anNum(X.lastUp.to) + ')' : '') + stat('Since the last increase', X.since + ' d') +
+    stat('Increases', X.ups.length) + stat('Sessions', X.n) + stat('Average time between increases', X.avgGap == null ? '–' : anNum(X.avgGap) + ' d', '', true) + '</div>';
+  if (X.n < 2) h += '<p class="hint">Not enough workouts yet for a trend.</p>';
+  else {
+    h += '<h3>Top set per workout</h3><div class="an-chart">' + anLine(X) + '</div><div class="an-leg"><span><i style="background:var(--accent)"></i><span>Workout</span></span><span><i style="background:var(--gold)"></i><span>New best</span></span></div>';
+    if (X.ups.length) h += '<h3>Days between new bests</h3><div class="an-chart">' + anBars(X) + '</div>';
+    h += '<div class="an-tip" id="anTip" translate="no">' + esc(S.anTip || '') + '</div>';
+  }
+  return h + '</section>';
 }
 function viewSettings() {
   let h = problemBox();
@@ -9499,7 +9775,9 @@ function restSection() {
   return '<p class="section-h">Rest timer</p><div class="panel"><label class="switch"><span>Ring when the app is in the background</span><input type="checkbox" role="switch" id="bgRing"' + (bgRingOn() ? ' checked' : '') + '></label>' +
     '<p class="hint">While you rest, the timer plays a silent sound that ends with the beeps, so the phone lets it ring with the app in the background or the screen locked. Music from other apps is paused while the timer runs. Keep the phone off silent.</p></div>';
 }
-function startTimer(sec) { primeBeep(); T.total = sec; T.end = Date.now() + sec * 1000; store.set(K_TIMER, { end: T.end, total: T.total }); bgRingStart(sec); runTimer(); }
+function startTimer(sec) { primeBeep(); T.total = sec; T.end = Date.now() + sec * 1000; store.set(K_TIMER, { end: T.end, total: T.total }); bgRingStart(sec);
+  try { const fo = S.draft && S.draft.items.find(x => x.open); if (fo && !isWu(fo) && !fo.restSet && fo.rest !== sec) { fo.rest = sec; saveDraft(); render(); } } catch (e) {}
+  runTimer(); }
 function stopTimer() { bgRingStop(); T.end = 0; store.del(K_TIMER); clearInterval(T.tick); T.tick = null; renderTimer(); }
 function runTimer() { clearInterval(T.tick); T.tick = setInterval(renderTimer, 250); renderTimer(); }
 const RT_C = 2 * Math.PI * 44;
@@ -9659,8 +9937,9 @@ function spCommit(k, v, light) {
     put(vs[0], it.sets[i].w); if (!isCount(it.name)) put(vs[1], it.sets[i].r);
     const rc = document.getElementById(it.id + '-rec' + i); if (rc) { const r = recordOf(it.name, it.sets[i].w, it.sets[i].r); rc.textContent = recBadge(r); rc.title = recTitle(r); } }
 }
-const NAV = [['today', 'Start workout'], ['plans', 'Plans'], ['progress', 'Progress'], ['food', 'Food'], ['library', 'Library'], ['settings', 'Settings']];
+const NAV = [['today', 'Start workout'], ['plans', 'Plans'], ['progress', 'Progress'], ['analyzer', 'Analyzer'], ['food', 'Food'], ['library', 'Library'], ['settings', 'Settings']];
 const NAV_ICON = {
+  analyzer: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 11.5l1.8-2 1.6 1.4 1.8-2.4"/>',
   home: '<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',
   today: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>',
   plans: '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14h3M8 17h6"/>',
@@ -10021,6 +10300,19 @@ const ACTIONS = {
   'note-close'(b, it, e, act) { S.noteEd = null; deRender(); },
   'note-save'(b, it, e, act) { const x = S.noteEd && S.draft ? S.draft.items.find(q => q.id === S.noteEd) : null, t = $('#noteTa'); if (x && t) { x.note = t.value.replace(/\s+/g, ' ').trim().slice(0, 500); saveDraft(); toast('Comment saved.'); } S.noteEd = null; deRender(); },
   'lp-toggle'(b, it, e, act) { S.lpOpen = !S.lpOpen; render(); },
+  'rc-unit'(b, it, e, act) { if ((b.dataset.u === 'kg') === kgOn()) return; store.set('wlite.wunit.v1', b.dataset.u === 'kg' ? 'kg' : 'lbs'); const bx = document.getElementById('rcPop'); if (bx) bx.dataset.sig = ''; render(); },
+  'rpe-open'(b, it, e, act) { if (!it) return; S.rpeEd = it.id; S.restEd = null; S.lpOpen = false; render(); },
+  'rpe-set'(b, it, e, act) { const x = S.rpeEd && S.draft ? S.draft.items.find(q => q.id === S.rpeEd) : null; if (x) { x.rpe = b.dataset.v || ''; saveDraft(); } S.rpeEd = null; render(); },
+  'rest-open'(b, it, e, act) { if (!it) return; S.restEd = it.id; S.rpeEd = null; S.restFill = false; S.lpOpen = false; render(); },
+  'rest-time'(b, it, e, act) { if (!S.restEd) return; S.sw = { id: S.restEd, t0: Date.now() }; render(); },
+  'rest-stop'(b, it, e, act) { const x = S.sw && S.draft ? S.draft.items.find(q => q.id === S.sw.id) : null; if (x) { x.rest = Math.max(1, Math.round((Date.now() - S.sw.t0) / 1000)); x.restSet = true; saveDraft(); toast('Rest saved.'); } S.sw = null; S.restEd = null; render(); },
+  'rest-fill'(b, it, e, act) { S.restFill = true; render(); },
+  'rest-fill-ok'(b, it, e, act) { const x = S.restEd && S.draft ? S.draft.items.find(q => q.id === S.restEd) : null, mi = $('#rsMin'), se = $('#rsSec'); if (x && mi && se) { const v = +mi.value * 60 + +se.value; x.rest = v || ''; x.restSet = !!v; saveDraft(); } S.restEd = null; S.restFill = false; render(); },
+  'rest-clear'(b, it, e, act) { const x = S.restEd && S.draft ? S.draft.items.find(q => q.id === S.restEd) : null; if (x) { x.rest = ''; x.restSet = false; saveDraft(); } S.restEd = null; render(); },
+  'meta-close'(b, it, e, act) { S.rpeEd = null; S.restEd = null; S.restFill = false; render(); },
+  'an-copy'(b, it, e, act) { anCopy(anPrompt(), 'Prompt copied. Paste it into a new chat.'); },
+  'an-ai'(b, it, e, act) { anCopy(anPrompt(), 'Prompt copied. Paste it into a new chat.'); try { window.open(b.dataset.u, '_blank', 'noopener'); } catch (x) {} },
+  'an-tip'(b, it, e, act) { S.anTip = b.dataset.t || ''; const t = $('#anTip'); if (t) t.textContent = S.anTip; },
   'wd-dl'(b, it, e, act) { S.dlIso = b.dataset.iso; render(); },
   'dl-close'(b, it, e, act) { S.dlIso = null; render(); },
   'dl-pdf'(b, it, e, act) { const iso = S.dlIso; if (!iso) return; try { dlGive(dlPdf(iso), dlLabels().file + ' ' + iso + '.pdf'); } catch (x) { toast('The file could not be made on this phone.'); } S.dlIso = null; render(); },
@@ -10033,8 +10325,8 @@ const ACTIONS = {
   'de-row-del'(b, it, e, act) { const E = S.dayEd, x = E && E.items[+b.dataset.i]; if (!x) return; x.rows.splice(+b.dataset.j, 1); if (!x.rows.length) E.items.splice(+b.dataset.i, 1); E.arm = false; deRender(); },
   'de-ex-del'(b, it, e, act) { const E = S.dayEd; if (!E) return; E.items.splice(+b.dataset.i, 1); E.arm = false; deRender(); },
   'de-save'(b, it, e, act) { dayEdSave(); },
-  'add-grp'(b, it, e, act) { if (S.addGrp === b.dataset.k) return; S.addGrp = b.dataset.k; store.set('wlite.addgrp.v1', S.addGrp); S.azQ = ''; render(); },
-  'add-open'(b, it, e, act) { S.addOpen = true; S.azQ = ''; render(); },
+  'add-grp'(b, it, e, act) { if (S.addGrp === b.dataset.k) return; S.addGrp = b.dataset.k; if (S.addGrp !== 'last') store.set('wlite.addgrp.v1', S.addGrp); S.azQ = ''; render(); },
+  'add-open'(b, it, e, act) { S.addOpen = true; S.addGrp = '__open'; S.azQ = ''; render(); },
   'add-close'(b, it, e, act) { S.addOpen = false; render(); },
   'add-ex'(b, it, e, act) { S.addOpen = false; { const ni = newItem(b.dataset.name), L = S.draft.items, k = L.findIndex(x => x.cool && !x.done); if (k >= 0) L.splice(k, 0, ni); else L.push(ni); }     saveDraft(); render(); toast(bareName(b.dataset.name) + ' added.'); },
   'save'(b, it, e, act) { S.confirm = true; render(); },
@@ -10479,12 +10771,16 @@ document.addEventListener('click', e => {
   if (S.tab === 'food' && FOOD_EDIT_ACTS.has(act) && foodFuture()) { toast('Future days can\'t be edited. Log food for today or an earlier day.'); return; }
   if (ACTIONS[act]) ACTIONS[act](b, it, e, act);
 });
-document.addEventListener('change', e => { const el = e.target; if (el && el.id === 'bgRing') { store.set('wlite.bgring.v1', !!el.checked); return; }
+document.addEventListener('change', e => { const el = e.target; if (el && el.id === 'anPick') { S.anPick = el.value; S.anTip = ''; render(); return; }
+  if (el && el.id === 'bgRing') { store.set('wlite.bgring.v1', !!el.checked); return; }
+  if (el && el.dataset && el.dataset.de === 'rpe' && S.dayEd) { const x = S.dayEd.items[+el.dataset.i]; if (x) x.rpe = el.value; return; }
   if (!el || el.id !== 'deAdd' || !S.dayEd || !el.value) return;
   const n = el.value; if (!S.dayEd.items.some(x => x.name === n)) S.dayEd.items.push({ name: n, rows: [{ w: '', u: unitOf(n), r: '', rs: null, r0: '' }] }); S.dayEd.arm = false; deRender(); const l = $('#deList'); if (l) l.scrollTop = l.scrollHeight; });
 document.addEventListener('focusout', e => { const el = e.target; if (!dePend || !el || !el.dataset || !(el.dataset.de || el.dataset.keep)) return; setTimeout(() => { if (dePend && !deTyping()) { dePend = false; render(); } }, 80); });
 document.addEventListener('input', e => {
-  const el = e.target; if (el.dataset && el.dataset.de && S.dayEd) { const x = S.dayEd.items[+el.dataset.i], row = x && x.rows[+el.dataset.j]; if (x && el.dataset.de === 'note') x.note = el.value; else if (row) { row[el.dataset.de] = el.value; S.dayEd.arm = false; } return; }
+  const el = e.target; if (el.dataset && el.dataset.de && S.dayEd) { const x = S.dayEd.items[+el.dataset.i], row = x && x.rows[+el.dataset.j]; const k = el.dataset.de; if (k === 'goal' || k === 'dur') S.dayEd[k] = el.value; else if (x && (k === 'note' || k === 'rpe' || k === 'rest')) x[k] = el.value; else if (row) { row[k] = el.value; S.dayEd.arm = false; } return; }
+  if (el.id === 'goalIn' && S.draft) { S.draft.goal = el.value; return; }
+  if (el.id === 'durIn' && S.draft) { S.draft.dur = el.value.replace(/[^0-9]/g, ''); return; }
   if (el.id === 'azQ') { S.azQ = el.value; azFilter(); return; }
   if (el.id === 'wbName') { if (S.wb) S.wb.pname = el.value; return; }
   if (el.id === 'shIn') { if (S.shIn) { S.shIn.txt = el.value; const pv = $('#shPrev'); if (pv) pv.innerHTML = shPrev(planFromLink(el.value)); } return; }
