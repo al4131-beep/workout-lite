@@ -1953,6 +1953,12 @@ html:root #view .card[data-id].focus.rc .rt-opt:active { background: var(--bg); 
 .rcp-wv { position: relative; box-sizing: border-box; height: 200px; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; padding: 80px 0; overscroll-behavior: contain;
   -webkit-mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); }
 .rcp-wv::-webkit-scrollbar { display: none; }
+/* Fork 7: weight wheel in two parts (whole number . one decimal) */
+.rcp.rcp2 { width: 216px; }
+.rcp-2 { display: flex; align-items: center; }
+.rcp-2 .rcp-wv { flex: 1 1 0; min-width: 0; }
+.rcp-2 .rcp-wv.dec { flex: 0 0 64px; }
+.rcp-pt { flex: none; width: 10px; text-align: center; font: 700 26px var(--font-display); color: var(--ink); }
 .rcp-wv span { display: grid; place-items: center; height: 40px; scroll-snap-align: center; font: 600 19px var(--font-display); color: var(--muted); font-variant-numeric: tabular-nums; cursor: pointer; }
 .rcp-wv span.on { color: var(--ink); font-size: 26px; font-weight: 700; }
 .rcp::before { content: ''; position: absolute; left: 14px; right: 14px; top: 112px; height: 40px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--pal-g, var(--gold)); pointer-events: none; }
@@ -2312,6 +2318,36 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 .lx-list { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 8px; overflow-y: auto; padding: 3px 4px 16px 3px; overscroll-behavior: contain; scrollbar-width: none; }
 .lx-rail::-webkit-scrollbar, .lx-list::-webkit-scrollbar { display: none; }
 .lx-tab { flex: none; height: 34px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 2px rgba(0,0,0,.06); cursor: pointer; }
+/* Fork 7: comments and the Last time panel */
+.nt-btn { display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box; border: 1px dashed var(--line); background: none; border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13px; color: var(--muted); text-align: left; cursor: pointer; }
+.nt-btn.has { border-style: solid; color: var(--ink); background: var(--bg); }
+.nt-btn span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nt-btn i { flex: none; font-style: normal; }
+.sheet-bg.nt-top { align-items: flex-start; }
+.nt-top .sheet { border-radius: 0 0 18px 18px; padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.nt-ta { width: 100%; box-sizing: border-box; min-height: 96px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 17px; resize: none; }
+.wd-nt { margin: -4px 2px 0; padding: 0 0 8px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.wd-it.wn { border-bottom: 0; }
+.de-note { background: var(--surface) !important; font-size: 15px !important; }
+.lp-tab { position: fixed; left: 0; top: 118px; z-index: 24; border: 0; border-radius: 0 12px 12px 0; background: var(--brand); color: var(--gold, #d9b26a); font: 700 12px var(--font-display, inherit); letter-spacing: .06em; padding: 12px 7px; writing-mode: vertical-rl; text-orientation: mixed; box-shadow: 2px 2px 10px rgba(0,0,0,.25); cursor: pointer; }
+.lp-bg { position: fixed; inset: 0; z-index: 25; background: rgba(0,0,0,.28); }
+.lp { position: fixed; left: 0; top: 12%; z-index: 26; width: min(80vw, 300px); max-height: 74vh; overflow-y: auto; -webkit-overflow-scrolling: touch; box-sizing: border-box; background: var(--surface); color: var(--ink); border-radius: 0 18px 18px 0; padding: 14px 14px 16px; box-shadow: 6px 8px 28px rgba(0,0,0,.3); animation: lpIn .2s ease-out; display: grid; gap: 10px; align-content: start; }
+@keyframes lpIn { from { transform: translateX(-100%); } to { transform: none; } }
+.lp h3 { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lp-d { font-size: 17px; font-weight: 700; }
+.lp-d small { font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 6px; }
+.lp-sets { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.lp-sets div { display: flex; gap: 10px; font-size: 16px; }
+.lp-sets div i { font-style: normal; color: var(--muted); width: 18px; }
+.lp-sum { font-size: 13px; color: var(--muted); }
+.lp-nt { background: var(--bg); border-radius: 10px; padding: 8px 10px; font-size: 14px; }
+.lp-old { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; color: var(--muted); }
+.lp-old b { color: var(--ink); font-weight: 600; }
+.lp-x { justify-self: end; }
+@media (min-width: 1200px) {
+  .lp-tab, .lp-bg, .lp-x { display: none; }
+  .lp.pin { left: max(12px, calc(50% - 320px - 300px)); top: 120px; border-radius: 18px; animation: none; width: 280px; box-shadow: 0 0 0 1px var(--line); }
+}
 /* Fork 4: saved-day buttons and the Edit workout sheet */
 .wd-acts { display: flex; gap: 8px; padding-top: 12px; }
 .wd-acts .btn { flex: 1; }
@@ -2336,6 +2372,7 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 .de-dragging, .de-dragging * { -webkit-user-select: none !important; user-select: none !important; }
 /* Fork 3: body-part chips in the Add an exercise sheet */
 .addgrp { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 10px; }
+.sheet-hb { display: flex; gap: 6px; flex: none; }
 .addgrp .lx-tab { height: 36px; padding: 0 12px; font-size: 14px; }
 .lx-tab.on { background: var(--brand); border-color: var(--brand); color: var(--gold); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
 :root[data-style="studio"] .lx-tab.on { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
@@ -3199,6 +3236,37 @@ async function api_dayReplace(entries, iso) {
     return { ok, n: entries.length };
   } finally { saving = false; }
 }
+/* Fork 7 (al4131-beep, 2026-12-20): one comment per exercise per day, kept in a "Comments" tab of the log Sheet (Date as
+   yyyy-mm-dd, Exercise, Comment; all plain text). The tab is made the first time a comment is saved. */
+const NOTE_TAB = 'Comments';
+async function readNotesW(id) { return pad(await getVals(id, q1(NOTE_TAB) + '!A2:C6000'), 3); }
+async function api_notesGet() {
+  const L = await openLogW(); if (!(NOTE_TAB in L.tabs)) return { rows: [] };
+  return { rows: (await readNotesW(L.id)).filter(r => r[0] && r[1] && r[2]) };
+}
+async function api_notesSet(iso, map) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || !map || typeof map !== 'object') throw new Error('Bad comment data.');
+  const names = Object.keys(map).filter(n => n && !NOT_EX.test(n)); if (!names.length) return { ok: true, n: 0 };
+  const L = await openLogW(), id = L.id, txt = n => String(map[n] == null ? '' : map[n]).replace(/\s+/g, ' ').trim().slice(0, 500), lit = v => "'" + v;
+  if (!(NOTE_TAB in L.tabs)) {
+    if (!names.some(n => txt(n))) return { ok: true, n: 0 };
+    const r = await batch(id, [{ addSheet: { properties: { title: NOTE_TAB, gridProperties: { rowCount: 6000, columnCount: 3, frozenRowCount: 1 } } } }]);
+    const sid = r.replies[0].addSheet.properties.sheetId;
+    await batch(id, [{ repeatCell: { range: { sheetId: sid, startRowIndex: 0, endRowIndex: 6000, startColumnIndex: 0, endColumnIndex: 3 }, cell: { userEnteredFormat: { numberFormat: { type: 'TEXT' } } }, fields: 'userEnteredFormat.numberFormat' } }]);
+    await putVals(id, q1(NOTE_TAB) + '!A1:C1', [['Date', 'Exercise', 'Comment']]);
+  }
+  const rows = await readNotesW(id); let n = 0;
+  for (const name of names) {
+    const t = txt(name), at = rows.findIndex(r => r[0] === iso && r[1] === name);
+    if (at >= 0 && rows[at][2] === t) continue;
+    if (at < 0 && !t) continue;
+    let i = at; if (i < 0) { i = rows.findIndex(r => r.join('') === ''); if (i < 0) i = rows.length; }
+    const row = t ? [iso, name, t] : ['', '', ''];
+    await putVals(id, q1(NOTE_TAB) + '!A' + (i + 2) + ':C' + (i + 2), [t ? row.map(lit) : row]);
+    rows[i] = row; n++;
+  }
+  return { ok: true, n };
+}
 async function api_tidyNames(pairs) {
   const map = new Map((pairs || []).map(p => [String(p[0]), String(p[1])]));
   const swap = c => { const s0 = String(c == null ? '' : c), pre = (s0.match(/^\d+ /) || [''])[0], b = s0.slice(pre.length).trim(); return map.has(b) ? pre + map.get(b) : s0; };
@@ -3395,7 +3463,7 @@ async function sheetsCall(tool, input) {
   if (tool === 'batch_clear_values') return gfetch(SHEETS + id + '/values:batchClear', { method: 'POST', body: JSON.stringify({ ranges: input.ranges || [] }) });
   throw new Error('Not available in the web version: ' + tool);
 }
-const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll, api_profiles, api_dayReplace };
+const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll, api_profiles, api_dayReplace, api_notesGet, api_notesSet };
 function runner() {
   let ok = () => {}, no = () => {};
   const p = new Proxy({}, { get(_, k) {
@@ -3655,7 +3723,11 @@ I18N.load({"Notes on recent app errors on this phone are added, to help find the
 I18N.load({"Record set #": "记录第 # 组", "Set # recorded · tap to undo": "第 # 组已记录 · 点按撤销", "All # sets done · + add a set": "# 组全部完成 · + 加一组", "Set # of #": "第 # 组 / 共 # 组", "Set # · band help": "第 # 组 · 弹力带助力", "Set # · reps": "第 # 组 · 次数", "Set # · *": "第 # 组 · *", "BW # lbs ✎": "体重 # lbs ✎", "Edit body weight": "修改体重", "Add a set": "加一组", "Set #, recorded": "第 # 组，已记录"});
 I18N.load({"Record set #": "سجّل المجموعة #", "Set # recorded · tap to undo": "سُجّلت المجموعة # · اضغط للتراجع", "All # sets done · + add a set": "اكتملت المجموعات الـ# · + أضف مجموعة", "Set # of #": "المجموعة # من #", "Set # · band help": "المجموعة # · مساعدة الشريط", "Set # · reps": "المجموعة # · التكرارات", "Set # · *": "المجموعة # · *", "BW # lbs ✎": "الوزن # lbs ✎", "Edit body weight": "عدّل وزن الجسم", "Add a set": "أضف مجموعة", "Set #, recorded": "المجموعة #، مسجّلة"}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
-I18N.load({"Hold an exercise, then drag it up or down to change the order.": "按住一个动作，上下拖动可以调整顺序。", "Edit": "编辑", "Copy as text": "复制为文字", "Copied. Paste it anywhere.": "已复制，可以粘贴到任何地方。", "Could not copy on this phone.": "这部手机无法复制。", "Edit workout": "编辑训练", "Remove": "移除", "+ Add a line": "+ 加一行", "+ Add an exercise": "+ 添加动作", "Reps of each set, separated by /. For example 12/12/10.": "每组的次数用 / 隔开，例如 12/12/10。", "Save changes": "保存修改", "Saving…": "正在保存…", "Saved your changes.": "修改已保存。", "Nothing changed.": "没有改动。", "Tap again to delete this whole day": "再点一次删除这一整天", "Saved, but the read-back did not match. Please look at columns J to M of your log tab.": "已保存，但回读不一致。请查看记录表的 J 到 M 列。", "reps": "次", "Remove this line": "删除这一行"});
+I18N.load({"Download": "下载", "PDF file": "PDF 文件", "Web page": "网页", "Both are made on this phone, free, in the Training Session Log form and in the language of the app. The web page has a Print button that can also save a PDF.": "两种都在本机生成，免费，按训练记录表的版式排版，语言跟随 app 当前语言。网页里有打印按钮，也可以存成 PDF。", "The file could not be made on this phone.": "这部手机上无法生成文件。",
+  "Rest timer": "休息计时", "Ring when the app is in the background": "app 在后台时也响铃", "While you rest, the timer plays a silent sound that ends with the beeps, so the phone lets it ring with the app in the background or the screen locked. Music from other apps is paused while the timer runs. Keep the phone off silent.": "休息期间计时器会播放一段无声音频，结尾是提示音，所以 app 在后台或锁屏时手机也会响。计时期间其他 app 的音乐会被暂停。请关闭手机静音。",
+  "Add a comment": "添加备注", "Comment": "备注", "Save": "保存", "How it felt, form cues, what to change next time…": "感受、动作要点、下次要调整什么…", "Comment saved.": "备注已保存。", "The comment could not be saved to your Sheet.": "备注没能保存到表格。",
+  "Last": "上次", "Last time": "上次记录", "No earlier entries for this exercise.": "这个动作还没有之前的记录。", "Earlier": "更早", "today": "今天", "yesterday": "昨天", "Close": "关闭",
+  "New exercise": "新建动作", "Hold an exercise, then drag it up or down to change the order.": "按住一个动作，上下拖动可以调整顺序。", "Edit": "编辑", "Copy as text": "复制为文字", "Copied. Paste it anywhere.": "已复制，可以粘贴到任何地方。", "Could not copy on this phone.": "这部手机无法复制。", "Edit workout": "编辑训练", "Remove": "移除", "+ Add a line": "+ 加一行", "+ Add an exercise": "+ 添加动作", "Reps of each set, separated by /. For example 12/12/10.": "每组的次数用 / 隔开，例如 12/12/10。", "Save changes": "保存修改", "Saving…": "正在保存…", "Saved your changes.": "修改已保存。", "Nothing changed.": "没有改动。", "Tap again to delete this whole day": "再点一次删除这一整天", "Saved, but the read-back did not match. Please look at columns J to M of your log tab.": "已保存，但回读不一致。请查看记录表的 J 到 M 列。", "reps": "次", "Remove this line": "删除这一行"});
 I18N.load({"Hold an exercise, then drag it up or down to change the order.": "اضغط مطولًا على تمرين ثم اسحبه لأعلى أو لأسفل لتغيير الترتيب.", "Edit": "تعديل", "Copy as text": "نسخ كنص", "Copied. Paste it anywhere.": "تم النسخ. الصقه في أي مكان.", "Could not copy on this phone.": "تعذّر النسخ على هذا الهاتف.", "Edit workout": "تعديل التمرين", "Remove": "إزالة", "+ Add a line": "+ إضافة سطر", "+ Add an exercise": "+ إضافة تمرين", "Reps of each set, separated by /. For example 12/12/10.": "تكرارات كل مجموعة مفصولة بـ /. مثال: 12/12/10.", "Save changes": "حفظ التعديلات", "Saved your changes.": "تم حفظ تعديلاتك.", "Nothing changed.": "لا يوجد تغيير.", "Tap again to delete this whole day": "اضغط مرة أخرى لحذف هذا اليوم كله", "Remove this line": "حذف هذا السطر"}, 'ar');
 I18N.load({"Profiles": "档案", "Main profile": "主档案", "Each profile has its own Workout Lite folder and Sheets in your Google Drive, so you can keep a separate log for another person.": "每个档案在你的 Google 云端硬盘里有自己的 Workout Lite 文件夹和表格，可以为另一个人单独记录。", "Looking for your profiles…": "正在查找你的档案…", "The highlighted one is open now. Tap another to switch.": "高亮的是当前打开的档案。点另一个即可切换。", "Tap again to switch": "再点一次以切换", "Name of a new profile": "新档案的名字", "Add profile": "添加档案", "Switching keeps you signed in. Save your session first: unsaved sets on this phone are cleared.": "切换不会退出登录。请先保存本次训练：这部手机上未保存的组会被清除。", "Type a name for the new profile first.": "请先输入新档案的名字。", "Profile:": "档案：", "Back to the main profile": "回到主档案"});
 I18N.load({"Profiles": "الملفات", "Main profile": "الملف الرئيسي", "Each profile has its own Workout Lite folder and Sheets in your Google Drive, so you can keep a separate log for another person.": "لكل ملف مجلد Workout Lite وجداول خاصة به في Google Drive، لتحتفظ بسجل مستقل لشخص آخر.", "Looking for your profiles…": "جارٍ البحث عن ملفاتك…", "The highlighted one is open now. Tap another to switch.": "الملف المميّز هو المفتوح الآن. اضغط على آخر للتبديل.", "Tap again to switch": "اضغط مرة أخرى للتبديل", "Name of a new profile": "اسم الملف الجديد", "Add profile": "إضافة ملف", "Switching keeps you signed in. Save your session first: unsaved sets on this phone are cleared.": "التبديل يبقيك مسجّل الدخول. احفظ جلستك أولًا: تُمسح المجموعات غير المحفوظة على هذا الهاتف.", "Type a name for the new profile first.": "اكتب اسمًا للملف الجديد أولًا.", "Profile:": "الملف:", "Back to the main profile": "العودة إلى الملف الرئيسي"}, 'ar');
@@ -4368,6 +4440,158 @@ function dayRec(name, iso) {
 /* Fork 4 (al4131-beep, 2026-12-19): a saved day can be edited and copied as text. dayRaw is every saved row of the day in Sheet
    order (warm-up included, so an edit never drops it); the edit sheet works on a copy and Save sends the whole day to
    api_dayReplace. A reps field the user did not touch is sent back exactly as it was stored. */
+/* Fork 7 (al4131-beep, 2026-12-20): comments. S.notes maps "yyyy-mm-dd|Exercise" to the text; it is read from the Comments tab
+   after each Sheet read (at most once a minute) and a copy stays on this phone. A comment typed on Today lives on the draft
+   item (it.note) until the session is saved. */
+function notesMap() { if (!S.notes) { S.notes = new Map(); try { (store.get('wlite.notes.v1') || []).forEach(x => S.notes.set(x[0], x[1])); } catch (e) {} } return S.notes; }
+function noteOf(iso, name) { return notesMap().get(iso + '|' + name) || ''; }
+let notesAt = 0;
+function notesLoad(force) {
+  if (NU || !S.mcp || !window.__wweb || (!force && Date.now() - notesAt < 60000)) return; notesAt = Date.now();
+  gs('api_notesGet').then(r => { const m = new Map(); ((r && r.rows) || []).forEach(x => m.set(x[0] + '|' + x[1], x[2])); S.notes = m; store.set('wlite.notes.v1', [...m]); render(); }).catch(() => { notesAt = 0; });
+}
+function notesPut(iso, map) {
+  const m = notesMap(), names = Object.keys(map); if (!names.length) return Promise.resolve();
+  names.forEach(n => { const t = String(map[n] || '').replace(/\s+/g, ' ').trim(); if (t) m.set(iso + '|' + n, t); else m.delete(iso + '|' + n); }); store.set('wlite.notes.v1', [...m]);
+  if (NU || !S.mcp) return Promise.resolve();
+  return withTimeout(gs('api_notesSet', iso, map), 60000).catch(() => { toast('The comment could not be saved to your Sheet.'); });
+}
+function noteLine(it) { const t = String(it.note || '').trim(); return '<button class="nt-btn' + (t ? ' has' : '') + '" data-act="note-open" aria-label="Comment"><i aria-hidden="true">✎</i><span' + (t ? ' translate="no"' : '') + '>' + (t ? esc(t) : 'Add a comment') + '</span></button>'; }
+function noteSheet() {
+  const it = S.noteEd && S.draft ? S.draft.items.find(x => x.id === S.noteEd) : null; if (!it) return '';
+  const ta = $('#noteTa'), v = ta && ta.dataset.id === it.id ? ta.value : String(it.note || '');
+  return '<div class="sheet-bg nt-top" data-act="note-close"><div class="sheet" role="dialog" aria-label="Comment" data-act="noop"><div class="sheet-h"><b><span>Comment</span> · <span>' + esc(bareName(it.name)) + '</span></b><button class="btn sm" data-act="note-close">Close</button></div>' +
+    '<textarea class="nt-ta" id="noteTa" data-keep="1" data-id="' + it.id + '" maxlength="500" placeholder="How it felt, form cues, what to change next time…">' + esc(v) + '</textarea>' +
+    '<div class="row-acts"><button class="btn primary" data-act="note-save">Save</button></div></div></div>';
+}
+/* Fork 7: the Last time panel of the recording page: when the exercise was last done, every set, the comment, and the two
+   sessions before that. A tab on the left edge opens it; on a wide screen it stays open beside the card. */
+function lpSessions(name, n) {
+  const h = (S.history && S.history.get(name)) || [], by = new Map(); h.forEach(x => { if (!by.has(x.iso)) by.set(x.iso, []); by.get(x.iso).push(x); });
+  return [...by.keys()].sort().reverse().filter(i => i < todayIso() || !todayDone()).slice(0, n).map(iso => ({ iso, rows: by.get(iso) }));
+}
+function lpSets(name, rows) {
+  const u = String(unitOf(name) || '').toLowerCase(), far = isFarmer(name), out = [];
+  rows.forEach(r => { const w = r.weight == null || isNaN(r.weight) ? '' : fmt(r.weight);
+    if (/sec|min/.test(u)) { out.push(w + ' ' + (/sec/.test(u) ? 's' : 'min')); return; }
+    const reps = splitReps(r.reps, far); if (!reps.length) { if (w) out.push(w + (u === 'reps' ? '' : ' ' + u)); return; }
+    reps.forEach(x => out.push(u === 'reps' ? x + ' reps' : (w === '' ? '–' : w + ' ' + u) + ' × ' + x)); });
+  return out;
+}
+function lastPanel(it) {
+  if (!it || isWu(it)) return '';
+  const wide = window.innerWidth >= 1200, open = wide || S.lpOpen;
+  let h = '<button class="lp-tab" data-act="lp-toggle" aria-expanded="' + !!open + '" aria-controls="lastPanel">Last</button>';
+  if (!open) return h;
+  const ss = lpSessions(it.name, 3), l = ss[0];
+  h += '<div class="lp-bg" data-act="lp-toggle"></div><aside class="lp' + (wide ? ' pin' : '') + '" id="lastPanel" aria-label="Last time"><h3>Last time</h3>';
+  if (!l) h += '<div class="lp-sum">No earlier entries for this exercise.</div>';
+  else {
+    const days = Math.round((new Date(todayIso() + 'T12:00:00') - new Date(l.iso + 'T12:00:00')) / 864e5), sets = lpSets(it.name, l.rows), nt = noteOf(l.iso, it.name);
+    h += '<div class="lp-d"><span>' + esc(WEEKDAYS[new Date(l.iso + 'T12:00:00').getDay()]) + '</span> <span translate="no">' + esc(usOf(l.iso).replace(/\/\d{4}$/, '')) + '</span><small>' + (days <= 0 ? 'today' : days === 1 ? 'yesterday' : '<span translate="no">' + days + ' d</span>') + '</small></div>' +
+      '<div class="lp-sets" translate="no">' + sets.map((x, i) => '<div><i>' + (i + 1) + '</i><span>' + esc(x) + '</span></div>').join('') + '</div>' +
+      '<div class="lp-sum" translate="no">' + sets.length + (sets.length === 1 ? ' set' : ' sets') + '</div>' +
+      (nt ? '<div class="lp-nt" translate="no">✎ ' + esc(nt) + '</div>' : '');
+    if (ss.length > 1) h += '<div class="lp-old"><h3>Earlier</h3>' + ss.slice(1).map(o => { const n2 = noteOf(o.iso, it.name); return '<div translate="no"><b>' + esc(usOf(o.iso).replace(/\/\d{4}$/, '')) + '</b> · ' + esc(lpSets(it.name, o.rows).join(', ')) + (n2 ? '<br>✎ ' + esc(n2) : '') + '</div>'; }).join('') + '</div>';
+  }
+  return h + '<button class="btn sm lp-x" data-act="lp-toggle">Close</button></aside>';
+}
+/* Fork 7 (al4131-beep, 2026-12-20): Download on a saved day. The page follows the user's Training Session Log form: a Session
+   Information table and an Exercise Log table (exercise, weight, sets x reps, rest, RPE, notes). Two outputs, both made on the
+   phone with no service behind them: a PDF (the form is drawn on a canvas and each page goes into the PDF as a picture, so
+   Chinese needs no font file) and a stand-alone web page with a Print button. */
+function dlLabels() {
+  return I18N.lang === 'zh'
+    ? { title: '训练记录表', info: '基本信息', log: '训练记录', lbs: '磅', min: '分钟', sec: '秒', file: '训练记录', date: '日期', part: '训练部位', dur: '训练时长', goal: '下次目标', ex: '训练动作', w: '重量', sr: '组数/次数', rest: '休息', rpe: 'RPE', note: '备注', wu: '热身', up: '上肢', lo: '下肢', core: '核心', cardio: '有氧',
+        days: ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'] }
+    : { title: 'Training Session Log', info: 'Session Information', log: 'Exercise Log', lbs: 'lbs', min: 'min', sec: 's', file: 'Training log', date: 'Date', part: 'Body part', dur: 'Duration', goal: 'Next goal', ex: 'Exercise', w: 'Weight', sr: 'Sets x reps', rest: 'Rest', rpe: 'RPE', note: 'Notes', wu: 'Warm-up', up: 'Upper body', lo: 'Lower body', core: 'Core', cardio: 'Cardio',
+        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+}
+function dlData(iso) {
+  const L = dlLabels(), by = new Map(), order = [];
+  dayRaw(iso).forEach(x => { if (!by.has(x.name)) { by.set(x.name, []); order.push(x.name); } by.get(x.name).push(x); });
+  const parts = new Set(), rows = order.map(name => {
+    const far = isFarmer(name), wl = [], sl = [], warm = /warm.?up/i.test(name);
+    by.get(name).forEach(x => { const u = String(x.u || unitOf(name) || '').toLowerCase(), w = String(x.w).trim(), reps = splitReps(x.r, far);
+      if (/sec|min/.test(u)) { wl.push(''); sl.push(w ? w + ' ' + (/sec/.test(u) ? L.sec : L.min) : ''); return; }
+      const same = reps.length && reps.every(r => r === reps[0]);
+      wl.push(u === 'reps' ? '' : (w === '' ? '' : (isNaN(+w) ? w : fmt(+w)) + ' ' + (u === 'lbs' ? L.lbs : u))); sl.push(!reps.length ? '' : same ? reps.length + ' x ' + reps[0] : reps.join(' / ')); });
+    if (!warm) { const e = exByName(name); (e ? groupsOf(e) : []).forEach(g => parts.add(g === 'Legs' ? L.lo : g === 'Core' ? L.core : g === 'Cardio' ? L.cardio : g === 'Other' || g === 'Push' || g === 'Pull' ? '' : L.up)); }
+    return { name: warm ? (/^warm.?up$/i.test(bareName(name)) ? L.wu : L.wu + ': ' + nmZ(bareName(name))) : nmZ(bareName(name)), w: wl.every(x => !x) ? [] : wl, sr: sl, rest: '', rpe: '', note: noteOf(iso, name) };
+  });
+  const d = new Date(iso + 'T12:00:00');
+  return { L, iso, rows, date: usOf(iso).replace(/\/\d\d(\d\d)$/, '/$1') + ' ' + L.days[d.getDay()], part: [L.up, L.lo, L.core, L.cardio].filter(x => parts.has(x)).join('+') };
+}
+function dlHtml(iso) {
+  const D = dlData(iso), L = D.L, td = a => (a || []).map(x => esc(x) || '&nbsp;').join('<br>');
+  return '<!doctype html><html lang="' + (I18N.lang === 'zh' ? 'zh' : 'en') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + L.title + ' ' + D.iso + '</title><style>' +
+    'body{margin:0;padding:24px 16px 40px;background:#fff;color:#111;font:14px/1.45 "Songti SC","SimSun","Noto Serif CJK SC","Times New Roman",serif}main{max-width:820px;margin:0 auto}' +
+    'h1{font:700 20px Calibri,Arial,sans-serif;color:#2e74b5;text-align:center;margin:0 0 14px}h2{font:700 15px Calibri,Arial,sans-serif;color:#2e74b5;margin:18px 0 6px 8px}' +
+    'table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #222;padding:6px 6px;vertical-align:middle;word-break:break-word}th{font-weight:400;text-align:center}' +
+    '.inf th{text-align:left}.inf td{height:30px}.inf td:first-child{color:#2e74b5}.log td{height:74px;text-align:center}.log td:first-child,.log td:last-child{text-align:left}' +
+    '.bar{max-width:820px;margin:0 auto 16px;display:flex;gap:8px}.bar button{font:600 15px system-ui,sans-serif;padding:10px 16px;border:0;border-radius:10px;background:#14284b;color:#fff}' +
+    '@media print{.bar{display:none}body{padding:0}@page{margin:14mm}}</style></head><body>' +
+    '<div class="bar"><button onclick="window.print()">' + (I18N.lang === 'zh' ? '打印 / 存为 PDF' : 'Print / Save as PDF') + '</button></div><main><h1>' + L.title + '</h1>' +
+    '<h2>' + L.info + '</h2><table class="inf"><tr><th>' + L.date + '</th><th>' + L.part + '</th><th>' + L.dur + '</th><th>' + L.goal + '</th></tr><tr><td>' + esc(D.date) + '</td><td>' + esc(D.part) + '</td><td></td><td></td></tr></table>' +
+    '<h2>' + L.log + '</h2><table class="log"><colgroup><col style="width:20%"><col style="width:17%"><col style="width:14%"><col style="width:13%"><col style="width:9%"><col style="width:27%"></colgroup>' +
+    '<tr><th>' + L.ex + '</th><th>' + L.w + '</th><th>' + L.sr + '</th><th>' + L.rest + '</th><th>' + L.rpe + '</th><th>' + L.note + '</th></tr>' +
+    D.rows.map(r => '<tr><td>' + esc(r.name) + '</td><td>' + td(r.w) + '</td><td>' + td(r.sr) + '</td><td></td><td></td><td>' + esc(r.note) + '</td></tr>').join('') + '</table></main></body></html>';
+}
+function dlPages(iso) {
+  const D = dlData(iso), L = D.L, W = 1240, H = 1754, M = 96, X0 = M, TW = W - 2 * M, BLUE = '#2e74b5';
+  const F = (px, bold, sans) => (bold ? '700 ' : '400 ') + px + 'px ' + (sans ? 'Calibri, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif' : '"Songti SC", "SimSun", "Noto Serif CJK SC", "PingFang SC", "Microsoft YaHei", "Times New Roman", serif');
+  const pages = []; let cv, c, y;
+  const wrap = (text, width) => { const out = []; String(text == null ? '' : text).split('\n').forEach(par => { const toks = par.match(/[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]|[^\s\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]+\s*|\s+/g) || ['']; let ln = '';
+      toks.forEach(t => { if (ln && c.measureText((ln + t).trimEnd()).width > width) { out.push(ln.trimEnd()); ln = t.trimStart(); } else ln += t;
+        while (c.measureText(ln).width > width && ln.length > 1) { let k = ln.length - 1; while (k > 1 && c.measureText(ln.slice(0, k)).width > width) k--; out.push(ln.slice(0, k)); ln = ln.slice(k); } });
+      out.push(ln.trimEnd()); }); return out; };
+  const page = () => { cv = document.createElement('canvas'); cv.width = W; cv.height = H; c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.textBaseline = 'middle'; c.lineWidth = 1.5; c.strokeStyle = '#222'; pages.push(cv); y = M; };
+  const cell = (x, yy, w, h, lines, align, color) => { c.strokeRect(x + .5, yy + .5, w, h); c.fillStyle = color || '#111'; const lh = 34, t0 = yy + h / 2 - (lines.length - 1) * lh / 2;
+    lines.forEach((ln, i) => { c.textAlign = align; c.fillText(ln, align === 'center' ? x + w / 2 : x + 10, t0 + i * lh); }); };
+  const cols = [.20, .17, .14, .13, .09, .27].map(f => Math.round(f * TW)); cols[5] = TW - cols.slice(0, 5).reduce((a, b) => a + b, 0);
+  const head = () => { c.font = F(25); let x = X0; [L.ex, L.w, L.sr, L.rest, L.rpe, L.note].forEach((t, i) => { cell(x, y, cols[i], 40, [t], 'center'); x += cols[i]; }); y += 40; };
+  page();
+  c.font = F(34, true, true); c.fillStyle = BLUE; c.textAlign = 'center'; c.fillText(L.title, W / 2, y + 10); y += 56;
+  c.font = F(27, true, true); c.fillStyle = BLUE; c.textAlign = 'left'; c.fillText(L.info, X0 + 14, y + 14); y += 34;
+  c.font = F(25); { const w4 = TW / 4; [L.date, L.part, L.dur, L.goal].forEach((t, i) => cell(X0 + i * w4, y, w4, 40, [t], 'left')); y += 40;
+    [D.date, D.part, '', ''].forEach((t, i) => cell(X0 + i * w4, y, w4, 60, wrap(t, w4 - 20).slice(0, 1), 'left', i === 0 ? BLUE : '#111')); y += 60; }
+  y += 30; c.font = F(27, true, true); c.fillStyle = BLUE; c.textAlign = 'left'; c.fillText(L.log, X0 + 14, y + 14); y += 34;
+  head();
+  D.rows.forEach(r => { c.font = F(25);
+    const cells = [wrap(r.name, cols[0] - 20), r.w.length ? r.w : [''], r.sr.length ? r.sr : [''], [''], [''], wrap(r.note, cols[5] - 20)], h = Math.max(150, Math.max.apply(null, cells.map(x => x.length)) * 34 + 24);
+    if (y + h > H - M) { page(); head(); }
+    let x = X0; cells.forEach((ln, i) => { c.font = F(25); cell(x, y, cols[i], h, ln, i === 0 || i === 5 ? 'left' : 'center'); x += cols[i]; }); y += h; });
+  return pages;
+}
+function dlPdf(iso) {
+  const pages = dlPages(iso), enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const put = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; }, obj = (n, body) => { offs[n] = len; put(n + ' 0 obj\n' + body + '\nendobj\n'); };
+  put('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
+  const N = pages.length, PW = 595.28, PH = 841.89;
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Count ' + N + ' /Kids [' + pages.map((_, i) => (3 + i * 3) + ' 0 R').join(' ') + '] >>');
+  pages.forEach((cv, i) => { const a = 3 + i * 3, bin = atob(cv.toDataURL('image/jpeg', 0.92).split(',')[1]), img = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) img[k] = bin.charCodeAt(k);
+    const cs = 'q ' + PW + ' 0 0 ' + PH + ' 0 0 cm /Im0 Do Q';
+    obj(a, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /XObject << /Im0 ' + (a + 2) + ' 0 R >> >> /Contents ' + (a + 1) + ' 0 R >>');
+    obj(a + 1, '<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
+    offs[a + 2] = len; put((a + 2) + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + cv.width + ' /Height ' + cv.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + img.length + ' >>\nstream\n'); put(img); put('\nendstream\nendobj\n'); });
+  const total = 2 + N * 3, xref = len;
+  put('xref\n0 ' + (total + 1) + '\n0000000000 65535 f \n' + Array.from({ length: total }, (_, k) => String(offs[k + 1]).padStart(10, '0') + ' 00000 n \n').join('') +
+    'trailer\n<< /Size ' + (total + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  return new Blob(parts, { type: 'application/pdf' });
+}
+function dlGive(blob, name) {
+  let file = null; try { file = new File([blob], name, { type: blob.type }); } catch (e) {}
+  const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: name }).catch(() => {}); return; }
+  const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+function dlSheet() {
+  if (!S.dlIso) return '';
+  return '<div class="sheet-bg" data-act="dl-close"><div class="sheet" role="dialog" aria-label="Download" data-act="noop"><div class="sheet-h"><b>Download</b><button class="btn sm" data-act="dl-close">Close</button></div>' +
+    '<div class="wd-acts"><button class="btn primary" data-act="dl-pdf">PDF file</button><button class="btn" data-act="dl-html">Web page</button></div>' +
+    '<p class="hint">Both are made on this phone, free, in the Training Session Log form and in the language of the app. The web page has a Print button that can also save a PDF.</p></div></div>';
+}
 function dayRaw(iso) {
   const key = keyOfIso(iso), out = []; let on = false;
   for (const r of (S.archive || [])) {
@@ -4382,7 +4606,7 @@ function dayRaw(iso) {
 function dayText(iso) {
   const wd = WEEKDAYS[new Date(iso + 'T12:00:00').getDay()], gs_ = archiveDayOn(iso); let nS = 0;
   const lines = gs_.map(g => { const far = isFarmer(g.name), n = g.rows.reduce((a, x) => a + Math.max(1, splitReps(x[3], far).length), 0); nS += n;
-    return nmZ(bareName(g.name)) + ' (' + n + (n === 1 ? ' set' : ' sets') + '): ' + wdLine(g); });
+    const nt = noteOf(iso, g.name); return nmZ(bareName(g.name)) + ' (' + n + (n === 1 ? ' set' : ' sets') + '): ' + wdLine(g) + (nt ? ' — ' + nt : ''); });
   return wd + ' ' + usOf(iso) + ' · ' + gs_.length + (gs_.length === 1 ? ' exercise' : ' exercises') + ' · ' + nS + ' sets\n' + lines.join('\n');
 }
 function dayCopy(iso) {
@@ -4392,8 +4616,8 @@ function dayCopy(iso) {
 function deShow(name, raw) { return splitReps(raw, isFarmer(name)).join('/'); }
 function dayEdOpen(iso) {
   const items = [], by = new Map();
-  dayRaw(iso).forEach(x => { if (!by.has(x.name)) { const it = { name: x.name, rows: [] }; by.set(x.name, it); items.push(it); } const rs = deShow(x.name, x.r); by.get(x.name).rows.push({ w: x.w, u: x.u || unitOf(x.name), r: rs, rs, r0: x.r }); });
-  S.dayEd = { iso, items, busy: false, err: '', arm: false }; deRender();
+  dayRaw(iso).forEach(x => { if (!by.has(x.name)) { const it = { name: x.name, rows: [], note: noteOf(iso, x.name) }; by.set(x.name, it); items.push(it); } const rs = deShow(x.name, x.r); by.get(x.name).rows.push({ w: x.w, u: x.u || unitOf(x.name), r: rs, rs, r0: x.r }); });
+  S.dayEd = { iso, items, busy: false, err: '', arm: false, names: items.map(x => x.name) }; deRender();
 }
 function deRender() { const l = $('#deList'), y = l ? l.scrollTop : 0; deForce = true; dePend = false; try { render(); } finally { deForce = false; } const l2 = $('#deList'); if (l2) l2.scrollTop = y; }
 /* Fork 5 (al4131-beep, 2026-12-19): reorder the exercises of the edit sheet. Hold an exercise's title for a third of a second,
@@ -4445,7 +4669,8 @@ function dayEdSheet() {
       h += '<div class="de-row">' + (u === '' && String(row.w).trim() === '' ? '' : '<input class="tin de-w" type="text" inputmode="decimal" autocomplete="off" data-de="w"' + at + ' value="' + esc(row.w) + '" aria-label="' + esc(u || 'weight') + '"><span class="de-u" translate="no">' + esc(u) + (timed ? '' : ' ×') + '</span>') +
         (timed ? '<span class="de-r"></span>' : '<input class="tin de-r" type="text" autocomplete="off" autocorrect="off" spellcheck="false" data-de="r"' + at + ' value="' + esc(row.r) + '" placeholder="12/12/12" aria-label="reps">') +
         '<button class="de-x rm" data-act="de-row-del"' + at + ' aria-label="Remove this line">✕</button></div>'; });
-    h += '<div><button class="linkbtn" data-act="de-row-add" data-i="' + i + '"' + dis + '>+ Add a line</button></div></div>';
+    h += '<input class="tin de-note" type="text" autocomplete="off" maxlength="500" data-de="note" data-i="' + i + '"' + dis + ' value="' + esc(it.note || '') + '" placeholder="Comment" aria-label="Comment">' +
+      '<div><button class="linkbtn" data-act="de-row-add" data-i="' + i + '"' + dis + '>+ Add a line</button></div></div>';
   });
   const names = pickable().map(e => e.name).filter((n, i, a) => a.indexOf(n) === i && !E.items.some(it => it.name === n)).sort((a, b) => nmCmpT(nmZ(bareName(a)), nmZ(bareName(b))));
   h += '<select class="tin" id="deAdd"' + dis + '><option value="">+ Add an exercise</option>' + names.map(n => '<option value="' + esc(n) + '">' + esc(nmZ(bareName(n))) + '</option>').join('') + '</select></div>' +
@@ -4469,6 +4694,8 @@ async function dayEdSave() {
   E.busy = true; E.err = ''; deRender(); setSync('busy', 'Saving…');
   try {
     const res = await withTimeout(gs('api_dayReplace', entries, E.iso), 60000);
+    const nm = {}; (E.names || []).concat(E.items.map(x => x.name)).forEach(n => { const it = E.items.find(x => x.name === n), t = it && entries.some(en => en.name === n) ? String(it.note || '').replace(/\s+/g, ' ').trim() : ''; if (t !== noteOf(E.iso, n)) nm[n] = t; });
+    const nN = Object.keys(nm).length; if (nN) { await notesPut(E.iso, nm); if (res) res.same = false; }
     await readSheet();
     if (!res || !res.ok) throw { code: 'check' };
     if (S.dayEd === E) S.dayEd = null;
@@ -4493,10 +4720,11 @@ function viewDayDone(iso) {
   let h = '<section class="wdone wday"><div class="wdy-h"><span class="wdy-ck" aria-hidden="true">✓</span><b>' + esc(wd) + ' ' + esc(usOf(iso).replace(/\/\d{4}$/, '')) + '</b>' +
     '<span>' + nEx + ' exercise' + (nEx === 1 ? '' : 's') + (nSets ? ' · ' + nSets + ' sets' : '') + '</span></div>';
   if (list.length) h += '<div class="wd-list">' + list.map(g => { const rk = dayRec(g.name, iso);
-    return '<div class="wd-it"><b>' + esc(bareName(g.name)) + (rk ? ' <span class="wd-rec" role="img" aria-label="' + recTitle(rk) + '" title="' + recTitle(rk) + '">' + recBadge(rk) + '</span>' : '') + '</b><span>' + esc(g.line) + '</span></div>'; }).join('') + '</div>';
+    const nt = noteOf(iso, g.name);
+    return '<div class="wd-it' + (nt ? ' wn' : '') + '"><b>' + esc(bareName(g.name)) + (rk ? ' <span class="wd-rec" role="img" aria-label="' + recTitle(rk) + '" title="' + recTitle(rk) + '">' + recBadge(rk) + '</span>' : '') + '</b><span>' + esc(g.line) + '</span></div>' + (nt ? '<p class="wd-nt" translate="no">✎ ' + esc(nt) + '</p>' : ''); }).join('') + '</div>';
   else h += '<p class="wd-sub">Nothing was saved for this day.</p>';
-  if (list.length) h += '<div class="wd-acts"><button class="btn sm" data-act="wd-edit" data-iso="' + iso + '">Edit</button><button class="btn sm" data-act="wd-copy" data-iso="' + iso + '">Copy as text</button></div>';
-  return h + '</section>' + (S.dayEd && S.dayEd.iso === iso ? dayEdSheet() : '');
+  if (list.length) h += '<div class="wd-acts"><button class="btn sm" data-act="wd-edit" data-iso="' + iso + '">Edit</button><button class="btn sm" data-act="wd-copy" data-iso="' + iso + '">Copy as text</button><button class="btn sm" data-act="wd-dl" data-iso="' + iso + '">Download</button></div>';
+  return h + '</section>' + (S.dayEd && S.dayEd.iso === iso ? dayEdSheet() : '') + (S.dlIso === iso ? dlSheet() : '');
 }
 function viewDone(d) {
   const day = archiveDayOn(d.date), LS = S.lastSave && S.lastSave.date === d.date ? S.lastSave : null;
@@ -4537,7 +4765,7 @@ function refreshStoredCopy() { try { if (navigator.onLine === false) return; fet
 setTimeout(refreshStoredCopy, 5000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(refreshStoredCopy, 3000); });
 function applyData(d) {
-  setData(d.ex, d.ar);
+  setData(d.ex, d.ar); try { notesLoad(); } catch (e) {}
   setTimeout(() => pullFix(d.url || d.title || ''), 0); // Ver 0.3x.10: also on app start (api_init), not only on a Sheet re-read
   S.sheetUrl = d.url; S.sheetTitle = d.title; S.sheetTab = d.tab;
   S.loadedAt = Date.now();
@@ -5410,8 +5638,10 @@ async function saveSession() { if (NU) { toast(smpOn() ? 'Sample data: nothing i
   const entries = buildEntries(d);
   if (!entries.length) { toast('Nothing to save yet: enter reps for at least one set.'); return; }
   S.saving = true; S.confirm = false; render(); setSync('busy', 'Saving…');
+  const dayNotes = {}; d.items.forEach(x => { const t = String(x.note || '').trim(); if (t && entries.some(en => en.name === x.name)) dayNotes[x.name] = t; });
   try {
     const res = await withTimeout(gs('api_save', entries, d.date), 60000);
+    notesPut(d.date, dayNotes);
     if (!res.added) {
       S.problem = null;
       toast('Already saved: every set is already in the sheet for ' + usOf(d.date) + '.');
@@ -5577,7 +5807,7 @@ function vpApply() {
 }
 let holdRend = false;
 let deForce = false, dePend = false, deDrag = null;
-function deTyping() { const a = document.activeElement; return !!(S.dayEd && a && a.dataset && a.dataset.de && a.tagName === 'INPUT'); }
+function deTyping() { const a = document.activeElement; return !!(a && a.dataset && ((S.dayEd && a.dataset.de) || a.dataset.keep) && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')); }
 function render() { if (!deForce && (deTyping() || (deDrag && deDrag.on))) { dePend = true; return; } if (shTouch) { shPend = true; return; } shArrive(); if (tchDown && !window.event && !holdRend) { bgPend = true; return; } const rf = rtSpot(); EAT_IDX = null; EAT_ON = true; try { render0(); } finally { EAT_ON = false; EAT_IDX = null; renderTimer(); rtFly(rf); try { smpDeco(); } catch (x) {} } }
 const DOCK_ADD = '<button class="dock-add" id="dockAdd" data-act="fadd-open" hidden><span class="da-c" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 11h18a9 9 0 0 1-18 0Z M8 7c0-2 2-2 2-4 M12 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="da-t">Add food</span></button>';
 let dayLockSig = '', hmAutoT = [0, 0];
@@ -5628,7 +5858,7 @@ function render0() {
   let drew = true;
   if (S.tab === 'home' && S.hmCal) drew = viewPut(v, 'cal', viewCal());
   else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { hmFitMus(); mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 0), setTimeout(a2hsAuto, 1600)]; }
-  else if (S.tab === 'today') { drew = viewPut(v, 'today', viewToday() + wcSheet()); renderTimer(); renderSetPick(); rcPopRender(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
+  else if (S.tab === 'today') { drew = viewPut(v, 'today', viewToday() + wcSheet() + addExSheet()); renderTimer(); renderSetPick(); rcPopRender(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
   else if (S.tab === 'progress') drew = viewPut(v, 'progress', viewProgress() + msSheet());
   else if (S.tab === 'food') { v._vk = 'food'; drew = false; const keep = ['.fadd-pick', '.fadd-body'].map(q => { const b = document.querySelector(q); return b ? b.scrollTop : 0; }); const fh = viewFood() + dietSheets() + addFoodSheet() + qfSheet() + qfTableSheet();
     // Ver 0.3v.13: nothing changed (e.g. a background Sheet read that matches the saved copy) -> leave the page as it is
@@ -6048,7 +6278,7 @@ function viewToday() {
   } else if (d.date !== todayIso()) {
     S.draft = freshDraft(todayIso()); saveDraft(); return viewToday();
   }
-  { const fo = d.items.find(x => x.open); if (fo) return problemBox() + cardToday(fo, d.items.indexOf(fo)); }
+  { const fo = d.items.find(x => x.open); if (fo) return problemBox() + cardToday(fo, d.items.indexOf(fo)) + lastPanel(fo) + noteSheet(); }
   if (todayDone()) return h + viewDone(d);
   if (d.done && !d.items.length) {
     h += '<div class="empty grow">Session saved. Tap + Add exercise to log more today.</div>';
@@ -6070,7 +6300,7 @@ function viewToday() {
     const chips = parts.length ? '<div class="addgrp" role="group" aria-label="Exercise groups">' + parts.map(g => chip(g, lxLab(g))).join('') + chip('all', 'Full list') + '</div>' : '';
     const picked = ag === 'all' ? azBlock(names.slice(), item, null, { q: 'azQ', ph: 'Search exercises' }) :
       '<div class="sheet-list" id="sheetList">' + byGrp.get(ag).slice().sort((a, b) => (isFav(b) - isFav(a)) || nmCmpT(nmZ(bareName(a)), nmZ(bareName(b)))).map(item).join('') + '</div>';
-    h += '<div class="sheet-bg" data-act="add-close"><div class="sheet" role="listbox" aria-label="Add an exercise" data-act="noop"><div class="sheet-h"><b>Add an exercise</b><button class="btn sm" data-act="add-close">Close</button></div>' +
+    h += '<div class="sheet-bg" data-act="add-close"><div class="sheet" role="listbox" aria-label="Add an exercise" data-act="noop"><div class="sheet-h"><b>Add an exercise</b><span class="sheet-hb"><button class="btn sm" data-act="add-new">New exercise</button><button class="btn sm" data-act="add-close">Close</button></span></div>' +
       chips + picked + '</div></div>';
   }
   if (S.confirm) h += '<div class="sheet-bg" data-act="save-no"><div class="sheet" role="dialog" aria-label="Save session" data-act="noop"><div class="sheet-h"><b>Save session</b><button class="btn sm" data-act="save-no">Cancel</button></div>' +
@@ -6288,7 +6518,7 @@ function cardToday(it, idx) {
   let h = '<section class="card open focus' + (warm ? ' warm' : '') + '" data-id="' + it.id + '" style="--n:' + Math.max(3, it.sets.length) + '">' +
     pics(it.name, false) + '<div class="titles fx-title">' + nameBlock(warm ? wuTitle() : it.name, true) + '</div>' + wtabs;
   if (!warm && (!timed || unit === 'reps') && !isStopwatch(it.name)) return cardRec(it);
-  if (!warm) h += lastLine(it.name);
+  if (!warm) h += lastLine(it.name) + noteLine(it);
   const cnt = unit === 'reps', noBw = cnt && !bwFor(todayIso());
   if (cnt) h += pullTop(it);
   if (timed && !cnt && !isStopwatch(it.name)) h += cdBlock(it, unit);
@@ -6341,7 +6571,7 @@ function cardRec(it) {
   let h = '<section class="card open focus rc" data-id="' + it.id + '">' + pics(it.name, false) + '<div class="titles fx-title">' + nameBlock(it.name, true) + '</div>';
   let ln = lastLine(it.name);
   if (cnt && bw) ln = ln.replace(/<\/div>$/, ' · <button class="rc-bw" data-act="pu-bw-edit" aria-label="Edit body weight">BW ' + esc(fmt(bw.kg * LB)) + ' lbs ✎</button></div>');
-  h += ln;
+  h += ln + noteLine(it);
   if (noBw || S.puEdit === it.id) h += pullTop(it);
   const all = it.sets.every(y => rcDone(it, y)), dn = rcDone(it, x), add = n < 8;
   const dots = it.sets.map((y, i) => { const d = rcDone(it, y); return '<button class="rc-dt' + (d ? ' ok' : '') + (i === c ? ' cur' : '') + '" data-act="rc-pick" data-i="' + i + '" aria-label="Set ' + (i + 1) + (d ? ', recorded' : '') + '">' +
@@ -6373,6 +6603,7 @@ function rcPopRender() {
   let vals = p.k === 'b' ? Array.from({ length: 31 }, (_, n) => n * 5) : p.k === 'r' || cnt ? Array.from({ length: 50 }, (_, n) => n + 1) : Array.from({ length: 161 }, (_, n) => n * 2.5);
   if (!isNaN(cur) && !vals.includes(cur)) vals = vals.concat([cur]).sort((a, b) => a - b);
   const lab = p.k === 'b' ? T_('Set # · band help', p.i + 1) : p.k === 'r' || cnt ? T_('Set # · reps', p.i + 1) : T_('Set # · *', p.i + 1).replace('*', unitOf(it.name));
+  if (p.k === 'w' && !cnt) { rcPop2(box, p, lab, cur); return; }
   const pw = 150, ph = 242, x = Math.max(10, Math.min(innerWidth - pw - 10, p.x - pw / 2)), y = Math.max(10, Math.min(innerHeight - ph - 10, p.y - ph / 2));
   box.innerHTML = '<div class="rcp-bg" data-act="rc-close"></div><div class="rcp" role="dialog" aria-label="' + esc(lab) + '" style="left:' + x + 'px;top:' + y + 'px;transform-origin:' + (p.x - x) + 'px ' + (p.y - y) + 'px"><div class="rcp-h">' + esc(lab) + '</div><div class="rcp-wv">' +
     vals.map(n => '<span data-v="' + n + '"' + (n === cur ? ' class="on"' : '') + '>' + esc(rcShow(it, p.k, n)) + '</span>').join('') + '</div></div>';
@@ -6391,6 +6622,31 @@ function rcPopRender() {
     try { if (navigator.vibrate) navigator.vibrate(6); } catch (x) {}
     clearTimeout(rcSaveT); rcSaveT = setTimeout(saveDraft, 400);
   }, 120); }, { passive: true });
+}
+/* Fork 7 (al4131-beep, 2026-12-20): the weight is chosen on two wheels, the whole number (0 to 500) and one decimal (.0 to .9),
+   in place of one wheel in 2.5 steps. Where the wheels stop is saved, as before. */
+function rcPop2(box, p, lab, cur) {
+  const c10 = Math.round(Math.max(0, isNaN(cur) ? 0 : cur) * 10), ci = Math.floor(c10 / 10), cd = c10 % 10, top = Math.max(500, ci);
+  const pw = 216, ph = 242, x = Math.max(10, Math.min(innerWidth - pw - 10, p.x - pw / 2)), y = Math.max(10, Math.min(innerHeight - ph - 10, p.y - ph / 2));
+  const col = (cls, n, on, f) => '<div class="rcp-wv' + cls + '">' + Array.from({ length: n }, (_, v) => '<span data-v="' + v + '"' + (v === on ? ' class="on"' : '') + '>' + f(v) + '</span>').join('') + '</div>';
+  box.innerHTML = '<div class="rcp-bg" data-act="rc-close"></div><div class="rcp rcp2" role="dialog" aria-label="' + esc(lab) + '" style="left:' + x + 'px;top:' + y + 'px;transform-origin:' + (p.x - x) + 'px ' + (p.y - y) + 'px"><div class="rcp-h">' + esc(lab) + '</div><div class="rcp-2">' +
+    col('', top + 1, ci, v => v) + '<b class="rcp-pt" aria-hidden="true">.</b>' + col(' dec', 10, cd, v => v) + '</div></div>';
+  const wvs = [...box.querySelectorAll('.rcp-wv')];
+  const near = wv => { const its = [...wv.children], mid = wv.scrollTop + wv.clientHeight / 2; let best = its[0], bd = 1e9;
+    its.forEach(sp => { const d = Math.abs(sp.offsetTop + sp.offsetHeight / 2 - mid); if (d < bd) { bd = d; best = sp; } }); its.forEach(sp => sp.classList.toggle('on', sp === best)); return best; };
+  const commit = () => {
+    const v = Math.round(+near(wvs[0]).dataset.v * 10 + +near(wvs[1]).dataset.v) / 10;
+    const it2 = S.draft && S.draft.items.find(q => q.id === p.id); if (!it2) return;
+    rcSet(it2, p.i, 'w', v);
+    const cell = document.querySelector('#view .card[data-id="' + p.id + '"] .rc-num[data-i="' + p.i + '"][data-k="w"]');
+    if (cell) { cell.textContent = rcShow(it2, 'w', v); cell.classList.remove('soft', 'flash'); void cell.offsetWidth; cell.classList.add('flash'); }
+    try { if (navigator.vibrate) navigator.vibrate(6); } catch (x) {}
+    clearTimeout(rcSaveT); rcSaveT = setTimeout(saveDraft, 400);
+  };
+  wvs.forEach(wv => { const on = wv.querySelector('.on') || wv.firstElementChild; wv.scrollTop = on.offsetTop - (wv.clientHeight - on.offsetHeight) / 2;
+    let t = 0; ['pointerdown', 'touchstart', 'wheel'].forEach(ev => wv.addEventListener(ev, () => { wv._u = true; }, { passive: true }));
+    wv.addEventListener('click', e => { const sp = e.target.closest('span[data-v]'); if (sp) { wv._u = true; wv.scrollTo({ top: sp.offsetTop - (wv.clientHeight - sp.offsetHeight) / 2, behavior: 'smooth' }); } });
+    wv.addEventListener('scroll', () => { if (!wv._u) return; clearTimeout(t); t = setTimeout(commit, 120); }, { passive: true }); });
 }
 function cdStep(unit) { return unit === 'mins' ? 60 : 10; }
 function cdInit(it, unit) {
@@ -7545,6 +7801,10 @@ async function addExercise() {
     S.newEx = null; S.newExOpen = false; S.newExBusy = false;
     await readSheet();
     if (starIt) { S.wp.favs.add(c.full); savePlans('The star'); }
+    if (S.newExFrom === 'today' && S.draft && !S.draft.items.some(x => x.name === c.full) && pickable().some(e => e.name === c.full)) {
+      const ni = newItem(c.full), L = S.draft.items, k = L.findIndex(x => x.cool && !x.done); if (k >= 0) L.splice(k, 0, ni); else L.push(ni); saveDraft(); S.newExFrom = null; render();
+      toast(bareName(c.full) + ' added.'); return; }
+    S.newExFrom = null;
     toast(c.full + ' added to the list' + (r ? ' (row ' + r + ' of the Exercises tab)' : '') + '.');
   } catch (err) {
     S.newExBusy = false;
@@ -8897,7 +9157,7 @@ function profLoad() {
 function profSwitch(name) {
   name = profName(name);
   try { appSync.quiet = true; clearTimeout(draftTimer); clearTimeout(hsnapT); } catch (e) {}
-  const keep = ['wweb.token.v1', 'wweb.email.v1', 'wweb.full.v1', 'qsapp.lang.v1'];
+  const keep = ['wweb.token.v1', 'wweb.email.v1', 'wweb.full.v1', 'qsapp.lang.v1', 'wlite.bgring.v1'];
   const gone = k => /^(wweb|wlite|qsapp)\./.test(k) && keep.indexOf(k) < 0;
   try { Object.keys(localStorage).filter(gone).forEach(k => localStorage.removeItem(k)); } catch (e) {}
   try { Object.keys(sessionStorage).filter(gone).forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
@@ -8935,6 +9195,7 @@ function viewSettings() {
     (S.foodSheet.url ? '<a class="btn" href="' + esc(S.foodSheet.url) + '" target="_blank" rel="noopener">Open the food Sheet</a>' : '') +
     '<button class="btn' + (S.foodArmed ? ' danger' : '') + '" data-act="food-forget">' + (S.foodArmed ? 'Tap again to switch' : 'Use a different food Sheet') + '</button></div><p class="hint">Switching only changes where the Food tab saves; nothing in the Sheet is deleted.</p>'
     : '<p>Not set up yet: open the Food tab to create one or use one you have.</p>') + '</div>';
+  h += restSection();
   h += profSection();
   h += '<p class="section-h">Google account</p><div class="panel">' +
     '<p>' + (S.email ? 'Signed in as <b>' + esc(S.email) + '</b>' : 'Signed in with Google') + '</p>' +
@@ -9208,8 +9469,38 @@ function playBeep() {
   try { if (beepEl) { beepEl.muted = false; beepEl.currentTime = 0; const p = beepEl.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
   try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
 }
-function startTimer(sec) { primeBeep(); T.total = sec; T.end = Date.now() + sec * 1000; store.set(K_TIMER, { end: T.end, total: T.total }); runTimer(); }
-function stopTimer() { T.end = 0; store.del(K_TIMER); clearInterval(T.tick); T.tick = null; renderTimer(); }
+/* Fork 7 (al4131-beep, 2026-12-20): ring in the background. A web page is frozen when it is not on screen, so its timer cannot
+   beep then. With the switch in Settings > Rest timer on, starting a rest plays ONE sound file: silence for the length of the
+   rest, then the beeps. Phones keep playing a sound that is already running, so the beeps come even with the app in the
+   background or the screen locked. The price: other apps' music is paused while that file plays. Off by default. */
+const K_BGRING = 'wlite.bgring.v1';
+let ringEl = null; const ringUrls = {};
+function bgRingOn() { return !!store.get(K_BGRING); }
+function ringUrl(sec) {
+  sec = Math.max(1, Math.round(sec)); if (ringUrls[sec]) return ringUrls[sec];
+  const rate = 8000, beeps = 3, on = 0.18, gap = 0.12, rounds = 3, pause = 0.7, one = beeps * (on + gap) + pause, n0 = sec * rate, n = n0 + Math.round(rounds * one * rate);
+  const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = n0; i < n; i++) { const t = (i - n0) / rate, tr = t % one, ph = tr % (on + gap);
+    if (tr < beeps * (on + gap) && ph < on) { const env = Math.min(1, ph / 0.01, (on - ph) / 0.02); v.setInt16(44 + i * 2, Math.round(Math.sin(2 * Math.PI * 1320 * t) * 0.8 * env * 32767), true); } }
+  return (ringUrls[sec] = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' })));
+}
+function bgRingStop() { T.bg = false; try { if (ringEl) ringEl.pause(); } catch (e) {} }
+function bgRingStart(sec) {
+  bgRingStop(); if (!bgRingOn()) return;
+  try { if (!ringEl) { ringEl = new Audio(); ringEl.preload = 'auto'; }
+    ringEl.src = ringUrl(sec); T.bg = true; const p = ringEl.play(); if (p && p.catch) p.catch(() => { T.bg = false; });
+    try { if (navigator.mediaSession && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: 'Rest timer', artist: 'Workout Lite' }); } catch (e) {}
+  } catch (e) { T.bg = false; }
+}
+function restSection() {
+  if (!window.__wweb) return '';
+  return '<p class="section-h">Rest timer</p><div class="panel"><label class="switch"><span>Ring when the app is in the background</span><input type="checkbox" role="switch" id="bgRing"' + (bgRingOn() ? ' checked' : '') + '></label>' +
+    '<p class="hint">While you rest, the timer plays a silent sound that ends with the beeps, so the phone lets it ring with the app in the background or the screen locked. Music from other apps is paused while the timer runs. Keep the phone off silent.</p></div>';
+}
+function startTimer(sec) { primeBeep(); T.total = sec; T.end = Date.now() + sec * 1000; store.set(K_TIMER, { end: T.end, total: T.total }); bgRingStart(sec); runTimer(); }
+function stopTimer() { bgRingStop(); T.end = 0; store.del(K_TIMER); clearInterval(T.tick); T.tick = null; renderTimer(); }
 function runTimer() { clearInterval(T.tick); T.tick = setInterval(renderTimer, 250); renderTimer(); }
 const RT_C = 2 * Math.PI * 44;
 const RT_CLOCK = '<svg class="rt-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9.5 2.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -9244,7 +9535,7 @@ function renderTimer() {
     }
   }
   if (el) { el.classList.toggle('end', !!T.end && !done && left <= 10); el.classList.toggle('l3', !!T.end && !done && left <= 3); }
-  if (done) { if (T.tick) playBeep(); clearInterval(T.tick); T.tick = null; }
+  if (done) { if (T.tick) { if (T.bg) { try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {} } else playBeep(); } clearInterval(T.tick); T.tick = null; }
 }
 function rtOff(st, pct) { return (st === 'run' ? RT_C * (1 - pct) : 0).toFixed(2); }
 function rtDeg(pct) { return (360 * pct).toFixed(1); }
@@ -9726,6 +10017,15 @@ const ACTIONS = {
   'lx-all'(b, it, e, act) { S.lxAllOpen = true; S.azQ = ''; render(); },
   'lx-all-close'(b, it, e, act) { S.lxAllOpen = false; S.azQ = ''; render(); },
   'lx-all-go'(b, it, e, act) { S.lxAllOpen = false; S.azQ = ''; lxGo(b.dataset.name); },
+  'note-open'(b, it, e, act) { if (!it) return; S.noteEd = it.id; S.lpOpen = false; render(); setTimeout(() => { const t = $('#noteTa'); if (t) { try { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } catch (x) {} } }, 60); },
+  'note-close'(b, it, e, act) { S.noteEd = null; deRender(); },
+  'note-save'(b, it, e, act) { const x = S.noteEd && S.draft ? S.draft.items.find(q => q.id === S.noteEd) : null, t = $('#noteTa'); if (x && t) { x.note = t.value.replace(/\s+/g, ' ').trim().slice(0, 500); saveDraft(); toast('Comment saved.'); } S.noteEd = null; deRender(); },
+  'lp-toggle'(b, it, e, act) { S.lpOpen = !S.lpOpen; render(); },
+  'wd-dl'(b, it, e, act) { S.dlIso = b.dataset.iso; render(); },
+  'dl-close'(b, it, e, act) { S.dlIso = null; render(); },
+  'dl-pdf'(b, it, e, act) { const iso = S.dlIso; if (!iso) return; try { dlGive(dlPdf(iso), dlLabels().file + ' ' + iso + '.pdf'); } catch (x) { toast('The file could not be made on this phone.'); } S.dlIso = null; render(); },
+  'dl-html'(b, it, e, act) { const iso = S.dlIso; if (!iso) return; try { const blob = new Blob([dlHtml(iso)], { type: 'text/html' }), u = URL.createObjectURL(blob); let w = null; try { w = window.open(u, '_blank'); } catch (x) {}
+      if (!w) dlGive(blob, dlLabels().file + ' ' + iso + '.html'); else setTimeout(() => URL.revokeObjectURL(u), 600000); } catch (x) { toast('The file could not be made on this phone.'); } S.dlIso = null; render(); },
   'wd-edit'(b, it, e, act) { dayEdOpen(b.dataset.iso); },
   'wd-copy'(b, it, e, act) { dayCopy(b.dataset.iso); },
   'de-close'(b, it, e, act) { if (S.dayEd && S.dayEd.busy) return; S.dayEd = null; deRender(); },
@@ -9746,7 +10046,11 @@ const ACTIONS = {
       return; } saveSession(); },
   'discard'(b, it, e, act) { S.draft = freshDraft(todayIso()); S.draftClearPend = true; saveDraft(true); if (S.mcp && !draftRemoteReady) pushDraft(); render(); },
   'bw-tog'() { S.showBW = !S.showBW; store.set(K_BW, S.showBW); render(); },
-  'nx-open'(b, it, e, act) { if (!S.newEx) S.newEx = nxBlank(); S.newExOpen = true; S.newExMsg = ''; render(); },
+  'nx-open'(b, it, e, act) { S.newExFrom = null; if (!S.newEx) S.newEx = nxBlank(); S.newExOpen = true; S.newExMsg = ''; render(); },
+  /* Fork 7: New exercise in the Add an exercise sheet of Today: the Library's form opens here, and the new exercise joins today's list */
+  'add-new'(b, it, e, act) { const q = String(S.azQ || '').trim(), g = S.addGrp; S.addOpen = false; S.newEx = nxBlank(); if (q) S.newEx.name = q;
+    if (g === 'Legs') S.newEx.cat = 'legs'; else if (g === 'Core' || g === 'Cardio') S.newEx.cat = 'core & cardio'; else if (g === 'Back' || g === 'Biceps' || g === 'Forearms') S.newEx.cat = 'pull';
+    S.newExFrom = 'today'; S.newExOpen = true; S.newExMsg = ''; render(); },
   'nx-hide'(b, it, e, act) {
     if (!S.newExBusy) { S.newExOpen = false; render(); }
   },
@@ -10175,11 +10479,12 @@ document.addEventListener('click', e => {
   if (S.tab === 'food' && FOOD_EDIT_ACTS.has(act) && foodFuture()) { toast('Future days can\'t be edited. Log food for today or an earlier day.'); return; }
   if (ACTIONS[act]) ACTIONS[act](b, it, e, act);
 });
-document.addEventListener('change', e => { const el = e.target; if (!el || el.id !== 'deAdd' || !S.dayEd || !el.value) return;
+document.addEventListener('change', e => { const el = e.target; if (el && el.id === 'bgRing') { store.set('wlite.bgring.v1', !!el.checked); return; }
+  if (!el || el.id !== 'deAdd' || !S.dayEd || !el.value) return;
   const n = el.value; if (!S.dayEd.items.some(x => x.name === n)) S.dayEd.items.push({ name: n, rows: [{ w: '', u: unitOf(n), r: '', rs: null, r0: '' }] }); S.dayEd.arm = false; deRender(); const l = $('#deList'); if (l) l.scrollTop = l.scrollHeight; });
-document.addEventListener('focusout', e => { const el = e.target; if (!dePend || !el || !el.dataset || !el.dataset.de) return; setTimeout(() => { if (dePend && !deTyping()) { dePend = false; render(); } }, 80); });
+document.addEventListener('focusout', e => { const el = e.target; if (!dePend || !el || !el.dataset || !(el.dataset.de || el.dataset.keep)) return; setTimeout(() => { if (dePend && !deTyping()) { dePend = false; render(); } }, 80); });
 document.addEventListener('input', e => {
-  const el = e.target; if (el.dataset && el.dataset.de && S.dayEd) { const x = S.dayEd.items[+el.dataset.i], row = x && x.rows[+el.dataset.j]; if (row) { row[el.dataset.de] = el.value; S.dayEd.arm = false; } return; }
+  const el = e.target; if (el.dataset && el.dataset.de && S.dayEd) { const x = S.dayEd.items[+el.dataset.i], row = x && x.rows[+el.dataset.j]; if (x && el.dataset.de === 'note') x.note = el.value; else if (row) { row[el.dataset.de] = el.value; S.dayEd.arm = false; } return; }
   if (el.id === 'azQ') { S.azQ = el.value; azFilter(); return; }
   if (el.id === 'wbName') { if (S.wb) S.wb.pname = el.value; return; }
   if (el.id === 'shIn') { if (S.shIn) { S.shIn.txt = el.value; const pv = $('#shPrev'); if (pv) pv.innerHTML = shPrev(planFromLink(el.value)); } return; }
