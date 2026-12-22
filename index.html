@@ -2422,6 +2422,7 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 .de-row .de-w { flex: 0 0 76px; width: 76px; text-align: center; }
 .de-row .de-r { flex: 1 1 auto; }
 .de-u { flex: none; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.de-ub { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 8px; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
 .de-x { flex: none; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; padding: 6px 4px; cursor: pointer; }
 .de-x.rm { font-size: 17px; width: 32px; }
 .de-err { color: var(--danger, #b3261e); font-size: 14px; margin: 0; }
@@ -2436,6 +2437,10 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 /* Fork 3: body-part chips in the Add an exercise sheet */
 .addgrp { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 10px; }
 .sheet-hb { display: flex; gap: 6px; flex: none; }
+.sheet-it .si-n { display: block; }
+.sheet-it .si-l { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sl-sep { padding: 8px 4px 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lx-last { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .addgrp .lx-tab { height: 36px; padding: 0 12px; font-size: 14px; }
 .lx-tab.on { background: var(--brand); border-color: var(--brand); color: var(--gold); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
 :root[data-style="studio"] .lx-tab.on { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
@@ -2799,7 +2804,8 @@ function merge_(rows, entries, iso, kinds, units, replace) {
   /* Fork 6 (al4131-beep, 2026-12-19): a day is no longer split into an upper and a lower part. A new day is written as ONE
      block in the order the sets were done (its title is the kind with more exercises); sets added to a day that is already
      in the Sheet go after what is there, which is kept line for line; an edit writes the day in the order it was given. */
-  const fresh = entries.map(e => [e.name, e.w, unitOf_(e.name, units), e.r]), block = [];
+  /* Fork 13: an entry made in kg is written as its kg number with the unit kg, so reports show what was entered */
+  const fresh = entries.map(e => [e.name, e.w, e.u === 'kg' ? 'kg' : unitOf_(e.name, units), e.r]), block = [];
   if (replace || !keep.length) {
     if (fresh.length) { const nU = entries.filter(e => kindOf(e.name) === 'U').length, nL = entries.filter(e => kindOf(e.name) === 'L').length;
       block.push([nL > nU ? LOWER : UPPER, '', dateText, '']); fresh.forEach(r => block.push(r)); }
@@ -3243,7 +3249,7 @@ let saving = false;
 async function api_save(entries, iso) {
   if (!Array.isArray(entries) || !entries.length) throw new Error('Nothing to save.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) throw new Error('Bad session date.');
-  entries = entries.map(e => ({ name: String(e.name).trim(), w: String(e.w == null ? '' : e.w).trim(), r: String(e.r == null ? '' : e.r).trim() })).filter(e => e.name && !NOT_EX.test(e.name));
+  entries = entries.map(e => ({ name: String(e.name).trim(), w: String(e.w == null ? '' : e.w).trim(), r: String(e.r == null ? '' : e.r).trim(), u: e.u === 'kg' ? 'kg' : '' })).filter(e => e.name && !NOT_EX.test(e.name));
   if (saving) throw new Error('Another save is still running. Try again in a moment.');
   saving = true;
   try {
@@ -3277,7 +3283,7 @@ async function api_save(entries, iso) {
 async function api_dayReplace(entries, iso) {
   if (!Array.isArray(entries)) throw new Error('Nothing to save.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) throw new Error('Bad session date.');
-  entries = entries.map(e => ({ name: String(e.name).trim(), w: String(e.w == null ? '' : e.w).trim(), r: String(e.r == null ? '' : e.r).trim() })).filter(e => e.name && !NOT_EX.test(e.name));
+  entries = entries.map(e => ({ name: String(e.name).trim(), w: String(e.w == null ? '' : e.w).trim(), r: String(e.r == null ? '' : e.r).trim(), u: e.u === 'kg' ? 'kg' : '' })).filter(e => e.name && !NOT_EX.test(e.name));
   if (saving) throw new Error('Another save is still running. Try again in a moment.');
   saving = true;
   try {
@@ -3826,7 +3832,7 @@ I18N.load({"Analyzer": "分析", "Testing": "测试版", "A first sample of the 
   "Copies a summary of your training as a prompt. Open a new chat in ChatGPT or Claude and paste it.": "把你的训练汇总成一段提示词并复制。在 ChatGPT 或 Claude 里新开一个对话，粘贴进去即可。", "Prompt copied. Paste it into a new chat.": "提示词已复制，粘贴到新对话里。",
   "One exercise": "单个动作", "Starting point": "起点", "Now": "现在", "Change so far": "变化", "Best so far": "最好成绩", "Last increase": "上次进步", "Increases": "进步次数", "Average time between increases": "平均多久进步一次", "Since the last increase": "距上次进步", "Sessions": "训练次数",
   "Top set per workout": "每次训练的最高一组", "Days between new bests": "每次破纪录间隔的天数", "Workout": "训练", "New best": "破纪录", "Not enough workouts yet for a trend.": "训练次数还不够，看不出趋势。", "No saved workouts to analyze yet.": "还没有可以分析的训练记录。", "none yet": "还没有", "Add a workout": "补记训练",
-  "From last time": "上次练的", "# exercises added from your other profiles.": "已从其他档案添加 # 个动作。", "Rest": "休息", "Not set": "未设置", "Time it": "计时", "Fill in": "手动填写", "Stop and fill in": "停止并填入", "Clear": "清除", "Next time goal": "下次目标", "Duration (min)": "训练时长（分钟）", "Duration": "训练时长",
+  "Others": "其他", "# exercises added from your other profiles.": "已从其他档案添加 # 个动作。", "Rest": "休息", "Not set": "未设置", "Time it": "计时", "Fill in": "手动填写", "Stop and fill in": "停止并填入", "Clear": "清除", "Next time goal": "下次目标", "Duration (min)": "训练时长（分钟）", "Duration": "训练时长",
   "How hard it felt. 10: nothing left. 9: one more rep in you. 8: two more. 7: three more.": "这组有多吃力。10：力竭；9：还能再做 1 个；8：还能再做 2 个；7：还能再做 3 个。",
   "Starting the 2:00 or 3:00 countdown fills this in too. You can change it here at any time.": "开始 2:00 或 3:00 的倒计时也会自动填入这里，之后随时可以在这里改。",
   "e.g. bench 105 for 4 x 10": "例如：卧推 105 做 4 x 10", "RPE saved.": "RPE 已保存。", "Rest saved.": "休息时间已保存。",
@@ -4200,7 +4206,8 @@ function setData(exRows, archRows) {
     if (r[0] === END) { cur = null; return; }
     if (!r[0] || !cur || NOT_EX.test(r[0])) return;
     if (!hist.has(r[0])) hist.set(r[0], []);
-    hist.get(r[0]).push({ iso: cur, weight: r[1] === '' ? null : Number(r[1]), reps: r[3] });
+    { const kg = String(r[2]).trim().toLowerCase() === 'kg', wv = r[1] === '' ? null : Number(r[1]); /* Fork 13: a kg row counts as lbs (x 2.20462) everywhere numbers are compared; raw and kg keep what was typed */
+      hist.get(r[0]).push({ iso: cur, weight: kg && wv != null && !isNaN(wv) ? Math.round(wv * 2.20462 * 10) / 10 : wv, reps: r[3], kg, raw: wv }); }
   });
   S.history = hist;
 }
@@ -4236,10 +4243,12 @@ function newItem(name) {
   if (isCount(name) && noBand(name)) { const pw = lastTime(name); return { id: 'i' + (uid++), name, band: { on: false, lbs: '' }, sets: Array.from({ length: exRule(name, 'sets') || 1 }, () => ({ w: '', r: '', pw, pr: '' })) }; }
   if (isCount(name)) { const lb = lastBand(name); return { id: 'i' + (uid++), name, band: { on: lb > 0, lbs: lb > 0 ? String(lb) : '' }, sets: [{ w: '', r: '', pw: lastTime(name), pr: '' }] }; }
   if (isTimed(name)) return { id: 'i' + (uid++), name, sets: [{ w: '', r: '', pw: lastTime(name), pr: '' }] };
-  const t = topSet(name);
+  /* Fork 13: a set starts from the same set of the LAST workout (its weight and reps), not from the all-time best set; with no
+     earlier workout it starts from the best set as before. The unit starts as the one used last time. */
+  const t = topSet(name), ls = lastSets(name).filter(x => x.w !== '');
   const sets = [];
-  for (let i = 0; i < DEFAULT_SETS; i++) sets.push({ w: '', r: '', pw: t.w, pr: t.r });
-  return { id: 'i' + (uid++), name, sets };
+  for (let i = 0; i < DEFAULT_SETS; i++) { const q = ls.length ? ls[Math.min(i, ls.length - 1)] : null; sets.push({ w: '', r: '', pw: q ? q.w : t.w, pr: q ? (q.r || t.r) : t.r }); }
+  return { id: 'i' + (uid++), name, sets, kg: lastKg(name) };
 }
 function bestsFor(name) {
   const h = S.history.get(name) || []; const sets = [];
@@ -4502,7 +4511,7 @@ function wdLine(g) {
   if (u === 'reps') { const r = g.rows.map(x => splitReps(x[3]).join('/')).filter(Boolean); return r.length ? r.join(' · ') + ' reps' : g.rows.length + ' sets'; }
   if (/sec/.test(u)) return g.rows.map(x => x[1]).filter(Boolean).join(' · ') + ' s';
   if (/min/.test(u)) return g.rows.map(x => x[1]).filter(Boolean).join(' · ') + ' min';
-  return g.rows.map(x => { const r = splitReps(x[3], far); return (x[1] === '' ? '–' : x[1]) + ' lbs' + (r.length ? ' × ' + r.join('/') : ''); }).join(', ');
+  return g.rows.map(x => { const r = splitReps(x[3], far); return (x[1] === '' ? '–' : x[1]) + (String(x[2]).trim().toLowerCase() === 'kg' ? ' kg' : ' lbs') + (r.length ? ' × ' + r.join('/') : ''); }).join(', ');
 }
 function todayDone() {
   const d = S.draft, t = todayIso(); if (!d || d.date !== t || draftHasWork(d) || S.moreDate === t) return false;
@@ -4607,6 +4616,16 @@ function metaSheets() {
   return h;
 }
 setInterval(() => { try { const c = S.sw && $('#swClock'); if (c) c.textContent = restFmt((Date.now() - S.sw.t0) / 1000); } catch (e) {} }, 500);
+/* Fork 13: one short line about the last workout of an exercise ("12/14 · 100 lbs × 10/10"), shown on every exercise of the
+   Add an exercise sheet and on the Library cards */
+function lastBrief(name) {
+  const l = lastSession(name); if (!l) return '';
+  const u = String(unitOf(name) || '').toLowerCase(), far = isFarmer(name), cnt = isCount(name) || u === 'reps';
+  const parts = l.rows.map(r => { const reps = splitReps(r.reps, far).join('/'), w = r.weight == null || isNaN(r.weight) ? '' : fmt(r.kg ? r.raw : r.weight);
+    if (cnt) return reps || w; if (/sec/.test(u)) return w + ' s'; if (/min/.test(u)) return w + ' min';
+    return (w === '' ? '–' : w + (r.kg ? ' kg' : ' lbs')) + (reps ? ' × ' + reps : ''); }).filter(Boolean);
+  return usOf(l.iso).replace(/\/\d{4}$/, '') + ' · ' + parts.join(', ') + (cnt ? ' reps' : '');
+}
 function noteSheet() {
   const it = S.noteEd && S.draft ? S.draft.items.find(x => x.id === S.noteEd) : null; if (!it) return '';
   const ta = $('#noteTa'), v = ta && ta.dataset.id === it.id ? ta.value : String(it.note || '');
@@ -4622,7 +4641,8 @@ function lpSessions(name, n) {
 }
 function lpSets(name, rows) {
   const u = String(unitOf(name) || '').toLowerCase(), far = isFarmer(name), out = [];
-  rows.forEach(r => { const w = r.weight == null || isNaN(r.weight) ? '' : fmt(r.weight);
+  rows.forEach(r => { const w = r.weight == null || isNaN(r.weight) ? '' : fmt(r.kg ? r.raw : r.weight);
+    if (r.kg) { const rp = splitReps(r.reps, far); if (!rp.length) out.push(w + ' kg'); rp.forEach(x => out.push(w + ' kg × ' + x)); return; }
     if (/sec|min/.test(u)) { out.push(w + ' ' + (/sec/.test(u) ? 's' : 'min')); return; }
     const reps = splitReps(r.reps, far); if (!reps.length) { if (w) out.push(w + (u === 'reps' ? '' : ' ' + u)); return; }
     reps.forEach(x => out.push(u === 'reps' ? x + ' reps' : (w === '' ? '–' : w + ' ' + u) + ' × ' + x)); });
@@ -4811,7 +4831,7 @@ document.addEventListener('pointerup', e => { if (deDrag && e.pointerId === deDr
 document.addEventListener('pointercancel', e => { if (deDrag && e.pointerId === deDrag.id) deDragEnd(false); });
 document.addEventListener('touchmove', e => { if (deDrag && deDrag.on && e.cancelable) e.preventDefault(); }, { passive: false, capture: true });
 document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.de-exh')) e.preventDefault(); });
-function deUnit(u) { u = String(u || '').toLowerCase(); return /sec/.test(u) ? 's' : /min/.test(u) ? 'min' : u === 'reps' ? '' : 'lbs'; }
+function deUnit(u) { u = String(u || '').toLowerCase(); return /sec/.test(u) ? 's' : /min/.test(u) ? 'min' : u === 'reps' ? '' : u === 'kg' ? 'kg' : 'lbs'; }
 function dayEdSheet() {
   const E = S.dayEd; if (!E) return '';
   const wd = WEEKDAYS[new Date(E.iso + 'T12:00:00').getDay()], dis = E.busy ? ' disabled' : '';
@@ -4821,7 +4841,7 @@ function dayEdSheet() {
   E.items.forEach((it, i) => {
     h += '<div class="de-ex" data-dei="' + i + '"><div class="de-exh"><span class="de-grip" aria-hidden="true">≡</span><b>' + esc(bareName(it.name)) + '</b><button class="de-x" data-act="de-ex-del" data-i="' + i + '"' + dis + '>Remove</button></div>';
     it.rows.forEach((row, j) => { const u = deUnit(row.u), timed = u === 's' || u === 'min', at = ' data-i="' + i + '" data-j="' + j + '"' + dis;
-      h += '<div class="de-row">' + (u === '' && String(row.w).trim() === '' ? '' : '<input class="tin de-w" type="text" inputmode="decimal" autocomplete="off" data-de="w"' + at + ' value="' + esc(row.w) + '" aria-label="' + esc(u || 'weight') + '"><span class="de-u" translate="no">' + esc(u) + (timed ? '' : ' ×') + '</span>') +
+      h += '<div class="de-row">' + (u === '' && String(row.w).trim() === '' ? '' : '<input class="tin de-w" type="text" inputmode="decimal" autocomplete="off" data-de="w"' + at + ' value="' + esc(row.w) + '" aria-label="' + esc(u || 'weight') + '">' + (u === 'lbs' || u === 'kg' ? '<button class="de-u de-ub" data-act="de-unit"' + at + ' translate="no" aria-label="Unit">' + u + ' ×</button>' : '<span class="de-u" translate="no">' + esc(u) + (timed ? '' : ' ×') + '</span>')) +
         (timed ? '<span class="de-r"></span>' : '<input class="tin de-r" type="text" autocomplete="off" autocorrect="off" spellcheck="false" data-de="r"' + at + ' value="' + esc(row.r) + '" placeholder="12/12/12" aria-label="reps">') +
         '<button class="de-x rm" data-act="de-row-del"' + at + ' aria-label="Remove this line">✕</button></div>'; });
     h += '<input class="tin de-note" type="text" autocomplete="off" maxlength="500" data-de="note" data-i="' + i + '"' + dis + ' value="' + esc(it.note || '') + '" placeholder="Comment" aria-label="Comment">' +
@@ -4839,7 +4859,7 @@ function dayEdEntries() {
   const out = [];
   S.dayEd.items.forEach(it => it.rows.forEach(row => { const w = String(row.w == null ? '' : row.w).trim().replace(',', '.'); let r = String(row.r == null ? '' : row.r).trim();
     r = r === row.rs ? String(row.r0 == null ? '' : row.r0) : r.split(/[^0-9.]+/).filter(Boolean).join('/');
-    if (w === '' && r === '') return; out.push({ name: it.name, w, r }); }));
+    if (w === '' && r === '') return; const en = { name: it.name, w, r }; if (String(row.u).toLowerCase() === 'kg') en.u = 'kg'; out.push(en); }));
   return out;
 }
 async function dayEdSave() {
@@ -5751,9 +5771,10 @@ function buildEntries(draft) {
     }
     let row = null;
     sets.forEach(s => {
-      const w = String(s.w).trim(); const r = timed ? '' : String(s.r).trim();
+      const kg = !timed && kgFor(it) && String(s.w).trim() !== '' && !isNaN(+s.w);
+      const w = kg ? String(lb2kg(s.w)) : String(s.w).trim(); const r = timed ? '' : String(s.r).trim();
       if (row && row.w === w && !timed && r !== '' && row.r !== '') { row.r += r; return; }
-      row = { name: it.name, w, r }; entries.push(row);
+      row = { name: it.name, w, r }; if (kg) row.u = 'kg'; entries.push(row);
     });
   });
   return entries;
@@ -5782,7 +5803,7 @@ function mergeIntoArchive(rows, entries, iso) {
   }
   mergeIntoArchive.added = entries.length;
   /* Fork 6: same rule as merge_ in the Google layer: one block, in the order done; additions go after what is there */
-  const fresh = entries.map(e => [e.name, e.w, unitOf(e.name), e.r]), block = [];
+  const fresh = entries.map(e => [e.name, e.w, e.u === 'kg' ? 'kg' : unitOf(e.name), e.r]), block = [];
   if (!keep.length) { if (fresh.length) { const nU = entries.filter(e => kindOf(e.name) === 'U').length, nL = entries.filter(e => kindOf(e.name) === 'L').length;
       block.push([nL > nU ? LOWER : UPPER, '', dateText, '']); fresh.forEach(r => block.push(r)); } }
   else { keep.forEach(r => block.push(r)); fresh.forEach(r => block.push(r)); }
@@ -6452,23 +6473,22 @@ function viewToday() {
   h += tdGrid(d);
   if (S.addOpen) {
     const pk = pickable(), names = pk.map(e => e.name).filter((n, i, a) => a.indexOf(n) === i);
-    const item = n => '<button class="sheet-it" role="option" data-act="add-ex" data-name="' + esc(n) + '" data-q="' + esc(bothNames(n)) + '">' + esc(bareName(n)) + (isFav(n) ? ' <i class="az-fav" aria-label="favourite">★</i>' : '') + '</button>';
+    const item = n => { const lb = lastBrief(n); return '<button class="sheet-it" role="option" data-act="add-ex" data-name="' + esc(n) + '" data-q="' + esc(bothNames(n)) + '"><span class="si-n">' + esc(bareName(n)) + (isFav(n) ? ' <i class="az-fav" aria-label="favourite">★</i>' : '') + '</span>' + (lb ? '<small class="si-l" translate="no">' + esc(lb) + '</small>' : '') + '</button>'; };
     /* Fork 3 (al4131-beep, 2026-12-18): the sheet opens on body-part chips; tap a part, then tap an exercise. Full list keeps
        the A to Z list with search. The last chip used is remembered on this phone. */
     const byGrp = new Map(); pk.forEach(e => groupsOf(e).forEach(g => { if (!byGrp.has(g)) byGrp.set(g, []); if (!byGrp.get(g).includes(e.name)) byGrp.get(g).push(e.name); }));
     const parts = BODY_GROUPS.map(([n]) => n).concat('Other').filter(g => g !== 'Push' && g !== 'Pull' && byGrp.has(g));
-    /* Fork 9: first chip = the exercises of the last saved workout before today, in the order they were done; the sheet opens on it */
-    let lastIso = ''; (S.history || new Map()).forEach(rows => rows.forEach(x => { if (x.iso < todayIso() && x.iso > lastIso) lastIso = x.iso; }));
-    let lastNames = lastIso ? archiveDayOn(lastIso).map(g => g.name) : [];
-    if (lastIso && !lastNames.length) (S.history || new Map()).forEach((rows, n) => { if (rows.some(x => x.iso === lastIso) && !/warm.?up/i.test(n)) lastNames.push(n); });
-    lastNames = lastNames.filter(n => names.includes(n)); if (lastNames.length) byGrp.set('last', lastNames);
-    let ag = S.addGrp == null ? store.get('wlite.addgrp.v1') : S.addGrp; if (ag === '__open') ag = lastNames.length ? 'last' : store.get('wlite.addgrp.v1');
-    if (ag !== 'all' && !(ag === 'last' && lastNames.length) && !parts.includes(ag)) ag = lastNames.length ? 'last' : parts[0] || 'all'; S.addGrp = ag;
+    let ag = S.addGrp == null ? store.get('wlite.addgrp.v1') : S.addGrp; if (ag !== 'all' && !parts.includes(ag)) ag = parts[0] || 'all'; S.addGrp = ag;
     const chip = (k, lab) => '<button class="lx-tab' + (k === ag ? ' on' : '') + '" aria-pressed="' + (k === ag) + '" data-act="add-grp" data-k="' + esc(k) + '">' + esc(lab) + '</button>';
-    const lastChip = lastNames.length ? '<button class="lx-tab' + (ag === 'last' ? ' on' : '') + '" aria-pressed="' + (ag === 'last') + '" data-act="add-grp" data-k="last"><span>From last time</span> <span translate="no">' + esc(usOf(lastIso).replace(/\/\d{4}$/, '')) + '</span></button>' : '';
-    const chips = parts.length || lastChip ? '<div class="addgrp" role="group" aria-label="Exercise groups">' + lastChip + parts.map(g => chip(g, lxLab(g))).join('') + chip('all', 'Full list') + '</div>' : '';
+    const chips = parts.length ? '<div class="addgrp" role="group" aria-label="Exercise groups">' + parts.map(g => chip(g, lxLab(g))).join('') + chip('all', 'Full list') + '</div>' : '';
+    /* Fork 13: a body part opens on what was done for it last time: the exercises of the latest earlier day that trained this
+       part, in the order done, each with its weights; the part's other exercises follow */
+    const grpList = g => { const all = byGrp.get(g) || []; let gi = ''; all.forEach(n => ((S.history && S.history.get(n)) || []).forEach(x => { if (x.iso < todayIso() && x.iso > gi) gi = x.iso; }));
+      let lastG = gi ? archiveDayOn(gi).map(q => q.name).filter(n => all.includes(n)) : []; if (gi && !lastG.length) lastG = all.filter(n => (S.history.get(n) || []).some(x => x.iso === gi));
+      const rest = all.filter(n => !lastG.includes(n)).sort((a, b) => (isFav(b) - isFav(a)) || nmCmpT(nmZ(bareName(a)), nmZ(bareName(b))));
+      return (lastG.length ? '<div class="sl-sep"><span>Last time</span> <span translate="no">' + esc(usOf(gi).replace(/\/\d{4}$/, '')) + '</span></div>' + lastG.map(item).join('') + (rest.length ? '<div class="sl-sep"><span>Others</span></div>' : '') : '') + rest.map(item).join(''); };
     const picked = ag === 'all' ? azBlock(names.slice(), item, null, { q: 'azQ', ph: 'Search exercises' }) :
-      '<div class="sheet-list" id="sheetList">' + (ag === 'last' ? byGrp.get(ag) : byGrp.get(ag).slice().sort((a, b) => (isFav(b) - isFav(a)) || nmCmpT(nmZ(bareName(a)), nmZ(bareName(b))))).map(item).join('') + '</div>';
+      '<div class="sheet-list" id="sheetList">' + grpList(ag) + '</div>';
     h += '<div class="sheet-bg" data-act="add-close"><div class="sheet" role="listbox" aria-label="Add an exercise" data-act="noop"><div class="sheet-h"><b>Add an exercise</b><span class="sheet-hb"><button class="btn sm" data-act="add-new">New exercise</button><button class="btn sm" data-act="add-close">Close</button></span></div>' +
       chips + picked + '</div></div>';
   }
@@ -6652,9 +6672,9 @@ function lastLine(name) {
     return '<div class="last">Last · ' + esc(usOf(l.iso).replace(/\/\d{4}$/, '')) + ' · <b>' + esc(cr.map(x => x.reps).join('/')) + '</b> reps' + (bs.length ? ' · band ' + esc(fmt(Math.min.apply(null, bs))) + ' lbs' : cr.some(x => x.band === 0) ? ' · no band' : '') + '</div>'; }
   const unit = unitOf(name);
   const parts = l.rows.map(r => {
-    const w = r.weight == null ? '–' : r.weight;
+    const w = r.weight == null ? '–' : r.kg ? r.raw : r.weight;
     const reps = splitReps(r.reps, isFarmer(name));
-    return '<b>' + esc(w) + '</b>' + (unit === 'lbs' ? '' : ' ' + unit) + (reps.length ? ' × ' + esc(reps.join('/')) : '');
+    return '<b>' + esc(w) + '</b>' + (r.kg ? ' kg' : unit === 'lbs' ? '' : ' ' + unit) + (reps.length ? ' × ' + esc(reps.join('/')) : '');
   });
   return '<div class="last">Last · ' + esc(usOf(l.iso).replace(/\/\d{4}$/, '')) + ' · ' + parts.join(', ') + '</div>';
 }
@@ -6739,10 +6759,10 @@ function rcVal(it, i, k) { const s = it.sets[i]; if (k === 'b') return s.bo != n
    profiles stay comparable); with the kg switch of the weight wheel on, the wheel and the big number of the recording page
    show kg and what is saved is kg x 2.20462, rounded to 0.1 lb. */
 const LB_KG = 2.20462;
-function kgOn() { return store.get('wlite.wunit.v1') === 'kg'; }
+function lastKg(name) { const l = lastSession(name); return !!(l && l.rows.some(r => r.kg)); }
 function lb2kg(v) { return Math.round(+v / LB_KG * 10) / 10; }
 function kg2lb(v) { return Math.round(+v * LB_KG * 10) / 10; }
-function kgFor(it) { return kgOn() && !isCount(it.name) && String(unitOf(it.name)).toLowerCase() === 'lbs'; }
+function kgFor(it) { return !!(it && it.kg) && !isCount(it.name) && String(unitOf(it.name)).toLowerCase() === 'lbs'; }
 function rcShow(it, k, v) { return k === 'b' ? (+v ? fmt(+v) + ' lbs' : 'no band') : k === 'w' && kgFor(it) ? fmt(lb2kg(v)) : fmt(+v); }
 function cardRec(it) {
   const cnt = isCount(it.name), bw = cnt ? bwFor(todayIso()) : null, noBw = cnt && !bw, n = it.sets.length, c = rcCur(it), x = it.sets[c];
@@ -6804,7 +6824,7 @@ function rcPopRender() {
 /* Fork 7 (al4131-beep, 2026-12-20): the weight is chosen on two wheels, the whole number (0 to 500) and one decimal (.0 to .9),
    in place of one wheel in 2.5 steps. Where the wheels stop is saved, as before. */
 function rcPop2(box, p, lab, cur, it0) {
-  const canKg = String(unitOf(it0.name)).toLowerCase() === 'lbs', kg = canKg && kgOn(); if (kg) { cur = lb2kg(cur); lab = lab.replace(/lbs|磅/, 'kg'); }
+  const canKg = String(unitOf(it0.name)).toLowerCase() === 'lbs', kg = canKg && !!it0.kg; if (kg) { cur = lb2kg(cur); lab = lab.replace(/lbs|磅/, 'kg'); }
   const c10 = Math.round(Math.max(0, isNaN(cur) ? 0 : cur) * 10), ci = Math.floor(c10 / 10), cd = c10 % 10, top = Math.max(kg ? 250 : 500, ci);
   const pw = 216, ph = canKg ? 284 : 242, x = Math.max(10, Math.min(innerWidth - pw - 10, p.x - pw / 2)), y = Math.max(10, Math.min(innerHeight - ph - 10, p.y - ph / 2));
   const col = (cls, n, on, f) => '<div class="rcp-wv' + cls + '">' + Array.from({ length: n }, (_, v) => '<span data-v="' + v + '"' + (v === on ? ' class="on"' : '') + '>' + f(v) + '</span>').join('') + '</div>';
@@ -7779,8 +7799,8 @@ function viewLibrary() {
   h += '<div class="lx-split" id="lxSplit"><div class="lx-rail" role="group" aria-label="Exercise groups">' + groups.map((g, i) =>
     (i && groups[i - 1] === 'Pull' ? '<i class="lx-div" aria-hidden="true"></i>' : '') +
     '<button class="lx-tab' + (g === S.libGrp ? ' on' : '') + (g === 'Push' || g === 'Pull' ? ' mv' : '') + '" aria-pressed="' + (g === S.libGrp) + '" data-act="lx-grp" data-k="' + esc(g) + '">' + esc(lxLab(g)) + '</button>').join('') +
-    '</div><div class="lx-col">' + lxFig(items.find(x => x.name === S.lxSel)) + '<div class="lx-list" id="lxList">' + items.map(x => { const u = exImg(x.name);
-      return '<button class="lx-card' + (x.name === S.lxSel ? ' on' : '') + '" data-act="lx-pick" data-hold="lxd-open" data-name="' + esc(x.name) + '"><span class="lx-th">' + (u ? '<img src="' + u + '" alt="">' : '') + '</span><span class="lx-nm">' + esc(bareName(x.name)) + '</span></button>'; }).join('') + '</div></div></div>';
+    '</div><div class="lx-col">' + lxFig(items.find(x => x.name === S.lxSel)) + '<div class="lx-list" id="lxList">' + items.map(x => { const u = exImg(x.name), lb = lastBrief(x.name);
+      return '<button class="lx-card' + (x.name === S.lxSel ? ' on' : '') + '" data-act="lx-pick" data-hold="lxd-open" data-name="' + esc(x.name) + '"><span class="lx-th">' + (u ? '<img src="' + u + '" alt="">' : '') + '</span><span class="lx-nm">' + esc(bareName(x.name)) + '</span>' + (lb ? '<span class="lx-last" translate="no">' + esc(lb) + '</span>' : '') + '</button>'; }).join('') + '</div></div></div>';
   h += '<p class="credit lx-credit">Body figure adapted from <a href="https://github.com/lahaxearnaud/body-highlighter" target="_blank" rel="noopener">Body Highlighter</a> (github.com/lahaxearnaud/body-highlighter), MIT licence, © 2020 GV79.</p>';
   h += lxDetail() + lxAllSheet();
   Promise.resolve().then(lxAfter);
@@ -9336,7 +9356,7 @@ function profLoad() {
 function profSwitch(name) {
   name = profName(name);
   try { appSync.quiet = true; clearTimeout(draftTimer); clearTimeout(hsnapT); } catch (e) {}
-  const keep = ['wweb.token.v1', 'wweb.email.v1', 'wweb.full.v1', 'qsapp.lang.v1', 'wlite.bgring.v1', 'wlite.wunit.v1'];
+  const keep = ['wweb.token.v1', 'wweb.email.v1', 'wweb.full.v1', 'qsapp.lang.v1', 'wlite.bgring.v1'];
   const gone = k => /^(wweb|wlite|qsapp)\./.test(k) && keep.indexOf(k) < 0;
   try { Object.keys(localStorage).filter(gone).forEach(k => localStorage.removeItem(k)); } catch (e) {}
   try { Object.keys(sessionStorage).filter(gone).forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
@@ -10301,7 +10321,7 @@ const ACTIONS = {
   'note-close'(b, it, e, act) { S.noteEd = null; deRender(); },
   'note-save'(b, it, e, act) { const x = S.noteEd && S.draft ? S.draft.items.find(q => q.id === S.noteEd) : null, t = $('#noteTa'); if (x && t) { x.note = t.value.replace(/\s+/g, ' ').trim().slice(0, 500); saveDraft(); toast('Comment saved.'); } S.noteEd = null; deRender(); },
   'lp-toggle'(b, it, e, act) { S.lpOpen = !S.lpOpen; render(); },
-  'rc-unit'(b, it, e, act) { if ((b.dataset.u === 'kg') === kgOn()) return; store.set('wlite.wunit.v1', b.dataset.u === 'kg' ? 'kg' : 'lbs'); const bx = document.getElementById('rcPop'); if (bx) bx.dataset.sig = ''; render(); },
+  'rc-unit'(b, it, e, act) { const x = S.rcPop && S.draft ? S.draft.items.find(q => q.id === S.rcPop.id) : null; if (!x || !!x.kg === (b.dataset.u === 'kg')) return; x.kg = b.dataset.u === 'kg'; saveDraft(); const bx = document.getElementById('rcPop'); if (bx) bx.dataset.sig = ''; render(); },
   'rpe-open'(b, it, e, act) { if (!it) return; S.rpeEd = it.id; S.restEd = null; S.lpOpen = false; render(); },
   'rpe-set'(b, it, e, act) { const x = S.rpeEd && S.draft ? S.draft.items.find(q => q.id === S.rpeEd) : null; if (x) { x.rpe = b.dataset.v || ''; saveDraft(); } S.rpeEd = null; render(); },
   'rest-open'(b, it, e, act) { if (!it) return; S.restEd = it.id; S.rpeEd = null; S.restFill = false; S.lpOpen = false; render(); },
@@ -10326,8 +10346,9 @@ const ACTIONS = {
   'de-row-del'(b, it, e, act) { const E = S.dayEd, x = E && E.items[+b.dataset.i]; if (!x) return; x.rows.splice(+b.dataset.j, 1); if (!x.rows.length) E.items.splice(+b.dataset.i, 1); E.arm = false; deRender(); },
   'de-ex-del'(b, it, e, act) { const E = S.dayEd; if (!E) return; E.items.splice(+b.dataset.i, 1); E.arm = false; deRender(); },
   'de-save'(b, it, e, act) { dayEdSave(); },
-  'add-grp'(b, it, e, act) { if (S.addGrp === b.dataset.k) return; S.addGrp = b.dataset.k; if (S.addGrp !== 'last') store.set('wlite.addgrp.v1', S.addGrp); S.azQ = ''; render(); },
-  'add-open'(b, it, e, act) { S.addOpen = true; S.addGrp = '__open'; S.azQ = ''; render(); },
+  'de-unit'(b, it, e, act) { const x = S.dayEd && S.dayEd.items[+b.dataset.i], row = x && x.rows[+b.dataset.j]; if (!row) return; row.u = String(row.u).toLowerCase() === 'kg' ? 'lbs' : 'kg'; S.dayEd.arm = false; deRender(); },
+  'add-grp'(b, it, e, act) { if (S.addGrp === b.dataset.k) return; S.addGrp = b.dataset.k; store.set('wlite.addgrp.v1', S.addGrp); S.azQ = ''; render(); },
+  'add-open'(b, it, e, act) { S.addOpen = true; S.azQ = ''; render(); },
   'add-close'(b, it, e, act) { S.addOpen = false; render(); },
   'add-ex'(b, it, e, act) { S.addOpen = false; { const ni = newItem(b.dataset.name), L = S.draft.items, k = L.findIndex(x => x.cool && !x.done); if (k >= 0) L.splice(k, 0, ni); else L.push(ni); }     saveDraft(); render(); toast(bareName(b.dataset.name) + ' added.'); },
   'save'(b, it, e, act) { S.confirm = true; render(); },
