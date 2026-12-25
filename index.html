@@ -2332,6 +2332,7 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 .im-it span { display: block; font-weight: 600; font-size: 15px; }
 .im-it small { display: block; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .im-it.unk span { color: var(--danger, #b3261e); }
+.im-nm { width: 100%; background: var(--surface); padding: 8px 10px; font-size: 16px; font-weight: 700; color: var(--danger, #b3261e); margin-bottom: 4px; }
 .im-sel { margin-top: 6px; width: 100%; background: var(--surface); padding: 9px 10px; font-size: 15px; }
 /* Fork 10: Analyzer (testing) */
 .an-head { display: flex; align-items: center; gap: 10px; margin: 2px 2px 12px; }
@@ -3838,7 +3839,7 @@ I18N.load({"Record set #": "记录第 # 组", "Set # recorded · tap to undo": "
 I18N.load({"Record set #": "سجّل المجموعة #", "Set # recorded · tap to undo": "سُجّلت المجموعة # · اضغط للتراجع", "All # sets done · + add a set": "اكتملت المجموعات الـ# · + أضف مجموعة", "Set # of #": "المجموعة # من #", "Set # · band help": "المجموعة # · مساعدة الشريط", "Set # · reps": "المجموعة # · التكرارات", "Set # · *": "المجموعة # · *", "BW # lbs ✎": "الوزن # lbs ✎", "Edit body weight": "عدّل وزن الجسم", "Add a set": "أضف مجموعة", "Set #, recorded": "المجموعة #، مسجّلة"}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
 I18N.load({"Import from text": "从文字导入", "Paste what Copy as text gives: a date line, then each exercise name with its sets on the next line. Several days can be pasted at once.": "粘贴「复制为文字」得到的内容：先是日期一行，然后每个动作名一行、下一行是它的各组。可以一次粘贴很多天。", "Date for text that has no date line": "文字里没写日期时使用的日期", "Check": "检查", "Go back": "返回", "Import": "导入",
-  "Nothing in this text could be read as a workout.": "这段文字里没有能识别的训练记录。", "The names in red are not in your Library. Choose a body part for each one, or Unknown.": "红色的名字不在你的动作库里。请为每一个选择部位，或者选「未知」。", "Choose a body part…": "选择部位…", "Unknown": "未知", "Lines that were skipped": "被跳过的行", "Imported: # sets added, # already there.": "已导入：新增 # 组，# 组已存在。",
+  "Nothing in this text could be read as a workout.": "这段文字里没有能识别的训练记录。", "The names in red are not in your Library. Tap a name to correct it, or choose a body part (or Unknown).": "红色的名字不在你的动作库里。如果是写错了，点名字直接改；否则请选择部位，或者选「未知」。", "Choose a body part…": "选择部位…", "Unknown": "未知", "Lines that were skipped": "被跳过的行", "Imported: # sets added, # already there.": "已导入：新增 # 组，# 组已存在。",
   "Analyzer": "分析", "Testing": "测试版", "A first sample of the Analyzer. The numbers come from the workouts saved in your Sheet.": "分析功能的第一个样例。数字来自你表格里保存的训练记录。", "Overview": "总览", "Workouts logged": "训练次数", "Training since": "开始训练", "Per week, last 4 weeks": "近 4 周每周次数", "Exercises": "动作数", "Got stronger": "有进步的动作", "No new best in 4+ weeks": "4 周以上没破纪录",
   "Sets by body part, last 30 days": "近 30 天各部位组数", "Least trained": "练得最少", "Most improved": "进步最大", "Longest without a new best": "最久没破纪录", "Ask an AI coach": "让 AI 教练分析", "Copy prompt": "复制提示词", "Open ChatGPT": "打开 ChatGPT", "Open Claude": "打开 Claude",
   "Copies a summary of your training as a prompt. Open a new chat in ChatGPT or Claude and paste it.": "把你的训练汇总成一段提示词并复制。在 ChatGPT 或 Claude 里新开一个对话，粘贴进去即可。", "Prompt copied. Paste it into a new chat.": "提示词已复制，粘贴到新对话里。",
@@ -4827,19 +4828,27 @@ function imSets(name, known, line) {
 function imParse(text, defIso) {
   const lib = imLib(), days = [], bad = []; let day = null, item = null;
   const need = () => { if (!day) { day = { iso: defIso, dated: false, items: [], goal: '' }; days.push(day); } return day; };
-  const add = raw => { const nm = lib.get(raw); item = { raw, name: nm || raw, known: !!nm, entries: [], note: '', rpe: '', rest: '' }; need().items.push(item); return item; };
+  const add = raw => { const nm = lib.get(raw); item = { raw, name: nm || raw, known: !!nm, entries: [], src: [], note: '', rpe: '', rest: '' }; need().items.push(item); return item; };
   String(text || '').split(/\r?\n/).map(x => x.replace(/^[\s•*\-–]+(?=\D)/, '').trim()).filter(Boolean).forEach(line => {
     const g = /^(?:下次目标|Next time goal)\s*[:：]\s*(.+)$/i.exec(line); if (g) { need().goal = g[1].trim(); return; }
     if (/^✎/.test(line)) { if (!item) return; line.replace(/^✎\s*/, '').split(/\s+·\s+/).forEach(b => { const r1 = /^RPE\s*([\d.]+)$/i.exec(b), r2 = /^(?:休息|rest|⏱)\s*([\d:'’”"]+)$/i.exec(b); if (r1) item.rpe = r1[1]; else if (r2) item.rest = restNorm(r2[1]); else item.note = item.note ? item.note + ' · ' + b : b; }); return; }
     const old = /^(.+?)\s*[(（]\s*\d+\s*(?:sets?|组)\s*[)）]\s*[:：]\s*(.+)$/i.exec(line);
-    if (old) { const it = add(old[1].trim()); let rest = old[2]; const c = rest.split(/\s+—\s+/); if (c.length > 1) { it.note = c.slice(1).join(' — '); rest = c[0]; } rest = rest.replace(/\s*\[[^\]]*\]\s*$/, ''); it.entries = imSets(it.name, it.known, rest); return; }
+    if (old) { const it = add(old[1].trim()); let rest = old[2]; const c = rest.split(/\s+—\s+/); if (c.length > 1) { it.note = c.slice(1).join(' — '); rest = c[0]; } rest = rest.replace(/\s*\[[^\]]*\]\s*$/, ''); it.src.push(rest); it.entries = imSets(it.name, it.known, rest); return; }
     const d = imDate(line); if (d) { day = { iso: d, dated: true, items: [], goal: '' }; days.push(day); item = null; return; }
-    if (imIsSets(line)) { if (!item) { bad.push(line); return; } const en = imSets(item.name, item.known, line); if (!en.length) bad.push(line); item.entries = item.entries.concat(en); return; }
+    if (imIsSets(line)) { if (!item) { bad.push(line); return; } const en = imSets(item.name, item.known, line); if (!en.length) bad.push(line); else item.src.push(line); item.entries = item.entries.concat(en); return; }
     if (/\d+\s*(exercises?|sets?|个动作|组)\b/i.test(line) && /·/.test(line)) return;
     add(line);
   });
   days.forEach(dd => { dd.items = dd.items.filter(it => { if (it.entries.length) return true; bad.push(it.raw); return false; }); });
   return { days: days.filter(dd => dd.items.length), bad };
+}
+/* Fork 16: a red name in the preview can be corrected (a typo); if the new name is in the Library the item turns normal */
+function imRename(from, to) {
+  const M = S.im; to = String(to || '').replace(/\s+/g, ' ').trim(); if (!M || !M.res || M.busy || !to || to === from) return;
+  const lib = imLib(), nm = lib.get(to), P = M.parts || (M.parts = {});
+  M.res.days.forEach(d => d.items.forEach(it => { if (it.known || it.raw !== from) return; it.raw = to; it.name = nm || to; it.known = !!nm;
+    const en = (it.src || []).reduce((a, l) => a.concat(imSets(it.name, it.known, l)), []); if (en.length) it.entries = en; else it.entries.forEach(e => { e.name = it.name; }); }));
+  if (!nm && P[from] && !P[to]) P[to] = P[from]; delete P[from];
 }
 function imSheet() {
   const M = S.im; if (!M) return '';
@@ -4854,8 +4863,8 @@ function imSheet() {
        body part it is added to the Library first, so its sets count for that part from the start */
     const P = M.parts || (M.parts = {}), parts = BODY_GROUPS.map(([n]) => n).filter(g => g !== 'Push' && g !== 'Pull'), todo = unk.filter(n => !P[n]).length;
     const pick = it => '<select class="tin im-sel" data-im="' + esc(it.raw) + '"' + dis + ' aria-label="Body part"><option value="">Choose a body part…</option>' + parts.map(g => '<option value="' + esc(g) + '"' + (P[it.raw] === g ? ' selected' : '') + '>' + esc(lxLab(g)) + '</option>').join('') + '<option value="unknown"' + (P[it.raw] === 'unknown' ? ' selected' : '') + '>Unknown</option></select>';
-    h += '<div class="im-list">' + (R.days.length ? R.days.map(d => '<div class="im-day"><b translate="no">' + esc(usOf(d.iso)) + '</b>' + d.items.map(it => '<div class="im-it' + (it.known ? '' : ' unk') + '"><span>' + esc(bareName(it.name)) + '</span><small translate="no">' + esc(wdLine({ name: it.name, rows: it.entries.map(e => [e.name, e.w, e.u || (it.known ? unitOf(it.name) : 'lbs'), e.r]) })) + '</small>' + (it.known ? '' : pick(it)) + '</div>').join('') + '</div>').join('') : '<p class="hint">Nothing in this text could be read as a workout.</p>') + '</div>' +
-      (unk.length ? '<p class="' + (todo ? 'de-err' : 'hint') + '">The names in red are not in your Library. Choose a body part for each one, or Unknown.</p>' : '') +
+    h += '<div class="im-list">' + (R.days.length ? R.days.map(d => '<div class="im-day"><b translate="no">' + esc(usOf(d.iso)) + '</b>' + d.items.map(it => '<div class="im-it' + (it.known ? '' : ' unk') + '">' + (it.known ? '<span>' + esc(bareName(it.name)) + '</span>' : '<input class="tin im-nm" type="text" data-imn="' + esc(it.raw) + '" value="' + esc(it.raw) + '" aria-label="Exercise name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"' + dis + '>') + '<small translate="no">' + esc(wdLine({ name: it.name, rows: it.entries.map(e => [e.name, e.w, e.u || (it.known ? unitOf(it.name) : 'lbs'), e.r]) })) + '</small>' + (it.known ? '' : pick(it)) + '</div>').join('') + '</div>').join('') : '<p class="hint">Nothing in this text could be read as a workout.</p>') + '</div>' +
+      (unk.length ? '<p class="' + (todo ? 'de-err' : 'hint') + '">The names in red are not in your Library. Tap a name to correct it, or choose a body part (or Unknown).</p>' : '') +
       (R.bad.length ? '<p class="hint"><span>Lines that were skipped</span>: <span translate="no">' + esc(R.bad.slice(0, 6).join(' | ')) + '</span></p>' : '') + (M.err ? '<p class="de-err">' + esc(M.err) + '</p>' : '') +
       '<div class="wd-acts"><button class="btn" data-act="im-back"' + dis + '>Go back</button><button class="btn primary" data-act="im-go"' + (dis || (R.days.length && !todo ? '' : ' disabled')) + '>' + (M.busy ? 'Saving…' : 'Import') + '</button></div>'; }
   return h + '</div></div>';
@@ -10899,7 +10908,8 @@ document.addEventListener('click', e => {
   if (S.tab === 'food' && FOOD_EDIT_ACTS.has(act) && foodFuture()) { toast('Future days can\'t be edited. Log food for today or an earlier day.'); return; }
   if (ACTIONS[act]) ACTIONS[act](b, it, e, act);
 });
-document.addEventListener('change', e => { const el = e.target; if (el && el.dataset && el.dataset.im != null && S.im && !S.im.busy) { (S.im.parts || (S.im.parts = {}))[el.dataset.im] = el.value; deRender(); return; }
+document.addEventListener('change', e => { const el = e.target; if (el && el.dataset && el.dataset.imn != null && S.im && !S.im.busy) { imRename(el.dataset.imn, el.value); deRender(); return; }
+  if (el && el.dataset && el.dataset.im != null && S.im && !S.im.busy) { (S.im.parts || (S.im.parts = {}))[el.dataset.im] = el.value; deRender(); return; }
   if (el && el.id === 'anPick') { S.anPick = el.value; S.anTip = ''; render(); return; }
   if (el && el.id === 'bgRing') { store.set('wlite.bgring.v1', !!el.checked); return; }
   if (el && el.dataset && el.dataset.de === 'rpe' && S.dayEd) { const x = S.dayEd.items[+el.dataset.i]; if (x) x.rpe = el.value; return; }
@@ -10994,6 +11004,7 @@ document.addEventListener('change', e => {
   if (el.id === 'themeSw') { const t = el.checked ? 'dark' : 'light'; themeSwap(() => { store.set(K_THEME, t); applyTheme(); render(); }, swKnob(el)); return; }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'wpName') { e.target.blur(); return; } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.dataset && e.target.dataset.imn != null) { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.pickOpen || S.metricOpen || S.addOpen)) { S.pickOpen = false; S.metricOpen = false; S.addOpen = false; render(); return; } if (e.key === 'Escape') { $('#lightbox').hidden = true; document.querySelectorAll('.ex-name.open').forEach(x => x.classList.remove('open')); } });
 const PIC_CUES = [
   ['incline bench press', ['Bench at about 30°, shoulder blades pinched back', 'Lower to the upper chest, elbows about 45° from the body', 'Press up over the shoulders without bouncing']],
