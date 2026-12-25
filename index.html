@@ -2323,6 +2323,15 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 .lx-list { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 8px; overflow-y: auto; padding: 3px 4px 16px 3px; overscroll-behavior: contain; scrollbar-width: none; }
 .lx-rail::-webkit-scrollbar, .lx-list::-webkit-scrollbar { display: none; }
 .lx-tab { flex: none; height: 34px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 2px rgba(0,0,0,.06); cursor: pointer; }
+/* Fork 14: Import from text */
+.im-bar { display: flex; justify-content: flex-end; margin: -4px 2px 12px; }
+.nt-ta.im-ta { min-height: 170px; font: 14px/1.45 ui-monospace, Menlo, monospace; }
+.im-list { max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; display: grid; gap: 10px; margin-bottom: 8px; }
+.im-day { background: var(--bg); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
+.im-day > b { font-size: 15px; }
+.im-it span { display: block; font-weight: 600; font-size: 15px; }
+.im-it small { display: block; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.im-it.unk span { color: var(--danger, #b3261e); }
 /* Fork 10: Analyzer (testing) */
 .an-head { display: flex; align-items: center; gap: 10px; margin: 2px 2px 12px; }
 .an-badge { flex: none; background: var(--gold); color: #1b2740; font: 700 11px var(--font-display, inherit); letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
@@ -3827,7 +3836,9 @@ I18N.load({"Notes on recent app errors on this phone are added, to help find the
 I18N.load({"Record set #": "记录第 # 组", "Set # recorded · tap to undo": "第 # 组已记录 · 点按撤销", "All # sets done · + add a set": "# 组全部完成 · + 加一组", "Set # of #": "第 # 组 / 共 # 组", "Set # · band help": "第 # 组 · 弹力带助力", "Set # · reps": "第 # 组 · 次数", "Set # · *": "第 # 组 · *", "BW # lbs ✎": "体重 # lbs ✎", "Edit body weight": "修改体重", "Add a set": "加一组", "Set #, recorded": "第 # 组，已记录"});
 I18N.load({"Record set #": "سجّل المجموعة #", "Set # recorded · tap to undo": "سُجّلت المجموعة # · اضغط للتراجع", "All # sets done · + add a set": "اكتملت المجموعات الـ# · + أضف مجموعة", "Set # of #": "المجموعة # من #", "Set # · band help": "المجموعة # · مساعدة الشريط", "Set # · reps": "المجموعة # · التكرارات", "Set # · *": "المجموعة # · *", "BW # lbs ✎": "الوزن # lbs ✎", "Edit body weight": "عدّل وزن الجسم", "Add a set": "أضف مجموعة", "Set #, recorded": "المجموعة #، مسجّلة"}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
-I18N.load({"Analyzer": "分析", "Testing": "测试版", "A first sample of the Analyzer. The numbers come from the workouts saved in your Sheet.": "分析功能的第一个样例。数字来自你表格里保存的训练记录。", "Overview": "总览", "Workouts logged": "训练次数", "Training since": "开始训练", "Per week, last 4 weeks": "近 4 周每周次数", "Exercises": "动作数", "Got stronger": "有进步的动作", "No new best in 4+ weeks": "4 周以上没破纪录",
+I18N.load({"Import from text": "从文字导入", "Paste what Copy as text gives: a date line, then each exercise name with its sets on the next line. Several days can be pasted at once.": "粘贴「复制为文字」得到的内容：先是日期一行，然后每个动作名一行、下一行是它的各组。可以一次粘贴很多天。", "Date for text that has no date line": "文字里没写日期时使用的日期", "Check": "检查", "Go back": "返回", "Import": "导入",
+  "Nothing in this text could be read as a workout.": "这段文字里没有能识别的训练记录。", "Not in your Library (saved under the name as written)": "动作库里没有（会按原样的名字保存）", "Lines that were skipped": "被跳过的行", "Imported: # sets added, # already there.": "已导入：新增 # 组，# 组已存在。",
+  "Analyzer": "分析", "Testing": "测试版", "A first sample of the Analyzer. The numbers come from the workouts saved in your Sheet.": "分析功能的第一个样例。数字来自你表格里保存的训练记录。", "Overview": "总览", "Workouts logged": "训练次数", "Training since": "开始训练", "Per week, last 4 weeks": "近 4 周每周次数", "Exercises": "动作数", "Got stronger": "有进步的动作", "No new best in 4+ weeks": "4 周以上没破纪录",
   "Sets by body part, last 30 days": "近 30 天各部位组数", "Least trained": "练得最少", "Most improved": "进步最大", "Longest without a new best": "最久没破纪录", "Ask an AI coach": "让 AI 教练分析", "Copy prompt": "复制提示词", "Open ChatGPT": "打开 ChatGPT", "Open Claude": "打开 Claude",
   "Copies a summary of your training as a prompt. Open a new chat in ChatGPT or Claude and paste it.": "把你的训练汇总成一段提示词并复制。在 ChatGPT 或 Claude 里新开一个对话，粘贴进去即可。", "Prompt copied. Paste it into a new chat.": "提示词已复制，粘贴到新对话里。",
   "One exercise": "单个动作", "Starting point": "起点", "Now": "现在", "Change so far": "变化", "Best so far": "最好成绩", "Last increase": "上次进步", "Increases": "进步次数", "Average time between increases": "平均多久进步一次", "Since the last increase": "距上次进步", "Sessions": "训练次数",
@@ -4542,6 +4553,7 @@ function viewCal() {
   const mName = first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   return '<section class="panel cl-card"><div class="cl-h"><button class="cl-nav" data-act="hm-cal-m" data-d="-1" aria-label="Earlier month">‹</button><div><b>' + esc(mName) + '</b><small>' + nW + ' workout' + (nW === 1 ? '' : 's') + '</small></div>' +
     '<button class="cl-nav" data-act="hm-cal-m" data-d="1" aria-label="Later month"' + (ym >= now ? ' disabled' : '') + '>›</button></div><div class="cl-grid">' + g + '</div></section>' +
+    (NU ? '' : '<div class="im-bar"><button class="btn sm" data-act="im-open">Import from text</button></div>') + imSheet() +
     (S.hmCalSel ? (S.hmCalSel >= t && wkDates().includes(S.hmCalSel) && !have.has(S.hmCalSel) ? calPlanned(S.hmCalSel) : viewDayDone(S.hmCalSel)) : '<p class="hint cl-none">No workouts saved in ' + esc(first.toLocaleDateString('en-US', { month: 'long' })) + '.</p>');
 }
 function dayRec(name, iso) {
@@ -4774,13 +4786,91 @@ function dayRaw(iso) {
   if (!out.length) (S.history || new Map()).forEach((rows, name) => rows.forEach(x => { if (x.iso === iso) out.push({ name, w: x.weight == null || isNaN(x.weight) ? '' : String(x.weight), u: unitOf(name), r: String(x.reps == null ? '' : x.reps) }); }));
   return out;
 }
+/* Fork 14 (al4131-beep, 2026-12-25): the text of a day is the share format that Import from text reads back: a date line, then
+   for each exercise its name on one line and its sets on the next. Comment, RPE and rest go on a line that starts with the
+   pencil; the next-time goal has its own line. In Chinese the unit is 磅 and the sets are joined with the Chinese comma. */
 function dayText(iso) {
-  const wd = WEEKDAYS[new Date(iso + 'T12:00:00').getDay()], gs_ = archiveDayOn(iso); let nS = 0;
-  const lines = gs_.map(g => { const far = isFarmer(g.name), n = g.rows.reduce((a, x) => a + Math.max(1, splitReps(x[3], far).length), 0); nS += n;
-    const mt = metaOf(iso, g.name), ex = [mt.rpe ? 'RPE ' + mt.rpe : '', mt.rest ? 'rest ' + mt.rest : ''].filter(Boolean).join(', ');
-    return nmZ(bareName(g.name)) + ' (' + n + (n === 1 ? ' set' : ' sets') + '): ' + wdLine(g) + (ex ? ' [' + ex + ']' : '') + (mt.c ? ' — ' + mt.c : ''); });
-  const sm = metaOf(iso, SESSION), dn = parseInt(sm.rest, 10);
-  return wd + ' ' + usOf(iso) + ' · ' + gs_.length + (gs_.length === 1 ? ' exercise' : ' exercises') + ' · ' + nS + ' sets' + (dn ? ' · ' + dn + ' min' : '') + '\n' + lines.join('\n') + (sm.c ? '\nNext time goal: ' + sm.c : '');
+  const zh = I18N.lang === 'zh', wd = WEEKDAYS[new Date(iso + 'T12:00:00').getDay()], out = [usOf(iso) + ' ' + nmZ(wd)];
+  archiveDayOn(iso).forEach(g => { let ln = wdLine(g); if (zh) ln = ln.replace(/ lbs/g, ' 磅').replace(/, /g, '，');
+    out.push(nmZ(bareName(g.name))); out.push(ln);
+    const mt = metaOf(iso, g.name), ex = [mt.c, mt.rpe ? 'RPE ' + mt.rpe : '', mt.rest ? (zh ? '休息 ' : 'rest ') + mt.rest : ''].filter(Boolean); if (ex.length) out.push('✎ ' + ex.join(' · ')); });
+  const sm = metaOf(iso, SESSION); if (sm.c) out.push((zh ? '下次目标：' : 'Next time goal: ') + sm.c);
+  return out.join('\n');
+}
+/* Fork 14: Import from text. Reads one or many days in the share format (and the older "Name (5 sets): ..." lines), matches
+   the names to the Library in English, Chinese or Arabic, shows what it understood, and then saves each day with the normal
+   save, so sets that are already in the Sheet are skipped. A block with no date line takes the date picked in the sheet. */
+function imIso(y, m, d) { y = +y; m = +m; d = +d; if (y < 100) y += 2000; if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31 && y >= 2000 && y <= 2100)) return ''; return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+function imDate(line) {
+  if (/[×xX*]\s*\d/.test(line)) return '';
+  let m = /(\d{4})\s*[-\/.年]\s*(\d{1,2})\s*[-\/.月]\s*(\d{1,2})/.exec(line); if (m) return imIso(m[1], m[2], m[3]);
+  m = /(?:^|[^\d.])(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4}|\d{2})(?!\d)/.exec(line); if (m) return imIso(m[3], m[1], m[2]);
+  m = /^\D{0,12}(\d{1,2})\s*(?:\/|月)\s*(\d{1,2})\s*日?\D{0,12}$/.exec(line);
+  if (m) { const t = todayIso(); let iso = imIso(t.slice(0, 4), m[1], m[2]); if (iso && iso > t) iso = imIso(+t.slice(0, 4) - 1, m[1], m[2]); return iso; }
+  return '';
+}
+function imIsSets(line) { return /[×xX*]\s*\d/.test(line) || /^[\d.][\d.\s·\/,，]*\s*(reps|次|s|秒|min|分钟|分)?$/i.test(line); }
+function imLib() { const m = new Map(), k = t => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); (S.exercises || []).forEach(e => { const en = bareName(e.name); [e.name, en, I18N.zh(en), I18N.ar(en)].forEach(t => { if (t && !m.has(k(t))) m.set(k(t), e.name); }); }); return { get: t => m.get(k(t)) || '' }; }
+function imSets(name, known, line) {
+  const out = [], u = known ? String(unitOf(name) || '').toLowerCase() : 'lbs', nums = t => (String(t).match(/\d+(?:\.\d+)?/g) || []);
+  line.split(/[,，;；]\s*/).map(x => x.trim()).filter(Boolean).forEach(part => {
+    const m = /^([\d.]+|[–—-])?\s*(磅|lbs?|kg|公斤|千克)?\s*[×xX*]\s*([\d\/\s]+)/i.exec(part);
+    if (m) { const e = { name, w: m[1] && /\d/.test(m[1]) ? String(+m[1]) : '', r: nums(m[3]).join('/') }; if (/kg|公斤|千克/i.test(m[2] || '')) e.u = 'kg'; out.push(e); return; }
+    const kg = /kg|公斤|千克/i.test(part), ns = nums(part); if (!ns.length) return;
+    if (/sec|min/.test(u) || /\d\s*(s|秒|min|分钟|分)\s*$/i.test(part)) ns.forEach(n => out.push({ name, w: n, r: '' }));
+    else if (u === 'reps' || /(reps|次)\s*$/i.test(part)) part.split('·').forEach(grp => { const g = nums(grp); if (g.length) out.push({ name, w: '', r: g.join('/') }); });
+    else ns.forEach(n => { const e = { name, w: n, r: '' }; if (kg) e.u = 'kg'; out.push(e); });
+  });
+  return out;
+}
+function imParse(text, defIso) {
+  const lib = imLib(), days = [], bad = []; let day = null, item = null;
+  const need = () => { if (!day) { day = { iso: defIso, dated: false, items: [], goal: '' }; days.push(day); } return day; };
+  const add = raw => { const nm = lib.get(raw); item = { raw, name: nm || raw, known: !!nm, entries: [], note: '', rpe: '', rest: '' }; need().items.push(item); return item; };
+  String(text || '').split(/\r?\n/).map(x => x.replace(/^[\s•*\-–]+(?=\D)/, '').trim()).filter(Boolean).forEach(line => {
+    const g = /^(?:下次目标|Next time goal)\s*[:：]\s*(.+)$/i.exec(line); if (g) { need().goal = g[1].trim(); return; }
+    if (/^✎/.test(line)) { if (!item) return; line.replace(/^✎\s*/, '').split(/\s+·\s+/).forEach(b => { const r1 = /^RPE\s*([\d.]+)$/i.exec(b), r2 = /^(?:休息|rest|⏱)\s*([\d:'’”"]+)$/i.exec(b); if (r1) item.rpe = r1[1]; else if (r2) item.rest = restNorm(r2[1]); else item.note = item.note ? item.note + ' · ' + b : b; }); return; }
+    const old = /^(.+?)\s*[(（]\s*\d+\s*(?:sets?|组)\s*[)）]\s*[:：]\s*(.+)$/i.exec(line);
+    if (old) { const it = add(old[1].trim()); let rest = old[2]; const c = rest.split(/\s+—\s+/); if (c.length > 1) { it.note = c.slice(1).join(' — '); rest = c[0]; } rest = rest.replace(/\s*\[[^\]]*\]\s*$/, ''); it.entries = imSets(it.name, it.known, rest); return; }
+    const d = imDate(line); if (d) { day = { iso: d, dated: true, items: [], goal: '' }; days.push(day); item = null; return; }
+    if (imIsSets(line)) { if (!item) { bad.push(line); return; } const en = imSets(item.name, item.known, line); if (!en.length) bad.push(line); item.entries = item.entries.concat(en); return; }
+    if (/\d+\s*(exercises?|sets?|个动作|组)\b/i.test(line) && /·/.test(line)) return;
+    add(line);
+  });
+  days.forEach(dd => { dd.items = dd.items.filter(it => { if (it.entries.length) return true; bad.push(it.raw); return false; }); });
+  return { days: days.filter(dd => dd.items.length), bad };
+}
+function imSheet() {
+  const M = S.im; if (!M) return '';
+  const ta = $('#imTa'), txt = ta ? ta.value : (M.text || ''), di = $('#imDate'), dv = di ? di.value : (M.date || todayIso()), dis = M.busy ? ' disabled' : '';
+  let h = '<div class="sheet-bg nt-top" data-act="im-close"><div class="sheet" role="dialog" aria-label="Import from text" data-act="noop"><div class="sheet-h"><b>Import from text</b><button class="btn sm" data-act="im-close">Close</button></div>';
+  if (!M.res) h += '<p class="hint">Paste what Copy as text gives: a date line, then each exercise name with its sets on the next line. Several days can be pasted at once.</p>' +
+    '<textarea class="nt-ta im-ta" id="imTa" data-keep="1" spellcheck="false" autocapitalize="off" placeholder="12/18/2026&#10;Bench Press&#10;57.5 lbs × 12/12, 60 lbs × 12/12&#10;Incline Bench Press&#10;45 lbs × 12/12"' + dis + '>' + esc(txt) + '</textarea>' +
+    '<label class="sv-l"><span>Date for text that has no date line</span><input class="tin" id="imDate" data-keep="1" type="date" max="' + todayIso() + '" value="' + esc(dv) + '"' + dis + '></label>' +
+    '<div class="row-acts"><button class="btn primary" data-act="im-check"' + dis + '>Check</button></div>';
+  else { const R = M.res, nE = R.days.reduce((a, d) => a + d.items.reduce((b, it) => b + it.entries.length, 0), 0), unk = []; R.days.forEach(d => d.items.forEach(it => { if (!it.known && !unk.includes(it.raw)) unk.push(it.raw); }));
+    h += '<div class="im-list">' + (R.days.length ? R.days.map(d => '<div class="im-day"><b translate="no">' + esc(usOf(d.iso)) + '</b>' + d.items.map(it => '<div class="im-it' + (it.known ? '' : ' unk') + '"><span>' + esc(bareName(it.name)) + '</span><small translate="no">' + esc(wdLine({ name: it.name, rows: it.entries.map(e => [e.name, e.w, e.u || (it.known ? unitOf(it.name) : 'lbs'), e.r]) })) + '</small></div>').join('') + '</div>').join('') : '<p class="hint">Nothing in this text could be read as a workout.</p>') + '</div>' +
+      (unk.length ? '<p class="de-err"><span>Not in your Library (saved under the name as written)</span>: <span translate="no">' + esc(unk.join(', ')) + '</span></p>' : '') +
+      (R.bad.length ? '<p class="hint"><span>Lines that were skipped</span>: <span translate="no">' + esc(R.bad.slice(0, 6).join(' | ')) + '</span></p>' : '') + (M.err ? '<p class="de-err">' + esc(M.err) + '</p>' : '') +
+      '<div class="wd-acts"><button class="btn" data-act="im-back"' + dis + '>Go back</button><button class="btn primary" data-act="im-go"' + (dis || (R.days.length ? '' : ' disabled')) + '>' + (M.busy ? 'Saving…' : 'Import') + '</button></div>'; }
+  return h + '</div></div>';
+}
+async function imRun() {
+  const M = S.im; if (!M || !M.res || M.busy) return;
+  if (NU) { toast(smpOn() ? 'Sample data: nothing is saved.' : 'Test: nothing is saved in the new-user walkthrough.'); return; }
+  if (!S.mcp) return;
+  M.busy = true; M.err = ''; deRender(); setSync('busy', 'Saving…'); let added = 0, skipped = 0;
+  try {
+    for (const d of M.res.days) { const en = []; d.items.forEach(it => it.entries.forEach(e => en.push(e)));
+      const r = await withTimeout(gs('api_save', en, d.iso), 60000); added += (r && r.added) || 0; skipped += (r && r.skipped) || 0;
+      const nm = {}; d.items.forEach(it => { if (it.note || it.rpe || it.rest) { const o = metaOf(d.iso, it.name); nm[it.name] = { c: it.note || o.c, rpe: it.rpe || o.rpe, rest: it.rest || o.rest }; } });
+      if (d.goal) { const o = metaOf(d.iso, SESSION); nm[SESSION] = { c: d.goal, rpe: '', rest: o.rest }; }
+      if (Object.keys(nm).length) await notesPut(d.iso, nm); }
+    await readSheet(); const last = M.res.days[M.res.days.length - 1]; S.im = null;
+    if (last) { S.hmCal = last.iso.slice(0, 7); S.hmCalSel = last.iso; }
+    toast(T_('Imported: # sets added, # already there.', added, skipped));
+  } catch (err) { M.busy = false; M.err = 'The import stopped part way. ' + codeText(err).text; setSync('err', 'Save problem'); try { await readSheet(); } catch (e) {} }
+  deRender();
 }
 function dayCopy(iso) {
   const t = dayText(iso), ok = () => toast('Copied. Paste it anywhere.'), old = () => { try { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); const y = document.execCommand('copy'); a.remove(); toast(y ? 'Copied. Paste it anywhere.' : 'Could not copy on this phone.'); } catch (e) { toast('Could not copy on this phone.'); } };
@@ -10334,6 +10424,11 @@ const ACTIONS = {
   'an-copy'(b, it, e, act) { anCopy(anPrompt(), 'Prompt copied. Paste it into a new chat.'); },
   'an-ai'(b, it, e, act) { anCopy(anPrompt(), 'Prompt copied. Paste it into a new chat.'); try { window.open(b.dataset.u, '_blank', 'noopener'); } catch (x) {} },
   'an-tip'(b, it, e, act) { S.anTip = b.dataset.t || ''; const t = $('#anTip'); if (t) t.textContent = S.anTip; },
+  'im-open'(b, it, e, act) { S.im = { text: '', date: S.hmCalSel && S.hmCalSel <= todayIso() ? S.hmCalSel : todayIso(), res: null, busy: false, err: '' }; render(); },
+  'im-close'(b, it, e, act) { if (S.im && S.im.busy) return; S.im = null; deRender(); },
+  'im-check'(b, it, e, act) { const M = S.im, ta = $('#imTa'), di = $('#imDate'); if (!M || !ta) return; M.text = ta.value; M.date = di && /^\d{4}-\d{2}-\d{2}$/.test(di.value) && di.value <= todayIso() ? di.value : todayIso(); M.res = imParse(M.text, M.date); M.err = ''; deRender(); },
+  'im-back'(b, it, e, act) { if (S.im && !S.im.busy) { S.im.res = null; deRender(); } },
+  'im-go'(b, it, e, act) { imRun(); },
   'wd-dl'(b, it, e, act) { S.dlIso = b.dataset.iso; render(); },
   'dl-close'(b, it, e, act) { S.dlIso = null; render(); },
   'dl-pdf'(b, it, e, act) { const iso = S.dlIso; if (!iso) return; try { dlGive(dlPdf(iso), dlLabels().file + ' ' + iso + '.pdf'); } catch (x) { toast('The file could not be made on this phone.'); } S.dlIso = null; render(); },
