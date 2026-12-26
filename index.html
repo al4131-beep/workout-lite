@@ -2537,6 +2537,53 @@ body.hm-cal #view, body.hm-cal #view * { -webkit-user-select: none; user-select:
 .wk-dot { position: absolute; top: 4px; left: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--pal-g, var(--gold)); }
 .cl-wkx { grid-column: 1 / -1; text-align: left; }
 .wk-tip { margin: 2px 4px 4px; font-size: 12px; color: var(--muted); text-align: center; }
+/* Fork 18: Glass Blue. A light look with soft highlights and shadows (dark: the same on black, with a blue glow).
+   It rides on the Studio layout and only applies while the Glass Blue colours are chosen. */
+html:root[data-pal="glass"][data-style][data-style][data-style] {
+  --r: 20px;
+  --bg: #eef1f6; --pg-l: #eef1f6; --surface: #ffffff; --ink: #1c1c1e; --muted: #56565c; --line: #dde2ec; --lighter: #9a9aa2;
+  --acc-l: #0a63d6; --brand: #0a63d6; --brand-rgb: 10,99,214; --gold: #0a63d6; --gold-rgb: 10,99,214; --gold-ink: #ffffff; --gold-hi: #9cc6fa;
+  --on-acc: #ffffff; --accent: #0a63d6; --accent-ink: #ffffff; --accent-soft: #e3eefb; --soft-c: #0a56bb;
+  --on-brand: #ffffff; --on-brand-muted: rgba(255, 255, 255, .78);
+  --gl-card: radial-gradient(130% 70% at 50% -30%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 72%), linear-gradient(180deg, #fbfcfe, #f1f3f8);
+  --gl-edge: #ffffff;
+  --gl-sh: 0 8px 18px rgba(50, 70, 120, .10), 0 1px 2px rgba(30, 40, 80, .06), inset 0 1px 0 #ffffff;
+  --gl-btn: linear-gradient(180deg, #1470e6, #0a5ed0);
+  --gl-btn-sh: 0 6px 14px rgba(0, 102, 230, .24), inset 0 1px 0 rgba(255, 255, 255, .3);
+  --gl-bar: rgba(255, 255, 255, .84); --gl-bar-edge: #ffffff; --gl-bar-sh: 0 -8px 20px rgba(50, 70, 120, .10);
+  --st-shadow: var(--gl-sh);
+}
+html:root[data-pal="glass"][data-style][data-style][data-style][data-theme="dark"] {
+  --bg: #07080b; --surface: #1e2026; --ink: #f5f5f7; --muted: #a6a6ae; --line: #34363e; --lighter: #6c6c74;
+  --acc-l: #5fa8ff; --brand: #5fa8ff; --brand-rgb: 95,168,255; --gold: #5fa8ff; --gold-rgb: 95,168,255; --gold-ink: #04203f; --gold-hi: #a9d0ff;
+  --on-acc: #04203f; --accent: #5fa8ff; --accent-ink: #04203f; --accent-soft: #162a47; --soft-c: #7cbdff;
+  --on-brand: #04203f; --on-brand-muted: rgba(4, 32, 63, .7);
+  --gl-card: radial-gradient(130% 70% at 50% -30%, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 72%), linear-gradient(180deg, #23252d, #1b1c22);
+  --gl-edge: rgba(255, 255, 255, .12);
+  --gl-sh: 0 0 18px rgba(60, 140, 255, .10), 0 8px 18px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .14);
+  --gl-btn-sh: 0 0 18px rgba(40, 130, 255, .40), 0 6px 14px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .3);
+  --gl-bar: rgba(20, 20, 24, .9); --gl-bar-edge: rgba(255, 255, 255, .14); --gl-bar-sh: none;
+}
+html:root[data-pal="glass"] body { background: linear-gradient(180deg, #f8f9fc 0%, #e4e8f0 100%) fixed; }
+html:root[data-pal="glass"][data-theme="dark"] body { background: radial-gradient(120% 60% at 50% 0%, #1a1d28 0%, #050506 70%) fixed; }
+html:root[data-pal="glass"] :is(.card:not(.focus), .panel, .tile, .chartbox, .flog, .tl, .notice, .setgroup, .mx-card, .hm-rings, .cd-adj, .rc-one) {
+  background: var(--gl-card) !important; border: 1px solid var(--gl-edge) !important; box-shadow: var(--gl-sh) !important; }
+html:root[data-pal="glass"] :is(.btn.primary, .hm-start, .rc-rec:not(.was):not(.alld), .tdp-add) {
+  background: var(--gl-btn) !important; color: #ffffff !important; border: 1px solid #2f80ea !important; box-shadow: var(--gl-btn-sh) !important; }
+html:root[data-pal="glass"] .hm-start :is(small, span, b) { color: #ffffff; }
+html:root[data-pal="glass"] .tabbar { background: var(--gl-bar) !important; border-top: 1px solid var(--gl-bar-edge) !important; box-shadow: var(--gl-bar-sh);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+html:root[data-pal="glass"] :is(.dock-go, .dock-back, #dockBtn) { color: var(--soft-c); }
+html:root[data-pal="glass"] .dock-back.from .db-arr { color: #ffffff; background: #0a63d6; }
+html:root[data-pal="glass"] :is(.section-h, #dayName, h1.lt) { color: var(--ink) !important; }
+html:root[data-pal="glass"] .lp-tab { background: var(--gl-btn); color: #ffffff; box-shadow: var(--gl-btn-sh); }
+html:root[data-pal="glass"] #view .card.focus .rc-fin { background: var(--gl-card) !important; color: var(--soft-c) !important; border: 1px solid var(--gl-edge) !important; box-shadow: var(--gl-sh) !important; }
+html:root[data-pal="glass"] .sheet { border-radius: 24px 24px 0 0; }
+.rc-kill { flex: none; align-self: center; margin-left: auto; height: 30px; padding: 0 12px; border-radius: 15px; border: 1px solid var(--line); background: var(--surface); color: var(--bad); font: 600 13px var(--font-body); letter-spacing: 0; text-transform: none; }
+.rc-oh .rc-kill { margin-left: 0; height: 28px; }
+.rc-oh .rc-dts { margin-left: auto; }
+.rc-rm { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+.rc-rmb { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); color: var(--bad); font-size: 15px; font-weight: 600; }
 </style>
 
 <header class="top">
@@ -3839,7 +3886,7 @@ I18N.load({"Record set #": "记录第 # 组", "Set # recorded · tap to undo": "
 I18N.load({"Record set #": "سجّل المجموعة #", "Set # recorded · tap to undo": "سُجّلت المجموعة # · اضغط للتراجع", "All # sets done · + add a set": "اكتملت المجموعات الـ# · + أضف مجموعة", "Set # of #": "المجموعة # من #", "Set # · band help": "المجموعة # · مساعدة الشريط", "Set # · reps": "المجموعة # · التكرارات", "Set # · *": "المجموعة # · *", "BW # lbs ✎": "الوزن # lbs ✎", "Edit body weight": "عدّل وزن الجسم", "Add a set": "أضف مجموعة", "Set #, recorded": "المجموعة #، مسجّلة"}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
 I18N.load({"Import from text": "从文字导入", "Paste what Copy as text gives: a date line, then each exercise name with its sets on the next line. Several days can be pasted at once.": "粘贴「复制为文字」得到的内容：先是日期一行，然后每个动作名一行、下一行是它的各组。可以一次粘贴很多天。", "Date for text that has no date line": "文字里没写日期时使用的日期", "Check": "检查", "Go back": "返回", "Import": "导入",
-  "Nothing in this text could be read as a workout.": "这段文字里没有能识别的训练记录。", "The names in red are not in your Library. Tap a name to correct it, or choose a body part (or Unknown).": "红色的名字不在你的动作库里。如果是写错了，点名字直接改；否则请选择部位，或者选「未知」。", "Choose a body part…": "选择部位…", "Unknown": "未知", "Lines that were skipped": "被跳过的行", "Imported: # sets added, # already there.": "已导入：新增 # 组，# 组已存在。",
+  "Nothing in this text could be read as a workout.": "这段文字里没有能识别的训练记录。", "The names in red are not in your Library. Tap a name to correct it, or choose a body part (or Unknown).": "红色的名字不在你的动作库里。如果是写错了，点名字直接改；否则请选择部位，或者选「未知」。", "Choose a body part…": "选择部位…", "Remove this exercise": "移除这个动作", "Delete": "删除", "Delete set #": "删除第 # 组", "Set # deleted.": "第 # 组已删除。", "Glass Blue": "玻璃蓝", "Unknown": "未知", "Lines that were skipped": "被跳过的行", "Imported: # sets added, # already there.": "已导入：新增 # 组，# 组已存在。",
   "Analyzer": "分析", "Testing": "测试版", "A first sample of the Analyzer. The numbers come from the workouts saved in your Sheet.": "分析功能的第一个样例。数字来自你表格里保存的训练记录。", "Overview": "总览", "Workouts logged": "训练次数", "Training since": "开始训练", "Per week, last 4 weeks": "近 4 周每周次数", "Exercises": "动作数", "Got stronger": "有进步的动作", "No new best in 4+ weeks": "4 周以上没破纪录",
   "Sets by body part, last 30 days": "近 30 天各部位组数", "Least trained": "练得最少", "Most improved": "进步最大", "Longest without a new best": "最久没破纪录", "Ask an AI coach": "让 AI 教练分析", "Copy prompt": "复制提示词", "Open ChatGPT": "打开 ChatGPT", "Open Claude": "打开 Claude",
   "Copies a summary of your training as a prompt. Open a new chat in ChatGPT or Claude and paste it.": "把你的训练汇总成一段提示词并复制。在 ChatGPT 或 Claude 里新开一个对话，粘贴进去即可。", "Prompt copied. Paste it into a new chat.": "提示词已复制，粘贴到新对话里。",
@@ -4060,7 +4107,7 @@ async function hsnapLoad() {
   } catch (e) {   }
 }
 const LOGO_ORIG = (el => el ? el.getAttribute('data-orig') || el.getAttribute('src') : '')(document.querySelector('img.logo'));
-const PALS = [{ k: 'navy', n: 'Navy + Gold', b: '#14284b', g: '#d8b072' }, { k: 'ember', n: 'Soft ember', b: '#222222', g: '#d9774f' }, { k: 'blush', n: 'Blush', b: '#b85c7a', g: '#f7cfd8' }, { k: 'crimson', n: 'Crimson + Gold', b: '#8c1c22', g: '#d6a84e' }, { k: 'steel', n: 'Black + Silver', b: '#111214', g: '#c3c7cd' }, { k: 'forest', n: 'Forest + Mint', b: '#1e5b3e', g: '#c8e6a0' }, { k: 'violet', n: 'Blue + Purple', b: '#1f45c8', g: '#a07cff' }, { k: 'bgold', n: 'Black + Gold', b: '#151412', g: '#d8b072' }];
+const PALS = [{ k: 'glass', n: 'Glass Blue', b: '#0a63d6', g: '#5fa8ff' }, { k: 'navy', n: 'Navy + Gold', b: '#14284b', g: '#d8b072' }, { k: 'ember', n: 'Soft ember', b: '#222222', g: '#d9774f' }, { k: 'blush', n: 'Blush', b: '#b85c7a', g: '#f7cfd8' }, { k: 'crimson', n: 'Crimson + Gold', b: '#8c1c22', g: '#d6a84e' }, { k: 'steel', n: 'Black + Silver', b: '#111214', g: '#c3c7cd' }, { k: 'forest', n: 'Forest + Mint', b: '#1e5b3e', g: '#c8e6a0' }, { k: 'violet', n: 'Blue + Purple', b: '#1f45c8', g: '#a07cff' }, { k: 'bgold', n: 'Black + Gold', b: '#151412', g: '#d8b072' }];
 const pad2 = n => String(n).padStart(2, '0');
 const isoOf = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
 const usOf = iso => { const [y, m, d] = iso.split('-').map(Number); return m + '/' + d + '/' + y; };
@@ -6623,7 +6670,7 @@ function tdCard(it, s, kind) {
   if (kind) return '<button class="tc-wide ' + kind + cls + '" data-act="start" data-id="' + it.id + '" data-g="' + g + '">' + tdImg(it.name, fin) +
     '<span class="tc-wt"><b>' + (kind === 'wu' ? 'Warm-up' : 'Cool-down') + '</b><small>' + esc(kind === 'wu' ? wuLabel(it.name) : bareName(it.name)) + '</small></span>' + ok + '</button>';
   return '<div class="tc' + cls + '" data-id="' + it.id + '" data-g="' + g + '" data-tdd="1"><button class="tc-b" data-act="start" aria-label="' + esc(bareName(it.name)) + (fin ? ', finished' : '') + '">' + tdImg(it.name, fin) + ok + '<span class="tc-nm">' + esc(bareName(it.name)) + '</span></button>' +
-    (S.tdEd && !filledSets(it).length ? '<button class="tc-x" data-act="td-x" aria-label="Remove ' + esc(bareName(it.name)) + '"><i aria-hidden="true"></i></button>' : '') + '</div>';
+    (S.tdEd ? '<button class="tc-x" data-act="td-x" aria-label="Remove ' + esc(bareName(it.name)) + '"><i aria-hidden="true"></i></button>' : '') + '</div>';
 }
 /* muscle line: every muscle the day's exercises work, in body order (top to bottom), word size = planned sets */
 function tdMus(items) {
@@ -6854,7 +6901,7 @@ function cardToday(it, idx) {
   const setBtns = !timed || sw || unit === 'reps';
   return h + '<div class="fx-row' + (setBtns ? '' : ' one') + '">' + (setBtns ? '<button class="add-set" data-act="add-set"' + (noBw ? ' disabled' : '') + '>+ set</button>' +
     '<button class="add-set" data-act="rem-set"' + (it.sets.length < 2 || noBw ? ' disabled' : '') + '>− set</button>' : '') +
-    '<button class="run-btn fin fx-fin" data-act="finish">Finished</button></div></section>';
+    '<button class="run-btn fin fx-fin" data-act="finish">Finished</button></div><div class="rc-rm"><button class="rc-rmb" data-act="rc-rmx">Remove this exercise</button></div></section>';
 }
 /* Ver 0.4a.8: recording page for weight and pull-up exercises. One fixed layout with no scrolling: picture (takes the
    space left), name, one info line (body weight chip on pull-ups), the current set big with dots for the others and one
@@ -6876,7 +6923,7 @@ function kgFor(it) { return !!(it && it.kg) && !isCount(it.name) && String(unitO
 function rcShow(it, k, v) { return k === 'b' ? (+v ? fmt(+v) + ' lbs' : 'no band') : k === 'w' && kgFor(it) ? fmt(lb2kg(v)) : fmt(+v); }
 function cardRec(it) {
   const cnt = isCount(it.name), bw = cnt ? bwFor(todayIso()) : null, noBw = cnt && !bw, n = it.sets.length, c = rcCur(it), x = it.sets[c];
-  let h = '<section class="card open focus rc" data-id="' + it.id + '">' + pics(it.name, false) + '<div class="titles fx-title">' + nameBlock(it.name, true) + '</div>';
+  let h = '<section class="card open focus rc" data-id="' + it.id + '">' + pics(it.name, false) + '<div class="titles fx-title">' + nameBlock(it.name, true) + '<button class="rc-kill" data-act="rc-rmx" aria-label="Remove this exercise">Remove</button></div>';
   let ln = lastLine(it.name);
   if (cnt && bw) ln = ln.replace(/<\/div>$/, ' · <button class="rc-bw" data-act="pu-bw-edit" aria-label="Edit body weight">BW ' + esc(fmt(bw.kg * LB)) + ' lbs ✎</button></div>');
   h += ln + noteLine(it);
@@ -6891,7 +6938,7 @@ function cardRec(it) {
   const btn = all ? '<button class="rc-rec alld" data-act="rc-add"' + (add ? '' : ' disabled') + '>' + esc(T_('All # sets done · + add a set', n)) + '</button>'
     : dn ? '<button class="rc-rec was" data-act="rc-rec" data-i="' + c + '">' + esc(T_('Set # recorded · tap to undo', c + 1)) + '</button>'
     : '<button class="rc-rec" data-act="rc-rec" data-i="' + c + '">' + esc(T_('Record set #', c + 1)) + '</button>';
-  h += '<div class="rc-one' + (noBw ? ' off' : '') + '"' + (noBw ? ' inert' : '') + '><div class="rc-oh"><span>' + esc(T_('Set # of #', c + 1, n)) + '</span><span class="rc-dts">' + dots + '</span></div><div class="rc-nums' + (cnt ? ' rc-pu' : '') + '">' + nums + '</div>' + btn + '</div>';
+  h += '<div class="rc-one' + (noBw ? ' off' : '') + '"' + (noBw ? ' inert' : '') + '><div class="rc-oh"><span>' + esc(T_('Set # of #', c + 1, n)) + '</span>' + (n > 1 ? '<button class="rc-kill" data-act="rc-del" data-i="' + c + '" aria-label="' + esc(T_('Delete set #', c + 1)) + '">Delete</button>' : '') + '<span class="rc-dts">' + dots + '</span></div><div class="rc-nums' + (cnt ? ' rc-pu' : '') + '">' + nums + '</div>' + btn + '</div>';
   return h + '<div class="rc-bot"><button class="run-btn fin fx-fin rc-fin" data-act="finish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Finished</button><div class="rt rc-rt" id="restTimer" aria-label="Rest timer"></div></div></section>';
 }
 function T_(t) { const a = [].slice.call(arguments, 1); let i = 0; return t.replace(/#/g, () => a[i++]); }
@@ -10735,7 +10782,10 @@ const ACTIONS = {
   'pp-open'(b, it, e, act) { S.ppOpen = true; render(); },
   'pp-close'(b, it, e, act) { S.ppOpen = false; render(); },
   'td-done'() { S.tdEd = false; render(); }, // Ver 0.4: leave rearranging today's cards
-  'td-x'(b, it) { if (it && !filledSets(it).length) removeCardBySwipe(it.id); },
+  'td-x'(b, it) { if (it) removeCardBySwipe(it.id); },
+  'rc-del'(b, it) { if (!it || it.sets.length < 2) return; const i = Math.min(+b.dataset.i || 0, it.sets.length - 1), old = it.sets.splice(i, 1)[0], cur = it.cur; it.cur = Math.min(i, it.sets.length - 1); S.rcPop = null; saveDraft(); render();
+    toastUndo(T_('Set # deleted.', i + 1), () => { if (!S.draft || !S.draft.items.includes(it)) return; it.sets.splice(Math.min(i, it.sets.length), 0, old); it.cur = cur; saveDraft(); render(); }); },
+  'rc-rmx'(b, it) { if (it) { S.rcPop = null; removeCardBySwipe(it.id); } },
   'pp-use'(b, it, e, act) {
     {
       S.ppOpen = false; const p = act === 'pp-use' ? planById(b.dataset.id) : null;
@@ -11514,7 +11564,7 @@ function applyPal() {
   applyLogo(); splashSave();
 }
 const STYLES = [{ k: 'go', n: 'Go Blue' }, { k: 'studio', n: 'Studio' }];
-function styleOf() { return (LOOK_PV && LOOK_PV.style ? LOOK_PV.style : store.get(K_STYLE)) === 'studio' ? 'studio' : 'go'; }
+function styleOf() { if (palOf().k === 'glass') return 'studio'; return (LOOK_PV && LOOK_PV.style ? LOOK_PV.style : store.get(K_STYLE)) === 'studio' ? 'studio' : 'go'; }
 function applyStyle() {
   document.documentElement.setAttribute('data-style', styleOf());
   splashSave();
