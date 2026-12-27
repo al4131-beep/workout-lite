@@ -6197,7 +6197,7 @@ function render0() {
   let drew = true;
   if (S.tab === 'home' && S.hmCal) drew = viewPut(v, 'cal', viewCal());
   else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { hmFitMus(); mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 0), setTimeout(a2hsAuto, 1600)]; }
-  else if (S.tab === 'today') { drew = viewPut(v, 'today', viewToday() + wcSheet() + addExSheet()); renderTimer(); renderSetPick(); rcPopRender(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
+  else if (S.tab === 'today') { const sb = $('#nxBody'), st = sb ? sb.scrollTop : 0; drew = viewPut(v, 'today', viewToday() + wcSheet() + addExSheet()); { const nb = $('#nxBody'); if (drew && nb && st) nb.scrollTop = st; } renderTimer(); renderSetPick(); rcPopRender(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
   else if (S.tab === 'progress') drew = viewPut(v, 'progress', viewProgress() + msSheet());
   else if (S.tab === 'analyzer') drew = viewPut(v, 'analyzer', viewAnalyzer());
   else if (S.tab === 'food') { v._vk = 'food'; drew = false; const keep = ['.fadd-pick', '.fadd-body'].map(q => { const b = document.querySelector(q); return b ? b.scrollTop : 0; }); const fh = viewFood() + dietSheets() + addFoodSheet() + qfSheet() + qfTableSheet();
@@ -8154,7 +8154,7 @@ async function addExercise() {
   try {
     const r = await addExerciseRemote(c.row, c.full);
     const starIt = !!S.newEx.fav;
-    S.newEx = null; S.newExOpen = false; S.newExBusy = false;
+    S.newEx = null; S.newExOpen = false; S.newExBusy = false; render();
     await readSheet();
     if (starIt) { S.wp.favs.add(c.full); savePlans('The star'); }
     if (S.newExFrom === 'today' && S.draft && !S.draft.items.some(x => x.name === c.full) && pickable().some(e => e.name === c.full)) {
